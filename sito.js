@@ -173,6 +173,10 @@
 
   // Video: i pulsanti saltano al punto giusto e si accende quello in corso.
   const capitoli = tutti('.capitoli button');
+  // Se il video esce dallo schermo si ferma; a tutto schermo o nel riquadro mobile no.
+  new IntersectionObserver(([v]) => {
+    if (v.intersectionRatio < .25 && !video.paused && !document.fullscreenElement && document.pictureInPictureElement !== video) video.pause();
+  }, { threshold: [0, .25] }).observe(video);
   video.addEventListener('timeupdate', () => {
     const ora = capitoli.filter(b => video.currentTime >= +b.dataset.t - .3).pop();
     capitoli.forEach(b => b.setAttribute('aria-current', b === ora));
@@ -254,6 +258,17 @@
       try { await navigator.clipboard.writeText(`${dati.text} ${dati.url}`); di('Testo e link copiati.'); } catch { di(`Manda questo indirizzo: ${dati.url}`); }
     }
   });
+
+  // Le schermate vere si sfogliano anche con le frecce.
+  const fila = uno('.vera ul'), frecce = tutti('.sfoglia button');
+  const limiti = () => { frecce[0].disabled = fila.scrollLeft < 8; frecce[1].disabled = fila.scrollLeft > fila.scrollWidth - fila.clientWidth - 8; };
+  frecce.forEach(b => b.addEventListener('click', () => fila.scrollBy({ left: b.dataset.lato * (fila.firstElementChild.offsetWidth + 16), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })));
+  fila.addEventListener('scroll', limiti, { passive: true }); limiti();
+
+  // Schermo aperto e basso: la testata si toglie scendendo e torna risalendo.
+  const testata = uno('.testata');
+  let dov = scrollY;
+  addEventListener('scroll', () => { if (Math.abs(scrollY - dov) < 8) return; testata.classList.toggle('via', scrollY > dov && scrollY > 90); dov = scrollY; }, { passive: true });
 
   // La fascia gialla parte quando si vede. «Ferma» lascia sempre una frase intera, mai a metà del cambio.
   const fascia = uno('.nastro'), ferma = uno('.nastro button');

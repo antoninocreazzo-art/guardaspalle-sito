@@ -166,7 +166,7 @@ textarea{width:100%;font:inherit;font-size:1.1875rem;color:inherit;padding:18px 
 .comandi{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:18px;padding-top:12px}.punti{display:flex;gap:8px}.punti i{width:11px;height:11px;border-radius:9px;background:currentColor;opacity:.4;transition:width .25s}.punti .ora{width:30px;opacity:1}
 .comandi button{min-height:44px;padding:4px 18px;border:2px solid currentColor;border-radius:99px;background:none;font-weight:700;cursor:pointer;font-size:1.0625rem}
 #tel-mappa.allarme{animation:scossa .38s}
-#tel-mappa .schermo{animation:arriva .26s cubic-bezier(.2,.9,.3,1)}@keyframes arriva{from{transform:translateY(5%) scale(.97);opacity:.2}}
+#tel-mappa .schermo{animation:arriva .26s cubic-bezier(.2,.9,.3,1)}@keyframes arriva{from{transform:translate(var(--da,0),5%) scale(.97);opacity:.2}}
 
 .entra{animation:svela .35s both}
 .blocco{background:linear-gradient(#2b2352,#5536da);color:#fff}.schermo .orologio{font:800 4em/1 var(--titoli);text-align:center;margin:1.2em 0 .5em}
@@ -182,7 +182,7 @@ textarea{width:100%;font:inherit;font-size:1.1875rem;color:inherit;padding:18px 
 .limiti li{font-size:1.25rem;line-height:1.4;padding:16px 0;border-top:2px solid #4b4568}.limiti b{font-weight:700;color:var(--giallo)}
 .patto{margin-top:clamp(20px,3vw,40px);font:700 clamp(1.375rem,2.2vw,1.875rem)/1.25 var(--titoli);color:#fff;max-width:34em}
 
-.video{background:var(--tenue);padding:clamp(64px,8vw,110px) var(--lato);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.700fr);gap:clamp(28px,4vw,64px);align-items:center}
+.video{background:var(--tenue);padding:clamp(64px,8vw,110px) var(--lato);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.700fr);gap:clamp(28px,4vw,64px);align-items:start}
 .video h2{font-size:clamp(2.125rem,4vw,3.5rem);margin-bottom:18px}
 video{width:100%;height:auto;aspect-ratio:9/16;max-width:min(380px,40svh);justify-self:center;border-radius:20px;background:var(--ink);display:block}
 
@@ -336,12 +336,98 @@ html.fermo{overflow:hidden}
 .bottone.sempre{left:0;right:0;bottom:0;border-radius:0;background:var(--ink);box-shadow:none;transform:none;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}.sempre span{flex:1;display:grid;place-items:center;min-height:52px;border-radius:99px;background:var(--giallo);color:var(--ink)}
 [data-stato=attesa] .sempre .se-uscita,[data-stato=uscita] .sempre .se-attesa{display:none}
 @media(min-width:761px){.prendi .occhioni{opacity:.4;right:-50vw}}
-@media(min-width:760px) and (max-width:1080px) and (min-height:481px){.rete{margin-inline:-22px;gap:16px}}
-/* da chiuso l'avviso rosso deve vedersi già nel primo sguardo alla mappa */
-@media(max-width:639px) and (min-height:481px){
-  .mappa .intro{gap:10px;margin-bottom:6px}.schede{padding:8px 0;gap:7px}.schede button{min-height:46px;padding:5px 13px;font-size:1rem}
-  .gruppo>ul>.viva{padding-top:2px}.gruppo>ul>li>button{min-height:52px}.gruppo>ul>.viva>p{font-size:1.0625rem;line-height:1.32}#tel-mappa{margin-top:10px}
-  #tel-mappa .schermo{padding-top:1.1em}#tel-mappa .chiamata .ora{margin-top:.2em}#tel-mappa .chiamata .chi{font-size:1.55em;white-space:normal}#tel-mappa .striscia{margin-top:.5em}#tel-mappa .striscia b{font-size:1.2em}
+
+/* ---------- la mappa sui telefoni: un palco che va da solo ---------- */
+.storie,.palco-titolo,.palco-testo,.passo,.dopo-argomento{display:none}
+.passo{width:48px;font-size:1.75rem!important;line-height:1;padding:0 0 4px!important}
+@media(max-width:639px),(max-width:1080px) and (max-height:480px),(min-width:1081px) and (max-height:560px){
+  .mappa{padding-top:44px;padding-bottom:44px}.mappa .intro{gap:12px;margin-bottom:10px}.legenda{font-size:1.0625rem;gap:6px 18px}
+  .rete{display:flex;flex-direction:column;align-items:stretch}
+  .schede{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 0;margin:0 calc(8px - var(--lato)) 10px;scroll-margin-top:-6px}
+  .schede button{min-height:50px;padding:4px 6px;font-size:1rem;line-height:1.1;white-space:normal;border-radius:18px}
+  .centro{display:block;order:1;background:#fff;color:var(--ink);border-radius:26px;margin:0 calc(8px - var(--lato)) 14px;padding:12px 14px 16px;scroll-margin-top:-6px;touch-action:pan-y;overflow:hidden}
+  .storie{display:flex;gap:5px;height:5px}.storie i{flex:1;border-radius:5px;background:#d9d2fb;overflow:hidden}.storie b{display:block;height:100%;background:var(--viola);border-radius:5px;transform:scaleX(0);transform-origin:left}
+  .storie .fatta b,.storie .ora b{transform:none}.storie.va .ora b{animation:riempi var(--dura) linear both}
+  .palco-titolo{display:grid;align-content:center;min-height:68px;font:800 1.3125rem/1.08 var(--titoli);letter-spacing:-.01em;padding:5px 88px 7px 2px}.palco-titolo small{font:600 1rem/1.25 Atkin,Verdana,sans-serif;letter-spacing:0;color:#4b4568}
+  .palco-testo{display:block;font-size:1.125rem;line-height:1.4;padding:10px 2px 0;min-height:7em}
+  #tel-mappa{--w:min(300px,calc(100vw - 60px),calc((100svh - 222px)/1.95));margin:0 auto;box-shadow:inset 0 0 0 .12em #4b4568}
+  .scena{position:relative}.centro{position:relative}.comandi{position:static;padding:0}.punti,.rivedi{display:none}.comandi .ferma{position:absolute;top:-62px;right:0;min-height:44px;padding:4px 14px;font-size:1rem}.comandi .passo{display:grid;place-items:center;position:absolute;top:50%;left:-6px;width:46px;height:46px;min-height:0;background:#fff;z-index:2}.comandi .passo[data-passo="1"]{left:auto;right:-6px}
+  .ala{order:2}.gruppo>ul>li>button{min-height:52px;font-size:1.125rem}.gruppo>ul>li>button::after{content:"›"}
+  .gruppo>ul>.viva{border-radius:16px;margin:0 -10px;padding:0 10px;border-color:transparent}.gruppo>ul>.viva>button{font:700 1.125rem/1.2 Atkin,Verdana,sans-serif}.gruppo>ul>.viva>p{display:none}.gruppo>ul>.viva+li{border-color:transparent}
+  .dopo-argomento{display:flex;order:3;align-items:center;justify-content:center;min-height:56px;margin-top:16px;padding:8px 18px;border:2px solid #fff;border-radius:99px;background:none;color:#fff;font:700 1.125rem/1.15 Atkin,Verdana,sans-serif;cursor:pointer}
 }
-@media(max-width:400px){.schede{gap:7px}.schede button{padding:6px 13px;font-size:1rem}}
+@keyframes riempi{from{transform:scaleX(0)}to{transform:none}}
+/* telefono coricato: scena a sinistra, parole a destra */
+@media(max-width:1080px) and (max-height:480px),(min-width:1081px) and (max-height:560px){
+  .rete{max-width:760px}.centro{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:4px 22px}
+  .scena{display:contents}.comandi{display:flex}.comandi :is(.ferma,.passo,.passo[data-passo="1"]){position:static}#tel-mappa{--w:230px!important;width:20em;height:39em;font-size:11.5px;margin:0;padding:.55em;border-radius:2.7em;grid-area:1/1/5/2}
+  #tel-mappa .schermo{position:absolute;inset:.55em;min-height:0;border-radius:2.2em}
+  .storie{grid-area:1/2}.palco-titolo{grid-area:2/2}.palco-testo{grid-area:3/2}.comandi{grid-area:4/2;justify-content:flex-start}
+}
+/* ---------- aperto: un argomento per volta, tutto in uno schermo ---------- */
+@media(min-width:640px) and (max-width:1080px) and (min-height:481px){
+  #tel-mappa{--w:min(300px,calc((100svh - 36px)/1.95));width:20em;height:39em;font-size:calc(var(--w)/20)}
+  .schede button{font-size:1.0625rem}.comandi{flex-wrap:nowrap}.comandi button{min-height:46px;padding:4px 16px;font-size:1.0625rem}
+  .ala .gruppo{display:none}.ala .gruppo.scelto{display:contents}.ala:not(:has(.scelto)){display:none}.ala h3{display:none}
+  .sinistra .gruppo>ul>li{text-align:left}.sinistra .gruppo>ul>li>button{flex-direction:row;text-align:left}
+  .gruppo>ul>li{min-height:44px;flex:1 1 44px;max-height:72px}.gruppo>ul>.viva{flex:0 0 auto;max-height:none;padding:12px 16px}
+  .gruppo>ul>li>button{font-size:1.125rem}.gruppo>ul>.viva>button{font-size:1.375rem}
+}
+@media(min-width:640px) and (max-width:759px) and (min-height:481px){
+  #tel-mappa{--w:min(300px,calc((100svh - 220px)/1.95))}.rete{grid-template-columns:auto minmax(0,1fr);gap:0 30px}
+  .ala{min-height:calc(min(585px,100svh - 220px) - 66px)}.comandi{left:calc(100% + 30px)}.gruppo>ul>li>button{font-size:1.0625rem}
+}
 @media(min-width:640px) and (max-width:695px) and (min-height:481px){.comandi{position:static;padding-top:14px}}
+@media(min-width:760px) and (max-width:1080px) and (min-height:481px){
+  .mappa{padding:36px 24px 40px}.mappa .intro{gap:10px;margin-bottom:18px}.mappa .intro h2{font-size:2.5rem}.mappa .intro br{display:none}
+  .rete{height:auto;min-height:min(585px,100svh - 36px);grid-template-columns:196px auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 26px;scroll-margin-top:-66px}
+  .schede{display:flex!important;flex-direction:column;flex-wrap:nowrap;overflow:visible;gap:7px;grid-area:1/1}.schede button{min-height:46px;text-align:left;white-space:normal;line-height:1.1;border-radius:18px;padding:5px 14px}
+  .centro,.scena{display:contents}#tel-mappa{grid-area:1/2/3/3;align-self:start}
+  .comandi{grid-area:2/1;align-self:end;justify-content:flex-start;flex-wrap:wrap;gap:10px;padding:0}.punti{width:100%}
+  .ala,.ala.destra{grid-area:1/3/3/4;height:auto}
+}
+
+/* ---------- il resto del sito sui telefoni ---------- */
+/* aperto in orizzontale: la testata si toglie scendendo e torna appena si risale */
+@media(min-width:640px) and (max-width:1080px) and (max-height:700px){.testata{transition:transform .25s}.testata.via:not(:focus-within,:has([open])){transform:translateY(-101%)}
+  .apertura{padding-block:22px 26px;min-height:calc(100svh - 70px)}.apertura h1{font-size:min(6.7vw,9.6svh)}.parole{gap:14px}.azioni{gap:10px 12px}.azioni .bottone{padding-inline:22px;font-size:1.125rem;min-height:52px}
+  .gioco{gap:10px}.gioco .tel{--w:min(300px,calc((100svh - 160px)/1.95))}}
+@media(min-width:761px) and (max-width:1080px){.aiuto fieldset{position:sticky;top:18px}}
+@media(max-width:1080px){.nota{font-size:1.0625rem}}
+@media(max-width:760px){
+  .apertura{padding-top:16px;gap:24px}.gioco .tel{--w:min(320px,84vw,calc((100svh - 160px)/1.95))}
+  .controlla,.dubbi,.video,.limiti,.vera{padding-block:48px}
+  .prendi{padding-bottom:36vw}.prendi .occhioni{width:120vw;right:-34vw;bottom:-12vw}
+  .squillino small{font-size:1.0625rem!important}
+  .vera li{flex-basis:min(60vw,250px)}
+}
+@media(max-width:430px){fieldset{grid-template-columns:1fr}fieldset label{min-height:56px;font-size:1.125rem;padding:8px 14px;gap:14px}fieldset input{width:26px;height:26px}}
+@media(min-width:431px) and (max-width:760px){fieldset label{font-size:1.0625rem}fieldset input{width:24px;height:24px}}
+@media(max-width:639px) and (max-height:700px){.apertura h1{font-size:min(12vw,7.6svh)}.parole{gap:13px}}
+.sfoglia{display:none}
+@media(max-width:760px){.sfoglia{display:flex;gap:12px;justify-content:center}.sfoglia button{width:56px;height:52px;border:2px solid #fff;border-radius:99px;background:none;color:#fff;font:700 1.75rem/1 var(--titoli);cursor:pointer;padding-bottom:4px}.sfoglia button:disabled{opacity:.4}}
+/* movimento mentre si scorre: si sposta solo la grafica, le parole restano sempre leggibili */
+@media(prefers-reduced-motion:no-preference) and (max-width:1080px){
+  .truffa[data-vista=inizio] .bottone.giallo{animation:suona 2.6s infinite}
+  @supports(animation-timeline:view()){
+    .vera li img{animation:entra-schermo linear both;animation-timeline:view(inline);animation-range:entry 0% cover 45%}
+    .video video{animation:sale linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+    .prendi .occhioni,.apertura .occhioni{animation:gira-occhi linear both;animation-timeline:view()}
+    .limiti li{animation:scivola linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  }
+}
+@keyframes suona{0%,60%,100%{transform:none}64%,72%,80%{transform:rotate(-2.2deg) scale(1.03)}68%,76%,84%{transform:rotate(2.2deg) scale(1.03)}}
+@keyframes entra-schermo{from{transform:perspective(900px) rotateY(-22deg) scale(.9)}}
+@keyframes sale{from{transform:translateY(46px) scale(.9)}}
+@keyframes gira-occhi{from{rotate:-7deg}to{rotate:7deg}}
+@keyframes scivola{from{transform:translateX(26px)}}
+/* scritte dentro il telefono più grandi, e mai un telefono troppo piccolo da leggere */
+@media(max-width:639px) and (min-height:481px){#tel-mappa{--w:clamp(min(208px,100vw - 60px),(100svh - 292px)/1.95,min(300px,100vw - 60px));width:var(--w);height:calc(var(--w)*1.95);font-size:calc(var(--w)/18)}}
+@media(min-width:640px) and (max-width:1080px) and (min-height:481px){#tel-mappa{width:var(--w);height:calc(var(--w)*1.95);font-size:calc(var(--w)/18.6)}}
+@media(max-width:639px){#tel-mappa .capo{font-size:.95em;gap:.35em}#tel-mappa .capo span{padding:.35em .5em;font-size:.85em}#tel-mappa .capo svg{width:1.8em}}
+#tel-mappa:has(.verde){animation:squilla-tel .5s .1s 2}@keyframes squilla-tel{20%,60%{transform:translateX(-3px) rotate(-.7deg)}40%,80%{transform:translateX(3px) rotate(.7deg)}}
+@media(min-width:640px){.bottone.sempre{display:none!important}}
+/* nel primo schermo del telefono si affaccia subito il telefono che squilla: la nota va sotto */
+@media(max-width:639px) and (orientation:portrait){.apertura{gap:14px}.apertura .parole{display:contents}.apertura .parole>*{justify-self:start}.apertura .gioco{order:2;margin-top:4px}.apertura .parole>.nota{order:3}}
+.limiti,.video{overflow-x:clip}
+@media(min-width:640px) and (max-width:1080px){.testata .se-attesa .lungo{display:none}.testata .se-attesa .corto{display:inline}}

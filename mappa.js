@@ -5,8 +5,8 @@
   const telefono = document.querySelector('#tel-mappa'), centro = sezione.querySelector('.centro');
   const voci = [...sezione.querySelectorAll('.gruppo > ul > li')];
   const largo = matchMedia('(min-width: 640px) and (max-width: 1080px) and (min-height: 481px), (min-width: 1081px) and (min-height: 561px)'), fermo = matchMedia('(prefers-reduced-motion: reduce)');
-  // Nelle finestre medie si vede un argomento per volta, con i suoi fili. Il giro da solo è solo per gli schermi larghi.
-  const medio = matchMedia('(min-width: 640px) and (max-width: 759px) and (min-height: 481px)'), ampio = matchMedia('(min-width: 1081px) and (min-height: 561px)');
+  // Nelle finestre medie si vede un argomento per volta, con i suoi fili. Il giro parte da solo dappertutto, e si ferma appena si sceglie qualcosa.
+  const medio = matchMedia('(min-width: 640px) and (max-width: 1080px) and (min-height: 481px)');
 
   const ic = (id, classe = '') => `<svg class="${classe}" aria-hidden="true"><use href="#${id}"/></svg>`;
   const capo = (nota = '') => `<p class="capo">${ic('occhiali')}Guardaspalle${nota && ` <span>${nota}</span>`}</p>`;
@@ -56,8 +56,12 @@
     segnale: [banca('Nuovo bonifico', 'A un destinatario nuovo', '2.400 €'), `<div class="schermo banchetta"><p class="capo">Banca di prova</p><p class="t">Bonifico sospeso</p><p>C'è una telefonata sospetta in corso. Chiama tu la banca.</p><p class="riquadro">Dimostrazione: nessuna banca è ancora collegata.</p></div>`],
   };
 
+  const gruppi = [...sezione.querySelectorAll('.gruppo')], schede = sezione.querySelector('.schede');
+  const dopo = Object.assign(document.createElement('button'), { type: 'button', className: 'dopo-argomento' });
+  rete.append(dopo);
   const scena = sezione.querySelector('.scena'), punti = scena.querySelector('.punti');
-  let attiva = null, orologio = 0, dove = 0, giro = true;
+  const storie = sezione.querySelector('.storie'), palcoTitolo = sezione.querySelector('.palco-titolo'), palcoTesto = sezione.querySelector('.palco-testo');
+  let attiva = null, orologio = 0, dove = 0, giro = !fermo.matches;
   const recita = id => {
     clearTimeout(orologio);
     const passi = scene[id];
@@ -66,19 +70,48 @@
       telefono.innerHTML = passi[i];
       telefono.classList.toggle('allarme', /class="schermo avviso/.test(passi[i]));
       [...punti.children].forEach((p, k) => p.classList.toggle('ora', k === i));
-      if (i + 1 < passi.length) orologio = setTimeout(mostra, i ? 3800 : 2300, i + 1);
-      // Finché nessuno tocca, su schermo largo la mappa passa da sola alla voce dopo.
-      else if (giro && ampio.matches && !fermo.matches) orologio = setTimeout(() => { if (giro) apri(voci[(voci.indexOf(attiva) + 1) % voci.length]); }, 4200);
+      if (i + 1 < passi.length) orologio = setTimeout(mostra, i ? 4400 : 1700, i + 1);
+      // Finché nessuno tocca, la mappa passa da sola alla voce dopo.
+      else if (giro) orologio = setTimeout(() => { if (giro) avanti(); }, 5600);
     };
+    segna(passi.length);
     mostra(fermo.matches ? passi.length - 1 : 0);
   };
+  // Le barrette in alto, sui telefoni: una per voce, quella in corso si riempie mentre la scena va avanti.
+  const segna = passi => {
+    const sorelle = [...attiva.parentNode.children], n = sorelle.indexOf(attiva);
+    storie.innerHTML = sorelle.map((_, i) => `<i class="${i < n ? 'fatta' : i === n ? 'ora' : ''}"><b></b></i>`).join('');
+    storie.style.setProperty('--dura', `${passi > 1 ? 1700 + 4400 * (passi - 2) + 5600 : 5600}ms`);
+    storie.classList.toggle('va', giro);
+  };
   const pausa = scena.querySelector('.ferma');
-  pausa.hidden = !ampio.matches;
-  const ferma = () => { giro = false; pausa.hidden = true; };
-  pausa.addEventListener('click', () => { ferma(); clearTimeout(orologio); });
+  pausa.hidden = fermo.matches;
+  const ferma = () => { giro = false; pausa.textContent = 'Riparti'; storie.classList.remove('va'); };
+  pausa.addEventListener('click', () => {
+    if (giro) { ferma(); clearTimeout(orologio); return; }
+    giro = true; pausa.textContent = 'Ferma'; recita(attiva.firstElementChild.dataset.f);
+  });
+  // Voce dopo: su telefono, se si sta già leggendo l'elenco qui sotto, si resta nello stesso argomento.
+  const avanti = (verso = 1, aMano = false) => {
+    const sorelle = [...attiva.parentNode.children], k = sorelle.indexOf(attiva) + verso;
+    const legge = !aMano && !largo.matches && attiva.closest('.ala').getBoundingClientRect().top < innerHeight - 60;
+    const nuova = legge ? sorelle[(k + sorelle.length) % sorelle.length] : voci[(voci.indexOf(attiva) + verso + voci.length) % voci.length];
+    telefono.style.setProperty('--da', verso > 0 ? '14%' : '-14%');
+    apri(nuova, true);
+  };
+  scena.querySelectorAll('.passo').forEach(b => b.addEventListener('click', () => { ferma(); avanti(+b.dataset.passo, true); }));
+  // Con il dito: si sfoglia a destra e a sinistra. Lo scorrimento in verticale resta quello della pagina.
+  let dito = null;
+  centro.addEventListener('pointerdown', e => { dito = e.pointerType === 'mouse' || largo.matches && !medio.matches ? null : { x: e.clientX, y: e.clientY }; });
+  centro.addEventListener('pointerup', e => {
+    if (!dito) return;
+    const x = e.clientX - dito.x, y = e.clientY - dito.y; dito = null;
+    if (Math.abs(x) > 45 && Math.abs(x) > 1.6 * Math.abs(y)) { ferma(); avanti(x < 0 ? 1 : -1, true); }
+  });
+  centro.addEventListener('pointercancel', () => { dito = null; });
   // Su telefono la scena parte quando si vede, non mentre si legge il testo.
   let inVista = false, sospesa = '';
-  const comincia = id => { if (inVista) { sospesa = ''; recita(id); } else { sospesa = id; clearTimeout(orologio); telefono.innerHTML = scene[id][0]; punti.innerHTML = scene[id].map(() => '<i></i>').join(''); } };
+  const comincia = id => { if (inVista) { sospesa = ''; recita(id); } else { sospesa = id; clearTimeout(orologio); segna(1); storie.classList.remove('va'); telefono.innerHTML = scene[id][0]; punti.innerHTML = scene[id].map(() => '<i></i>').join(''); } };
   new IntersectionObserver(e => { inVista = e.at(-1).isIntersecting; if (inVista && sospesa) comincia(sospesa); if (!inVista && giro && attiva) { sospesa = attiva.firstElementChild.dataset.f; clearTimeout(orologio); } }, { threshold: .38 }).observe(telefono);
 
   // I fili uniscono ogni voce al telefono.
@@ -101,26 +134,21 @@
   const segui = () => { tira(); gira = performance.now() < fine ? requestAnimationFrame(segui) : 0; };
   const muovi = ms => { fine = performance.now() + ms; gira ||= requestAnimationFrame(segui); };
 
-  const posa = () => {
-    const casa = largo.matches ? centro : attiva;
-    if (casa && scena.parentNode !== casa) casa.append(scena);
-  };
   const apri = (v, daSola = false) => {
     if (v === attiva) return;
-    const prima = largo.matches ? 0 : v.getBoundingClientRect().top;
     attiva?.classList.remove('viva'); attiva?.firstElementChild.setAttribute('aria-expanded', 'false');
     attiva = v;
     voci.forEach(x => { x.firstElementChild.tabIndex = x === v ? 0 : -1; });
+    gruppi.forEach((g, i) => { const suo = g.contains(v); g.classList.toggle('scelto', suo); schede.children[i]?.setAttribute('aria-pressed', suo); });
+    dopo.textContent = `Argomento dopo: ${gruppi[(gruppi.findIndex(g => g.contains(v)) + 1) % gruppi.length].querySelector('h3').textContent}`;
+    const fra = [...v.parentNode.children];
+    palcoTitolo.innerHTML = `<small>${fra.indexOf(v) + 1} di ${fra.length}</small>`; palcoTitolo.append(v.firstElementChild.textContent); palcoTesto.innerHTML = v.querySelector('p').innerHTML;
     v.classList.add('viva'); v.firstElementChild.setAttribute('aria-expanded', 'true');
     linee.forEach((l, i) => l.classList.toggle('viva', voci[i] === v));
     fili.append(linee[voci.indexOf(v)]);
-    posa();
     comincia(v.firstElementChild.dataset.f);
-    // Su telefono la voce toccata resta dov'era, anche se quella di prima si richiude; se non ci sta, sale in cima.
-    if (!largo.matches && !daSola) {
-      scrollBy({ top: v.getBoundingClientRect().top - prima, behavior: 'instant' });
-      if (v.getBoundingClientRect().bottom > innerHeight) v.scrollIntoView({ block: 'start', behavior: fermo.matches ? 'instant' : 'smooth' });
-    }
+    // Su telefono, scelta una voce dall'elenco, si torna su a vedere la scena.
+    if (!largo.matches && !daSola) centro.scrollIntoView({ block: 'start', behavior: fermo.matches ? 'instant' : 'smooth' });
     muovi(420);
   };
   // Conta solo il mouse che si muove: se sono le voci a spostarsi sotto il mouse fermo, non cambia niente.
@@ -128,23 +156,20 @@
   voci.forEach(v => {
     v.addEventListener('pointermove', e => { const ora = `${e.clientX},${e.clientY}`; if (ora === punto) return; punto = ora; if (e.pointerType === 'mouse' && largo.matches && v !== attiva) { clearTimeout(dove); dove = setTimeout(() => { ferma(); apri(v); }, 70); } });
     v.addEventListener('pointerleave', () => clearTimeout(dove));
-    v.addEventListener('click', e => { if (e.target.closest('.scena')) return; clearTimeout(dove); ferma(); v === attiva ? recita(v.firstElementChild.dataset.f) : apri(v); });
+    v.addEventListener('click', e => { if (e.target.closest('.scena')) return; clearTimeout(dove); ferma(); if (v !== attiva) return apri(v); recita(v.firstElementChild.dataset.f); if (!largo.matches) centro.scrollIntoView({ block: 'start', behavior: fermo.matches ? 'instant' : 'smooth' }); });
     v.firstElementChild.addEventListener('focus', e => { if (largo.matches && e.target.matches(':focus-visible')) { ferma(); apri(v); v.scrollIntoView({ block: 'nearest', behavior: 'instant' }); } });
   });
   scena.querySelector('.rivedi').addEventListener('click', () => { ferma(); recita(attiva.firstElementChild.dataset.f); });
 
   // Su schermi stretti si vede un argomento alla volta.
-  const gruppi = [...sezione.querySelectorAll('.gruppo')], schede = sezione.querySelector('.schede');
   const scegli = (n, toccata = false) => {
-    gruppi.forEach((g, i) => g.classList.toggle('scelto', i === n));
-    [...schede.children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
-    if (!largo.matches || medio.matches) apri(gruppi[n].querySelector('li'), true);
-    if (toccata) schede.scrollIntoView({ block: 'start', behavior: fermo.matches ? 'instant' : 'smooth' });
+    apri(gruppi[n].querySelector('li'), true);
+    if (toccata && !(medio.matches && innerWidth > 759)) schede.scrollIntoView({ block: 'start', behavior: fermo.matches ? 'instant' : 'smooth' });
   };
   schede.innerHTML = gruppi.map((g, i) => `<button type="button" data-n="${i}">${g.querySelector('h3').textContent}</button>`).join('');
-  schede.addEventListener('click', e => { if (e.target.dataset.n) { ferma(); scegli(+e.target.dataset.n, true); e.target.scrollIntoView({ block: 'nearest', inline: 'center' }); } });
+  schede.addEventListener('click', e => { if (e.target.dataset.n) { ferma(); scegli(+e.target.dataset.n, true); } });
+  dopo.addEventListener('click', () => { ferma(); scegli((gruppi.findIndex(g => g.contains(attiva)) + 1) % gruppi.length, true); });
   apri(voci[0], true);
-  scegli(0);
   // Una sola fermata di Tab: dentro la mappa ci si muove con le frecce.
   rete.addEventListener('keydown', e => {
     const qui = voci.findIndex(v => v.firstElementChild === e.target);
@@ -163,9 +188,13 @@
     nuova.firstElementChild.focus({ preventScroll: true });
     nuova.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   });
-  medio.addEventListener('change', () => { gruppi.forEach((g, i) => { if (g.contains(attiva)) scegli(i); }); tira(); });
-  largo.addEventListener('change', () => { gruppi.forEach((g, i) => { if (g.contains(attiva)) scegli(i); }); posa(); tira(); });
-  new ResizeObserver(() => { posa(); tira(); }).observe(rete);
+  [medio, largo].forEach(m => m.addEventListener('change', tira));
+  new ResizeObserver(tira).observe(rete);
+  // Dai collegamenti si arriva dove la mappa sta tutta in uno schermo.
+  document.querySelectorAll('a[href="#funzioni"]').forEach(a => a.addEventListener('click', e => {
+    if (!medio.matches || innerHeight > 760) return;
+    e.preventDefault(); rete.scrollIntoView({ block: 'start', behavior: fermo.matches ? 'instant' : 'smooth' });
+  }));
   addEventListener('scroll', () => { if (largo.matches && inVista) muovi(60); }, { passive: true });
   document.fonts?.ready.then(tira);
 }
