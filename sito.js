@@ -1,0 +1,277 @@
+'use strict';
+{
+  const radice = document.documentElement;
+  const uno = (s, da = document) => da.querySelector(s);
+  const tutti = (s, da = document) => [...da.querySelectorAll(s)];
+  const fermo = matchMedia('(prefers-reduced-motion: reduce)');
+  const stretto = matchMedia('(max-width: 760px) and (orientation: portrait)');
+
+  // Oggi l'app non si scarica: "attesa" mostra come scriverci, "uscita" il pulsante per Google Play.
+  const metti = stato => {
+    radice.dataset.stato = stato;
+    tutti('[data-metti]').forEach(b => b.setAttribute('aria-pressed', b.dataset.metti === stato));
+  };
+  tutti('[data-metti]').forEach(b => b.addEventListener('click', () => metti(b.dataset.metti)));
+
+  // Gli occhiali guardano un punto dello schermo.
+  const occhioni = tutti('.occhioni');
+  const guarda = (x, y) => {
+    if (fermo.matches) return;
+    for (const o of occhioni) {
+      const r = o.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) continue;
+      const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * .6);
+      const d = Math.hypot(dx, dy) || 1, forza = Math.min(1, d / (innerWidth * .35)) * 5.4;
+      uno('.pupille', o).style.transform = `translate(${dx / d * forza}px,${dy / d * forza}px)`;
+    }
+  };
+  const guardaElemento = e => { const r = e.getBoundingClientRect(); guarda(r.left + r.width / 2, r.top + r.height / 2); };
+  let attesaOcchi = 0;
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || attesaOcchi) return;
+    attesaOcchi = requestAnimationFrame(() => { attesaOcchi = 0; guarda(e.clientX, e.clientY); });
+  }, { passive: true });
+  addEventListener('focusin', e => guardaElemento(e.target));
+
+  // La finta chiamata in apertura.
+  const apertura = uno('.apertura'), telefono = uno('#tel-prova');
+  const inviti = {
+    squilla: 'Provalo: rispondi alla chiamata.',
+    rosso: 'Ora tocca «Riattacca».',
+    chiusa: 'Fatto. Più giù trovi la truffa intera.',
+    rifiutata: 'Rifiutare va benissimo.',
+  };
+  let quota = 0;
+  apertura.addEventListener('click', e => {
+    const b = e.target.closest('[data-vai]');
+    if (!b) return;
+    const fase = b.dataset.vai;
+    if (fase === 'rosso') quota = scrollY;
+    const cambia = () => {
+      apertura.dataset.fase = fase;
+      uno('#invito').textContent = inviti[fase];
+      if (fase === 'squilla' && stretto.matches) scrollTo({ top: quota, behavior: 'instant' });
+      uno(`[data-solo=${fase}] button`)?.focus({ preventScroll: true });
+    };
+    // Su telefono l'avviso si prende tutto lo schermo, come nell'app.
+    if (document.startViewTransition && stretto.matches && !fermo.matches) document.startViewTransition(cambia); else cambia();
+    if (fase === 'rosso') navigator.vibrate?.([180, 90, 180]);
+    guardaElemento(telefono);
+  });
+  guardaElemento(telefono);
+
+  // La finta truffa. Gli avvisi scattano solo per ciò che l'app può vedere: numero, app aperta, codice arrivato.
+  const truffa = uno('.truffa');
+  const recita = {
+    ufficio: { dice: '«Ufficio antifrode della sua banca. Le stanno portando via 2.400 euro.»', trucco: ['La paura.', 'Chi ha paura smette di farsi domande.'], segnali: 1,
+      si: [['Oddio, che cosa faccio?', 'fretta'], ['Come faccio a sapere che è la banca?', 'dati'], ['Riattacco', 'salvo']] },
+    dati: { dice: '«Ho qui nome, indirizzo e le ultime cifre della carta. Vede che sono la banca?»', trucco: ['I tuoi dati veri.', 'Possono essere stati rubati altrove. Non provano niente.'], segnali: 1,
+      si: [['Va bene, mi dica', 'fretta'], ['Richiamo io la banca', 'salvo']] },
+    fretta: { dice: '«Resti in linea e apra l\'app della banca. La guido io, dobbiamo fare presto.»', trucco: ['La fretta.', 'Finché resti in linea non puoi chiedere consiglio a nessuno.'], segnali: 1,
+      si: [["Apro l'app", 'app'], ['Prima ne parlo con qualcuno', 'salvo']] },
+    app: { vista: 'app', segnali: 2 },
+    insiste: { dice: '«Non badi a quell\'avviso. Ora le arriva un codice: me lo legga.»', trucco: ['Ti mette contro chi ti aiuta.', 'Se ti dicono di ignorare un avviso, è il momento di riattaccare.'], segnali: 2,
+      si: [['Aspetto il codice', 'codice'], ['No, riattacco', 'salvo']] },
+    codice: { vista: 'codice', segnali: 3 },
+    salvo: { fine: 'Hai riattaccato. Bastava questo.', sotto: 'Adesso chiameresti tu la banca, al numero sul retro della carta. È la cosa giusta anche quando a chiamare è davvero la banca.' },
+    chiuso: { fine: 'Ha riattaccato Guardaspalle.', sotto: 'La chiamata si è chiusa prima che tu leggessi il codice. Se richiamano non rispondere: chiama tu la banca, al numero sul retro della carta.' },
+    perso: { fine: 'Qui i soldi sarebbero usciti.', sotto: "Succede a persone attente, di ogni età. Guardaspalle ti avvisa, ma l'ultima parola resta tua. Il codice non si legge a nessuno, mai." },
+  };
+  let timer = 0;
+  const bottoni = v => v.map(([t, p], i) => `<button type="button" class="bottone ${i ? 'scelto' : 'chiaro'}" data-passo="${p}">${t}</button>`).join('');
+  const vai = nome => {
+    const p = recita[nome];
+    clearInterval(timer);
+    truffa.dataset.vista = p.vista || (p.fine ? 'fine' : 'chiamata');
+    truffa.dataset.esito = p.fine ? (nome === 'perso' ? 'perso' : 'salvo') : '';
+    if (p.segnali) tutti('#segnali li').forEach((li, i) => li.classList.toggle('acceso', i < p.segnali));
+    if (p.dice || p.fine) {
+      uno('#battuta').textContent = p.dice || p.fine;
+      uno('#sotto').textContent = p.sotto || '';
+      uno('#sotto').hidden = !p.sotto;
+      uno('#trucco').hidden = !p.trucco;
+      if (p.trucco) uno('#trucco').innerHTML = `<b>${p.trucco[0]}</b> ${p.trucco[1]}`;
+      uno('#risposte').innerHTML = p.fine
+        ? '<div class="modulo se-attesa"><p class="campo">Vuoi questo avviso sul tuo telefono?</p><a class="bottone giallo" data-scrivi href="'+uno('#modulo a').getAttribute('href').replace(/&/g,'&amp;')+'">Voglio provarla</a><p class="nota">Si apre un\'email per info@guardaspalle.it, già scritta.</p></div><a class="bottone giallo se-uscita" href="#prendila">Scarica l\'app</a><button type="button" class="bottone scelto" data-manda>Falla provare a qualcuno</button><button type="button" class="bottone scelto" data-passo="ufficio">Rifai la chiamata</button>'
+        : bottoni(p.si);
+      truffa.classList.remove('parla');
+      if (p.dice) requestAnimationFrame(() => truffa.classList.add('parla'));
+    }
+    if (nome === 'codice') {
+      let n = 10;
+      const segna = () => { if (n === 10 || n === 5) uno('#annuncio').textContent = `Guardaspalle chiude la chiamata tra ${n} secondi`; uno('#secondi').textContent = n; uno('#barra').style.transform = `scaleX(${n / 10})`; };
+      segna();
+      timer = setInterval(() => { n -= 1; segna(); if (n <= 0) vai('chiuso'); }, 1000);
+    }
+    if (p.vista) navigator.vibrate?.([180, 90, 180]);
+    const titolo = p.vista ? uno(`[data-quando=${p.vista}] .t`) : uno('#battuta');
+    titolo.tabIndex = -1;
+    titolo.focus({ preventScroll: true });
+    const alto = truffa.getBoundingClientRect().top;
+    if (Math.abs(alto - 70) > 24) truffa.scrollIntoView({ block: 'start' });
+  };
+  truffa.addEventListener('click', e => { const b = e.target.closest('[data-passo]'); if (b) vai(b.dataset.passo); });
+
+  // Mentre l'avviso occupa lo schermo del telefono, la pagina dietro non scorre e non si raggiunge.
+  const blocca = () => {
+    const pieno = matchMedia('(max-width:760px) and (orientation:portrait)').matches;
+    const chi = !pieno ? null : ['rosso', 'chiusa'].includes(apertura.dataset.fase) ? apertura : ['app', 'codice'].includes(truffa.dataset.vista) ? truffa : null;
+    document.documentElement.classList.toggle('fermo', !!chi);
+    tutti('.salta,.testata,section,footer,.sempre').forEach(e => { e.inert = !!chi && !e.contains(chi); });
+  };
+  new MutationObserver(blocca).observe(apertura, { attributeFilter: ['data-fase'] });
+  new MutationObserver(blocca).observe(truffa, { attributeFilter: ['data-vista'] });
+  matchMedia('(max-width:760px) and (orientation:portrait)').addEventListener('change', blocca);
+
+  // Controllo di un messaggio con il motore dell'app (motore.js, caricato solo quando serve).
+  const esempi = [
+    ['Mamma, ho cambiato numero', 'Ciao mamma, ho cambiato numero, questo è quello nuovo. Mi servono 900 euro oggi per una bolletta, te li ridò domani.'],
+    ['Il pacco fermo', 'Il tuo pacco è in giacenza. Paga 1,99 euro per la riconsegna su https://consegna-pacchi.example.top/paga entro oggi.'],
+    ['La pizza alle 8', 'Ci vediamo alle 8 per la pizza? Porto io il dolce.'],
+  ];
+  const messaggio = uno('#messaggio'), verdetto = uno('#verdetto');
+  uno('#esempi').insertAdjacentHTML('beforeend', esempi.map(([t], i) => `<button type="button" data-esempio="${i}">${t}</button>`).join(''));
+  let motore;
+  const caricaMotore = () => motore ||= new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = 'motore.js'; s.onload = () => ok(GuardaspalleMotore); s.onerror = () => { motore = null; no(new Error('motore')); };
+    document.head.append(s);
+  });
+  // Si prepara quando ti avvicini: così risponde subito, anche se poi togli la rete.
+  new IntersectionObserver((e, o) => {
+    if (!e[0].isIntersecting) return;
+    o.disconnect();
+    caricaMotore().then(m => (self.requestIdleCallback || setTimeout)(() => m.chiedi('ciao'))).catch(() => {});
+  }, { rootMargin: '900px' }).observe(messaggio);
+  const scheda = (tipo, titolo, righe, link) => {
+    const d = document.createElement('div'), h = document.createElement('h3');
+    d.className = 'verdetto ' + tipo; h.textContent = titolo; d.append(h);
+    righe.forEach(r => { const p = document.createElement('p'); p.textContent = r; d.append(p); });
+    if (link) { const a = document.createElement('a'); a.href = '#aiuto'; a.textContent = 'Ho già fatto quello che chiedeva'; d.append(a); }
+    verdetto.replaceChildren(d);
+    if (d.getBoundingClientRect().bottom > innerHeight) d.scrollIntoView({ block: 'nearest' });
+  };
+  const esamina = async () => {
+    const testo = messaggio.value.trim();
+    if (!testo) { verdetto.replaceChildren(); messaggio.focus(); return; }
+    try {
+      const r = JSON.parse((await caricaMotore()).chiedi(testo));
+      if (r.livello === 'niente') scheda('', 'Non ho trovato i segnali che conosco', ['Non è un via libera. Se chi scrive chiede soldi o un codice, chiamalo tu al numero che conosci già.']);
+      else scheda(r.livello, r.titolo, [...r.righe, ...r.motivi], true);
+    } catch { scheda('attenzione', 'Non sono riuscito a controllarlo', ['Nel dubbio non aprire link e non dare codici.']); }
+  };
+  uno('#controllo').addEventListener('submit', e => { e.preventDefault(); esamina(); });
+  uno('#esempi').addEventListener('click', e => { const b = e.target.closest('[data-esempio]'); if (b) { messaggio.value = esempi[b.dataset.esempio][1]; esamina(); } });
+
+  // Il pulsante in basso sparisce dove darebbe fastidio.
+  const video = uno('#video video'), sempre = uno('.sempre'), sopra = new Set();
+  const vede = new IntersectionObserver(voci => {
+    voci.forEach(v => v.isIntersecting ? sopra.add(v.target) : sopra.delete(v.target));
+    sempre.hidden = sopra.size > 0;
+  }, { rootMargin: '-15% 0px 0px 0px' });
+  [uno('.vera'), apertura, truffa, uno('.schede'), uno('.rete'), uno('.esempi'), uno('#controllo'), video, uno('.capitoli'), uno('.aiuto'), uno('.prendi')].forEach(e => vede.observe(e));
+
+  // Video: i pulsanti saltano al punto giusto e si accende quello in corso.
+  const capitoli = tutti('.capitoli button');
+  video.addEventListener('timeupdate', () => {
+    const ora = capitoli.filter(b => video.currentTime >= +b.dataset.t - .3).pop();
+    capitoli.forEach(b => b.setAttribute('aria-current', b === ora));
+  });
+  uno('.capitoli').addEventListener('click', e => {
+    const t = e.target.dataset.t;
+    if (!t) return;
+    const salta = () => { video.currentTime = +t; video.play().catch(() => {}); };
+    if (video.readyState) salta(); else { video.addEventListener('loadedmetadata', salta, { once: true }); video.preload = 'metadata'; video.load(); }
+    video.scrollIntoView({ block: 'nearest' });
+  });
+  const menu = uno('.menu');
+  addEventListener('click', e => { if (!menu.contains(e.target) || e.target.closest('.menu a')) menu.open = false; });
+  menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.open = false; uno('summary', menu).focus(); } });
+
+  // Temo una truffa: stessi passi della guida dentro l'app.
+  const fatti = [
+    ['bonifico', 'Ho fatto un bonifico'],
+    ['codici', 'Ho dato codici, PIN o password'],
+    ['app', "Ho installato un'app o condiviso lo schermo"],
+    ['carta', 'Ho dato i dati della carta'],
+    ['account', 'Mi hanno rubato un account'],
+    ['consegna', 'Ho consegnato soldi o oggetti a qualcuno'],
+  ];
+  const guida = [
+    ['Subito', [
+      ['consegna', 'Chiama il 112. Non incontrare di nuovo nessuno e non consegnare altro.'],
+      ['', 'Chiudi la telefonata. Non rispondere se richiamano, nemmeno se compare il numero della banca.'],
+      ['app', 'Metti questo telefono in modalità aereo e usa un altro telefono per i prossimi passi.'],
+      ['', "Chiama la banca al numero sul retro della carta e di' la parola «frode»."],
+      ['', 'Chiedi il blocco di conto online, app e carte, e dei bonifici non ancora eseguiti.'],
+      ['bonifico', 'Chiedi il richiamo per frode di ogni bonifico già partito, uno per uno.'],
+      ['carta', 'Fai bloccare la carta e chiedi il disconoscimento degli addebiti che non riconosci.'],
+      ['account', "Riprendi l'account dalla pagina ufficiale, che cerchi tu, e avvisa amici e parenti in un altro modo."],
+      ['codici', 'Se hai altri conti o carte, ripeti la chiamata per ogni banca.'],
+    ]],
+    ["Entro un'ora", [
+      ['', "Conferma per iscritto alla banca ciò che hai chiesto. Tieni numero di pratica, nome dell'operatore e orario."],
+      ['', 'Salva le prove con foto dello schermo: chiamate, messaggi, avvisi della banca, movimenti.'],
+      ['codici app', 'Da un altro telefono o computer cambia le password di banca ed email.'],
+      ['app', "Annota il nome dell'app installata, poi toglila."],
+    ]],
+    ['Entro 24-48 ore', [
+      ['', 'Presenta denuncia-querela a Polizia o Carabinieri, di persona, e mandane copia alla banca.'],
+    ]],
+  ];
+  const campo = uno('#scelte'), piano = uno('#piano');
+  campo.insertAdjacentHTML('beforeend', fatti.map(([id, t]) => `<label><input type="checkbox" id="fatto-${id}" value="${id}"><span>${t}</span></label>`).join(''));
+  const scrivi = () => {
+    const si = tutti(':checked', campo).map(c => c.value);
+    const aperti = tutti('details', piano).map(d => d.open);
+    piano.innerHTML = guida.map(([quando, voci], n) => {
+      const righe = voci.filter(([per]) => !per || per.split(' ').some(p => si.includes(p)));
+      const lista = `<ol>${righe.map(([per, t]) => `<li${per ? ' class="nuovo"' : ''}><span>${t}</span></li>`).join('')}</ol>`;
+      return n ? `<details${aperti[n - 1] ?? !stretto.matches ? ' open' : ''}><summary>${quando}</summary>${lista}</details>` : `<h3>${quando}</h3>${lista}`;
+    }).join('');
+  };
+  campo.addEventListener('change', scrivi);
+  scrivi();
+
+  // Messaggio breve in basso.
+  const avvisino = uno('#avvisino');
+  let togli = 0;
+  const di = testo => { avvisino.textContent = testo; avvisino.hidden = false; clearTimeout(togli); togli = setTimeout(() => { avvisino.hidden = true; }, testo.length < 25 ? 1800 : 4500); };
+
+  // All'uscita ogni pulsante porta dritto a Google Play: un tocco solo.
+  document.addEventListener('click', async e => {
+    const a = e.target.closest('a[href="#prendila"]');
+    if (a && radice.dataset.stato === 'uscita') { e.preventDefault(); di('Qui si aprirà la pagina di Guardaspalle su Google Play.'); return; }
+    if (e.target.closest('[data-scrivi]')) { di('Se la posta non si apre, scrivi a info@guardaspalle.it'); return; }
+    if (e.target.closest('[data-copia]')) {
+      try { await navigator.clipboard.writeText('info@guardaspalle.it'); di('Indirizzo copiato.'); } catch { di('Scrivi a info@guardaspalle.it'); }
+      return;
+    }
+    if (!e.target.closest('[data-manda]')) return;
+    const dati = { title: 'Guardaspalle', text: 'Prova la finta truffa: fa vedere che cosa dice chi chiama e quando riattaccare.', url: 'https://guardaspalle.it/#truffa' };
+    try { await navigator.share(dati); } catch (err) {
+      if (err.name === 'AbortError') return;
+      try { await navigator.clipboard.writeText(`${dati.text} ${dati.url}`); di('Testo e link copiati.'); } catch { di(`Manda questo indirizzo: ${dati.url}`); }
+    }
+  });
+
+  // La fascia gialla parte quando si vede. «Ferma» lascia sempre una frase intera, mai a metà del cambio.
+  const fascia = uno('.nastro'), ferma = uno('.nastro button');
+  let voluta = false, inVista = false;
+  const muovi = () => fascia.classList.toggle('ferma', voluta || !inVista);
+  if (self.IntersectionObserver && fascia.getAnimations) {
+    ferma.hidden = false;
+    muovi();
+    new IntersectionObserver(([e]) => { inVista = e.isIntersecting; muovi(); }, { threshold: .4 }).observe(fascia);
+    ferma.addEventListener('click', () => {
+      voluta = !voluta;
+      ferma.textContent = voluta ? 'Riparti' : 'Ferma';
+      if (voluta) {
+        const moti = fascia.getAnimations({ subtree: true }), t = moti[0]?.currentTime ?? 0, fase = t % 4000;
+        if (fase < 200 || fase > 3500) moti.forEach(a => { a.currentTime = (fase > 3500 ? t - fase + 4000 : t - fase) + 300; });
+      }
+      muovi();
+    });
+  }
+
+}
