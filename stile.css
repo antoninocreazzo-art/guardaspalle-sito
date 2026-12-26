@@ -431,3 +431,6 @@ html.fermo{overflow:hidden}
 @media(max-width:639px) and (orientation:portrait){.apertura{gap:14px}.apertura .parole{display:contents}.apertura .parole>*{justify-self:start}.apertura .gioco{order:2;margin-top:4px}.apertura .parole>.nota{order:3}}
 .limiti,.video{overflow-x:clip}
 @media(min-width:640px) and (max-width:1080px){.testata .se-attesa .lungo{display:none}.testata .se-attesa .corto{display:inline}}
+#posta{margin:auto;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 24px);border:0;border-radius:28px;padding:28px;background:#fff;color:var(--ink);text-align:center}#posta[open]{display:grid;gap:12px}#posta::backdrop{background:#17132ecc}
+#posta h2{font-size:1.75rem;line-height:1.1;margin:0}#posta p{margin:0}#posta .bottone{width:100%;justify-content:center}#posta .scelto{color:var(--ink);border-color:var(--ink);background:#fff}#posta .indirizzo{font-weight:700}#posta .chiudi{min-height:48px;border:0;background:none;color:var(--ink);font:700 1.0625rem/1 Atkin,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){#posta[open]{animation:posta .28s cubic-bezier(.2,.8,.2,1)}@keyframes posta{from{opacity:0;transform:translateY(24px) scale(.97)}}}

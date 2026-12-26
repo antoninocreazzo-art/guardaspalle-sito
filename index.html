@@ -296,7 +296,7 @@
     <div id="modulo" class="modulo">
       <a class="bottone giallo grande" data-scrivi href="mailto:info@guardaspalle.it?subject=Voglio%20provare%20Guardaspalle&amp;body=Ciao%2C%20vorrei%20provare%20Guardaspalle%20sul%20mio%20telefono%20Android.%0A%0ASe%20l%27account%20Google%20del%20telefono%20%C3%A8%20diverso%20dall%27indirizzo%20da%20cui%20scrivo%2C%20%C3%A8%20questo%3A%20%0A">Voglio provarla</a>
       <a class="bottone scelto" data-scrivi href="mailto:info@guardaspalle.it?subject=Avvisatemi%20quando%20esce%20Guardaspalle&amp;body=Ciao%2C%20vorrei%20sapere%20quando%20esce%20Guardaspalle.%0A">Avvisami quando esce</a>
-      <p>Si apre un'email già scritta: premi Invia. Se non si apre, scrivi tu a <b class="indirizzo">info@guardaspalle.it</b></p>
+      <p>Scegli con quale posta: l'email è già scritta, premi solo Invia. Oppure scrivi tu a <b class="indirizzo">info@guardaspalle.it</b></p>
       <button type="button" class="bottone scelto" data-copia>Copia l'indirizzo</button>
       <p class="nota">Serve un telefono Android. Google fa entrare nella prova chi è in elenco: per questo ci serve l'indirizzo del tuo account Google. Lo usiamo solo per la prova e lo cancelliamo quando ce lo chiedi: <a href="privacy.html">privacy del sito</a>.</p>
     </div>
@@ -337,6 +337,15 @@
   <p><a class="link-privacy" href="privacy.html">Privacy del sito</a></p>
 </footer>
 
+<dialog id="posta" aria-labelledby="posta-titolo">
+  <h2 id="posta-titolo">Con che cosa vuoi scriverci?</h2>
+  <p>L'email è già scritta: devi solo premere Invia.</p>
+  <a class="bottone giallo" data-posta="gmail" target="_blank" rel="noopener" href="#prendila">Gmail</a>
+  <a class="bottone scelto" data-posta="altra" href="#prendila">Un'altra app di posta</a>
+  <button type="button" class="bottone scelto" data-copia>Copia l'indirizzo</button>
+  <p class="indirizzo">info@guardaspalle.it</p>
+  <button type="button" class="chiudi" data-chiudi>Chiudi</button>
+</dialog>
 <a class="bottone giallo sempre" href="#prendila" hidden><span class="se-attesa">Voglio provarla</span><span class="se-uscita">Scarica l'app</span></a>
 <p id="avvisino" role="status" hidden></p>
 <script src="sito.js"></script>

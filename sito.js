@@ -92,7 +92,7 @@
       uno('#trucco').hidden = !p.trucco;
       if (p.trucco) uno('#trucco').innerHTML = `<b>${p.trucco[0]}</b> ${p.trucco[1]}`;
       uno('#risposte').innerHTML = p.fine
-        ? '<div class="modulo se-attesa"><p class="campo">Vuoi questo avviso sul tuo telefono?</p><a class="bottone giallo" data-scrivi href="'+uno('#modulo a').getAttribute('href').replace(/&/g,'&amp;')+'">Voglio provarla</a><p class="nota">Si apre un\'email per info@guardaspalle.it, già scritta.</p></div><a class="bottone giallo se-uscita" href="#prendila">Scarica l\'app</a><button type="button" class="bottone scelto" data-manda>Falla provare a qualcuno</button><button type="button" class="bottone scelto" data-passo="ufficio">Rifai la chiamata</button>'
+        ? '<div class="modulo se-attesa"><p class="campo">Vuoi questo avviso sul tuo telefono?</p><a class="bottone giallo" data-scrivi href="'+uno('#modulo a').getAttribute('href').replace(/&/g,'&amp;')+'">Voglio provarla</a><p class="nota">Scegli con quale posta scriverci: l\'email è già pronta.</p></div><a class="bottone giallo se-uscita" href="#prendila">Scarica l\'app</a><button type="button" class="bottone scelto" data-manda>Falla provare a qualcuno</button><button type="button" class="bottone scelto" data-passo="ufficio">Rifai la chiamata</button>'
         : bottoni(p.si);
       truffa.classList.remove('parla');
       if (p.dice) requestAnimationFrame(() => truffa.classList.add('parla'));
@@ -243,11 +243,28 @@
   const di = testo => { avvisino.textContent = testo; avvisino.hidden = false; clearTimeout(togli); togli = setTimeout(() => { avvisino.hidden = true; }, testo.length < 25 ? 1800 : 4500); };
 
   // All'uscita ogni pulsante porta dritto a Google Play: un tocco solo.
+  // Un'email si può scrivere da Gmail o dal programma di posta del dispositivo: sceglie la persona.
+  const posta = uno('#posta');
+  const apriPosta = mailto => {
+    const dati = new URL(mailto).searchParams, a = 'info@guardaspalle.it';
+    const su = encodeURIComponent(dati.get('subject')), corpo = encodeURIComponent(dati.get('body'));
+    const web = `https://mail.google.com/mail/?view=cm&fs=1&to=${a}&su=${su}&body=${corpo}`;
+    const android = /Android/.test(navigator.userAgent), apple = /iPhone|iPad/.test(navigator.userAgent);
+    const gmail = uno('[data-posta=gmail]', posta);
+    gmail.href = android ? `intent:${a}?subject=${su}&body=${corpo}#Intent;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(web)};end`
+      : apple ? `googlegmail:///co?to=${a}&subject=${su}&body=${corpo}` : web;
+    if (android || apple) gmail.removeAttribute('target');
+    uno('[data-posta=altra]', posta).href = mailto;
+    posta.showModal();
+  };
   document.addEventListener('click', async e => {
     const a = e.target.closest('a[href="#prendila"]');
     if (a && radice.dataset.stato === 'uscita') { e.preventDefault(); di('Qui si aprirà la pagina di Guardaspalle su Google Play.'); return; }
-    if (e.target.closest('[data-scrivi]')) { di('Se la posta non si apre, scrivi a info@guardaspalle.it'); return; }
+    const scrive = e.target.closest('[data-scrivi]');
+    if (scrive && posta.showModal) { e.preventDefault(); apriPosta(scrive.getAttribute('href')); return; }
+    if (e.target === posta || e.target.closest('[data-chiudi], [data-posta]')) posta.close();
     if (e.target.closest('[data-copia]')) {
+      if (posta.open) posta.close();
       try { await navigator.clipboard.writeText('info@guardaspalle.it'); di('Indirizzo copiato.'); } catch { di('Scrivi a info@guardaspalle.it'); }
       return;
     }
