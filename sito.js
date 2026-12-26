@@ -169,7 +169,7 @@
     voci.forEach(v => v.isIntersecting ? sopra.add(v.target) : sopra.delete(v.target));
     sempre.hidden = sopra.size > 0;
   }, { rootMargin: '-15% 0px 0px 0px' });
-  [uno('.vera'), apertura, truffa, uno('.schede'), uno('.rete'), uno('.esempi'), uno('#controllo'), video, uno('.capitoli'), uno('.aiuto'), uno('.prendi')].forEach(e => vede.observe(e));
+  [uno('.vera'), apertura, truffa, uno('.schede'), uno('.rete'), uno('.esempi'), uno('#controllo'), video, uno('.capitoli'), uno('.aiuto'), uno('.prendi'), uno('footer')].forEach(e => vede.observe(e));
 
   // Video: i pulsanti saltano al punto giusto e si accende quello in corso.
   const capitoli = tutti('.capitoli button');

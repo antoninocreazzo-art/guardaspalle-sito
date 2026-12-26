@@ -4,9 +4,9 @@
   const sezione = document.querySelector('.mappa'), rete = sezione.querySelector('.rete'), fili = sezione.querySelector('.fili');
   const telefono = document.querySelector('#tel-mappa'), centro = sezione.querySelector('.centro');
   const voci = [...sezione.querySelectorAll('.gruppo > ul > li')];
-  const largo = matchMedia('(min-width: 640px) and (min-height: 561px)'), fermo = matchMedia('(prefers-reduced-motion: reduce)');
+  const largo = matchMedia('(min-width: 640px) and (max-width: 1080px) and (min-height: 481px), (min-width: 1081px) and (min-height: 561px)'), fermo = matchMedia('(prefers-reduced-motion: reduce)');
   // Nelle finestre medie si vede un argomento per volta, con i suoi fili. Il giro da solo è solo per gli schermi larghi.
-  const medio = matchMedia('(min-width: 640px) and (max-width: 759px) and (min-height: 561px)'), ampio = matchMedia('(min-width: 1081px) and (min-height: 561px)');
+  const medio = matchMedia('(min-width: 640px) and (max-width: 759px) and (min-height: 481px)'), ampio = matchMedia('(min-width: 1081px) and (min-height: 561px)');
 
   const ic = (id, classe = '') => `<svg class="${classe}" aria-hidden="true"><use href="#${id}"/></svg>`;
   const capo = (nota = '') => `<p class="capo">${ic('occhiali')}Guardaspalle${nota && ` <span>${nota}</span>`}</p>`;
@@ -79,7 +79,7 @@
   // Su telefono la scena parte quando si vede, non mentre si legge il testo.
   let inVista = false, sospesa = '';
   const comincia = id => { if (inVista) { sospesa = ''; recita(id); } else { sospesa = id; clearTimeout(orologio); telefono.innerHTML = scene[id][0]; punti.innerHTML = scene[id].map(() => '<i></i>').join(''); } };
-  new IntersectionObserver(e => { inVista = e.at(-1).isIntersecting; if (inVista && sospesa) comincia(sospesa); if (!inVista && giro && attiva) { sospesa = attiva.firstElementChild.dataset.f; clearTimeout(orologio); } }, { threshold: .55 }).observe(telefono);
+  new IntersectionObserver(e => { inVista = e.at(-1).isIntersecting; if (inVista && sospesa) comincia(sospesa); if (!inVista && giro && attiva) { sospesa = attiva.firstElementChild.dataset.f; clearTimeout(orologio); } }, { threshold: .38 }).observe(telefono);
 
   // I fili uniscono ogni voce al telefono.
   const NS = 'http://www.w3.org/2000/svg';
