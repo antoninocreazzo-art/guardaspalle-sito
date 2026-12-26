@@ -434,3 +434,54 @@ html.fermo{overflow:hidden}
 #posta{margin:auto;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 24px);border:0;border-radius:28px;padding:28px;background:#fff;color:var(--ink);text-align:center}#posta[open]{display:grid;gap:12px}#posta::backdrop{background:#17132ecc}
 #posta h2{font-size:1.75rem;line-height:1.1;margin:0}#posta p{margin:0}#posta .bottone{width:100%;justify-content:center}#posta .scelto{color:var(--ink);border-color:var(--ink);background:#fff}#posta .indirizzo{font-weight:700}#posta .chiudi{min-height:48px;border:0;background:none;color:var(--ink);font:700 1.0625rem/1 Atkin,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){#posta[open]{animation:posta .28s cubic-bezier(.2,.8,.2,1)}@keyframes posta{from{opacity:0;transform:translateY(24px) scale(.97)}}}
+/* la mappa sui telefoni è una costellazione: argomenti intorno al telefono, poi le voci, poi una voce */
+.cielo{display:none}
+@media(max-width:639px) and (min-height:481px){
+  .con-cielo :is(.schede,.centro,.ala,.dopo-argomento,.fili){display:none!important}
+  .con-cielo .rete{display:block;max-width:none}.con-cielo .intro{margin-bottom:6px}
+  .cielo{--ix:0;--iy:0;display:block;margin:0 calc(-1*var(--lato));scroll-margin-top:-8px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .palco-cielo{position:relative;height:clamp(468px,calc(100svh - 66px - 58px),620px);overflow:hidden}
+  .palco-cielo>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .palco-cielo>svg path{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:2;stroke-linecap:round;stroke-dasharray:.5 3.500}
+  .palco-cielo>svg .viva{stroke:var(--giallo);stroke-opacity:1;stroke-width:4;stroke-dasharray:1 5;animation:filo .8s linear infinite}
+  .nodo{position:absolute;width:calc(2*var(--r));height:calc(2*var(--r));padding:0;border:0;background:none;border-radius:50%;cursor:pointer;translate:calc(var(--ix)*7px) calc(var(--iy)*7px);transition:opacity .24s,transform .3s cubic-bezier(.2,.8,.2,1)}
+  .nodo .disco{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;text-align:center;padding:6px;background:#6a4ee6;border:2px solid #ffffff70;color:#fff;font:800 1.0625rem/1.06 var(--titoli);letter-spacing:-.01em;transition:background-color .25s,color .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+  .nodo .disco span{max-width:6.2em}
+  .nodo.acceso .disco{background:#fff;color:var(--viola);transform:scale(1.05)}.nodo:active .disco{transform:scale(.95)}
+  .orbita{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .perla{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--viola);display:block;flex:none}
+  .perla.accendi{background:var(--viola);box-shadow:inset 0 0 0 3px #fff,0 0 0 2px var(--viola)}.perla.usi{background:var(--giallo);border-radius:3px}.perla.domani{background:#a999ff;border-radius:3px;rotate:45deg}
+  .orbita .perla{position:absolute;left:calc(50% - 6px);top:calc(50% - 6px);rotate:none;transform:rotate(var(--a)) translateY(calc(-1*var(--r)))}.orbita .domani{transform:rotate(var(--a)) translateY(calc(-1*var(--r))) rotate(45deg)}
+  .tel-cielo{position:absolute;left:0;top:0;z-index:2;transform-origin:50% 50%;margin:0;translate:calc(var(--ix)*-4px) calc(var(--iy)*-4px);will-change:transform;pointer-events:none;box-shadow:inset 0 0 0 .12em #4b4568,.8em .5em 0 #17132e40}
+  .tel-cielo .capo{font-size:.95em;gap:.35em}.tel-cielo .capo span{padding:.35em .5em;font-size:.85em}.tel-cielo .capo svg{width:1.8em}
+  .sguardo{background:linear-gradient(165deg,#2b2350,#17132e);color:var(--giallo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6em}
+  .occhi-cielo{width:13.5em}.pupille-cielo{transform:translate(calc(var(--gx)*1px + var(--ix)*2px),calc(var(--gy)*1px + var(--iy)*2px));transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+  .sguardo .disegno{width:7em;height:7em;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  [data-livello="1"] .nodo,[data-livello="2"] .nodo{opacity:0;pointer-events:none;transform:scale(.7)}[data-livello] .nodo.scelto{transform:scale(1.25)}
+  .torna,.freccia,.barra-cielo button{min-height:48px;border:2px solid #fff;border-radius:99px;background:var(--viola);color:#fff;font:700 1.0625rem/1 Atkin,Verdana,sans-serif;cursor:pointer}
+  .torna{position:absolute;left:10px;top:4px;padding:0 16px 0 12px;white-space:nowrap;z-index:3}
+  .titolo-cielo{position:absolute;left:122px;right:10px;top:0;height:56px;display:flex;align-items:center;font:800 1.5rem/1.05 var(--titoli);letter-spacing:-.01em;color:#ffd166;text-wrap:balance;outline:0}
+  [data-livello="2"] .titolo-cielo{left:104px;font-size:1.25rem;color:#fff}
+  .voci-cielo{position:absolute;right:6px;margin:0;padding:0;list-style:none;opacity:0;transition:opacity .2s;z-index:1}[data-livello="1"] .voci-cielo{opacity:1}[data-livello="2"] .voci-cielo,[data-livello="0"] .voci-cielo{pointer-events:none}
+  .voci-cielo li{height:var(--passo)}.voci-cielo button{width:100%;height:100%;min-height:48px;border:0;border-radius:16px;background:none;color:#fff;display:flex;align-items:center;gap:10px;padding:0 6px 0 2px;text-align:left;font:600 1.0625rem/1.13 Atkin,Verdana,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}
+  .voci-cielo .perla{width:14px;height:14px;margin-left:4px}.voci-cielo .accesa button{background:#fff;color:var(--ink)}.voci-cielo .accesa .perla:not(.usi,.domani){background:var(--viola);box-shadow:none}
+  .testo-cielo{position:absolute;font-size:1.0625rem;line-height:1.36;text-wrap:pretty;margin:0}.testo-cielo b{color:#ffd166}
+  .freccia{position:absolute;width:50px;padding:0 0 4px;font-size:1.75rem;z-index:3}
+  .barra-cielo{height:58px;display:flex;align-items:center;gap:14px;padding:4px 10px}.barra-cielo button{padding:0 18px}.guida-cielo{margin:0;font-weight:700}.rivedi-cielo{margin-left:auto}
+  .attiva-occhi{min-height:48px;padding:8px 20px;border:2px solid #fff;border-radius:99px;background:none;color:#fff;font-weight:700;font-size:1.0625rem;line-height:1.2}
+}
+@keyframes filo{to{stroke-dashoffset:-6}}
+@media(max-width:639px) and (min-height:481px) and (prefers-reduced-motion:no-preference){
+  .orbita{animation:orbita 60s linear infinite}.nodo:nth-of-type(even) .orbita{animation-direction:reverse}@keyframes orbita{to{rotate:360deg}}
+  .cielo:is(.dorme,.fermo) :is(.orbita,path){animation-play-state:paused!important}
+  .voci-cielo button span,.testo-cielo,.titolo-cielo{animation:sorge .34s .16s both}@keyframes sorge{from{opacity:0;transform:translateY(8px)}}
+}
+@media(prefers-reduced-motion:reduce){.palco-cielo>svg .viva{animation:none}.nodo,.nodo .disco,.pupille-cielo{transition:none!important}}
+.video video{max-width:min(100%,420px,49svh);background:var(--viola)}.video video.largo{aspect-ratio:16/9;max-width:none;width:100%}
+@media(max-width:639px) and (min-height:481px) and (max-width:350px){.voci-cielo button{font-size:1rem;line-height:1.05}}
+/* sul telefono gli occhi grandi stanno dove si vedono, sotto e accanto al telefono disegnato */
+@media(max-width:639px) and (orientation:portrait){.apertura .occhioni{width:124vw;left:-12vw;bottom:-1vw}}
+@media(prefers-reduced-motion:no-preference){.vivi{animation:ciglia 6.500s infinite;transform-origin:50% 60%}@keyframes ciglia{0%,95%,100%{transform:none}97.500%{transform:scaleY(.12)}}}
+@media(max-width:639px) and (orientation:portrait){.apertura{padding-bottom:64vw}.apertura .occhioni{width:104vw;left:-2vw;bottom:3vw}}
+.nodo .disco span{max-width:5.7em}.dopo-video{justify-self:center;grid-column:2}.video>div{grid-row:1/3}
+@media(max-width:760px){.dopo-video{grid-column:1;width:100%;margin-top:-34px;order:0}}

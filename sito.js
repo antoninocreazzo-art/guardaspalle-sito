@@ -13,24 +13,82 @@
   };
   tutti('[data-metti]').forEach(b => b.addEventListener('click', () => metti(b.dataset.metti)));
 
-  // Gli occhiali guardano un punto dello schermo.
-  const occhioni = tutti('.occhioni');
-  const guarda = (x, y) => {
-    if (fermo.matches) return;
+  // Gli occhiali guardano: il mouse sul computer; sul telefono seguono l'inclinazione, il dito e lo scorrimento.
+  const occhioni = tutti('.occhioni, .marchio .vivi'), seguono = document.getElementsByClassName('segue');
+  const stringi = (v, a = -1, b = 1) => Math.min(b, Math.max(a, v));
+  const occhio = { x: 0, y: 0, vx: 0, vy: 0, meta: null, ritmo: 0, prima: 0 };
+  const inclina = { x: 0, y: 0, c: false }, corsa = { v: 0 };
+  let dito = null, svago = { x: 0, y: 0 };
+  const posa = () => {
     for (const o of occhioni) {
       const r = o.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) continue;
-      const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * .6);
-      const d = Math.hypot(dx, dy) || 1, forza = Math.min(1, d / (innerWidth * .35)) * 5.4;
-      uno('.pupille', o).style.transform = `translate(${dx / d * forza}px,${dy / d * forza}px)`;
+      let x = occhio.x, y = occhio.y;
+      if (dito) { const dx = dito.x - (r.left + r.width / 2), dy = dito.y - (r.top + r.height * .6), d = Math.hypot(dx, dy) || 1, f = Math.min(1, d / (innerWidth * .35)); x = dx / d * f; y = dy / d * f; }
+      uno('.pupille', o).style.transform = `translate(${x * (o.classList.contains('vivi') ? 4 : 5.4)}px,${y * (o.classList.contains('vivi') ? 4 : 5.4)}px)`;
     }
+    [...seguono].forEach(e => { e.style.setProperty('--ix', inclina.x.toFixed(3)); e.style.setProperty('--iy', inclina.y.toFixed(3)); });
   };
-  const guardaElemento = e => { const r = e.getBoundingClientRect(); guarda(r.left + r.width / 2, r.top + r.height / 2); };
+  // Una molla morbida: le pupille arrivano, rimbalzano appena e si fermano. Quando sono ferme non si calcola niente.
+  const passo = ora => {
+    const dt = Math.min(.032, (ora - occhio.prima) / 1000 || .016); occhio.prima = ora;
+    let mx = (inclina.c ? inclina.x : svago.x), my = (inclina.c ? inclina.y : svago.y) + corsa.v * .6;
+    const d = Math.hypot(mx, my); if (d > 1) { mx /= d; my /= d; }
+    corsa.v *= .93;
+    occhio.vx += ((mx - occhio.x) * 120 - occhio.vx * 14) * dt; occhio.vy += ((my - occhio.y) * 120 - occhio.vy * 14) * dt;
+    occhio.x += occhio.vx * dt; occhio.y += occhio.vy * dt;
+    posa();
+    const mosso = Math.abs(mx - occhio.x) + Math.abs(my - occhio.y) + Math.abs(occhio.vx) + Math.abs(occhio.vy) + Math.abs(corsa.v) > .01;
+    occhio.ritmo = mosso && !document.hidden ? requestAnimationFrame(passo) : 0;
+  };
+  const muoviOcchi = () => { if (!fermo.matches && !occhio.ritmo) { occhio.prima = performance.now(); occhio.ritmo = requestAnimationFrame(passo); } };
+  const guarda = (x, y) => { if (fermo.matches) return; dito = { x, y }; posa(); };
+  const adDito = matchMedia('(hover: none)').matches;
+  let lascia = 0;
+  const molla = (ms = 900) => { clearTimeout(lascia); lascia = setTimeout(() => { dito = null; muoviOcchi(); }, ms); };
+  const guardaElemento = e => { const r = e.getBoundingClientRect(); guarda(r.left + r.width / 2, r.top + r.height / 2); if (adDito) molla(1500); };
   let attesaOcchi = 0;
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || attesaOcchi) return;
     attesaOcchi = requestAnimationFrame(() => { attesaOcchi = 0; guarda(e.clientX, e.clientY); });
   }, { passive: true });
+  if (adDito) {
+    const tocca = e => { clearTimeout(lascia); const t = e.touches[0]; if (t) guarda(t.clientX, t.clientY); };
+    const lasciato = () => molla();
+    addEventListener('touchstart', tocca, { passive: true }); addEventListener('touchmove', tocca, { passive: true });
+    addEventListener('touchend', lasciato, { passive: true }); addEventListener('touchcancel', lasciato, { passive: true });
+    let y = scrollY, quando = 0;
+    addEventListener('scroll', () => { const ora = performance.now(); corsa.v = stringi((scrollY - y) / Math.max(8, ora - quando) * 1000 / 1500); y = scrollY; quando = ora; muoviOcchi(); }, { passive: true });
+    // A riposo ogni tanto danno un'occhiata in giro.
+    const occhiata = () => { if (!inclina.c || Math.hypot(inclina.x, inclina.y) < .1) { const a = Math.random() * 6.28, f = Math.random() < .35 ? 0 : .8; svago = { x: Math.cos(a) * f, y: Math.sin(a) * f }; muoviOcchi(); } setTimeout(occhiata, 2600 + Math.random() * 2600); };
+    setTimeout(occhiata, 1500);
+    // L'inclinazione del telefono. I valori restano nella pagina: servono solo a muovere gli occhi.
+    let neutro = null, ultima = 0;
+    const gira = e => {
+      if (e.beta === null || e.gamma === null) return;
+      const v = screen.orientation?.angle || 0;
+      let gx = e.gamma, gy = e.beta;
+      if (v === 90) { gx = e.beta; gy = -e.gamma; } else if (v === 270) { gx = -e.beta; gy = e.gamma; }
+      const ora = performance.now(), k = 1 - Math.exp(-(ora - ultima) / 4000); ultima = ora;
+      if (!neutro || Math.abs(gx - neutro.x) > 60 || Math.abs(gy - neutro.y) > 60) neutro = { x: gx, y: gy };
+      neutro.x += (gx - neutro.x) * k; neutro.y += (gy - neutro.y) * k;
+      const morbida = d => Math.abs(d) < 1.5 ? 0 : stringi((d - Math.sign(d) * 1.5) / 16);
+      inclina.x = morbida(gx - neutro.x); inclina.y = morbida(gy - neutro.y); inclina.c = true;
+      muoviOcchi();
+    };
+    const ascolta = () => addEventListener('deviceorientation', gira, { passive: true });
+    const chiedi = self.DeviceOrientationEvent?.requestPermission;
+    if (!fermo.matches) {
+      ascolta();
+      // Su iPhone serve il permesso: se non arriva niente compare un pulsante, e la domanda parte solo dopo il tocco.
+      if (chiedi) setTimeout(() => {
+        if (inclina.c) return;
+        const b = Object.assign(document.createElement('button'), { type: 'button', className: 'attiva-occhi', textContent: 'Fai muovere gli occhi inclinando il telefono' });
+        b.addEventListener('click', async () => { try { if (await DeviceOrientationEvent.requestPermission() === 'granted') ascolta(); } catch { /* restano il dito e lo scorrimento */ } b.remove(); });
+        uno('.apertura .gioco').append(b);
+      }, 1500);
+    }
+  }
   addEventListener('focusin', e => guardaElemento(e.target));
 
   // La finta chiamata in apertura.
@@ -171,6 +229,8 @@
   }, { rootMargin: '-15% 0px 0px 0px' });
   [uno('.vera'), apertura, truffa, uno('.schede'), uno('.rete'), uno('.esempi'), uno('#controllo'), video, uno('.capitoli'), uno('.aiuto'), uno('.prendi'), uno('footer')].forEach(e => vede.observe(e));
 
+  // Schermi larghi: il video è orizzontale. La scelta si fa una volta, prima che parta.
+  if (matchMedia('(min-width: 900px)').matches) { video.width = 1920; video.height = 1080; video.poster = `${video.dataset.largo}.jpg`; video.src = `${video.dataset.largo}.mp4`; video.classList.add('largo'); }
   // Video: i pulsanti saltano al punto giusto e si accende quello in corso.
   const capitoli = tutti('.capitoli button');
   // Se il video esce dallo schermo si ferma; a tutto schermo o nel riquadro mobile no.

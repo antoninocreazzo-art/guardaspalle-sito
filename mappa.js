@@ -56,6 +56,8 @@
     segnale: [banca('Nuovo bonifico', 'A un destinatario nuovo', '2.400 €'), `<div class="schermo banchetta"><p class="capo">Banca di prova</p><p class="t">Bonifico sospeso</p><p>C'è una telefonata sospetta in corso. Chiama tu la banca.</p><p class="riquadro">Dimostrazione: nessuna banca è ancora collegata.</p></div>`],
   };
 
+  globalThis.sceneMappa = scene;
+
   const gruppi = [...sezione.querySelectorAll('.gruppo')], schede = sezione.querySelector('.schede');
   const dopo = Object.assign(document.createElement('button'), { type: 'button', className: 'dopo-argomento' });
   rete.append(dopo);
