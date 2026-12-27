@@ -411,8 +411,10 @@
       const passo = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
       if (passo) { e.preventDefault(); vai(passo); }
     });
-    // Un clic o un tocco in qualunque punto della fascia: la frase dopo.
-    fascia.addEventListener('click', e => { if (!e.target.closest('button') && !String(getSelection())) vai(1); });
+    // Con il mouse: un clic in qualunque punto della fascia passa alla frase dopo. Con il dito no, si tocca per sbaglio scorrendo.
+    let mouse = false;
+    fascia.addEventListener('pointerdown', e => { mouse = e.pointerType === 'mouse'; });
+    fascia.addEventListener('click', e => { if (mouse && !e.target.closest('button') && !String(getSelection())) vai(1); });
     // Con il dito: solo un gesto chiaramente di lato, la pagina scorre sempre.
     let da = null;
     fascia.addEventListener('pointerdown', e => { da = e.pointerType !== 'mouse' && e.isPrimary && !e.target.closest('button') ? e : null; });

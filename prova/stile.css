@@ -649,4 +649,4 @@ html.fermo{overflow:hidden}
 .pallini{display:flex;margin-left:-16px}
 .sotto .pallini button{width:44px;min-height:48px;padding:0;display:grid;place-items:center;background:none;border-radius:12px}
 @media(max-width:379px){.pallini{margin-left:0}.sotto .pallini button{width:20px;place-items:center start;pointer-events:none}}
-@media(prefers-reduced-motion:no-preference){.nastro{cursor:pointer;-webkit-tap-highlight-color:transparent}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){.nastro{cursor:pointer}}
