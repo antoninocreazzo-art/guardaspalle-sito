@@ -707,21 +707,83 @@ html.fermo{overflow:hidden}
 @media(max-width:759px) and (orientation:portrait){#tel-prova [data-solo=rifiutata]{padding-top:1.35em;gap:.5em}#tel-prova [data-solo=rifiutata] .ora{margin-top:.2em}#tel-prova [data-solo=rifiutata] .dopo{margin-block:.3em}}
 .apertura .nota{text-wrap:balance}
 
-/* La chiamata finta sta in una scheda: altrove non si vede, sugli schermi stretti è la finestrella che compare sopra la schermata Home. Così i tasti in alto sono al loro posto. */
-.scheda{display:contents}
-@media(max-width:759px) and (orientation:portrait){
-  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco{height:calc(50px + 19em)}
-  #tel-prova [data-solo=squilla]{background:linear-gradient(#8f7ae8,#5f49c9);padding:1.35em .55em 0;gap:0}
-  .scheda{display:flex;flex-direction:column;background:#1d1838;border-radius:1.6em;padding:.5em .5em .6em;box-shadow:0 .5em 1.2em #17132e66}
-  #tel-prova [data-solo=squilla] .ora{margin:0;font-size:1.05em}
-  #tel-prova [data-solo=squilla] .chi{font-size:1.4em}
-  #tel-prova [data-solo=squilla] .striscia{margin:.45em 0 0;padding:.5em .4em .6em;border-radius:1.1em}
-  #tel-prova [data-solo=squilla] .striscia span{font-size:.96em}
-  #tel-prova [data-solo=squilla] .tasti{margin:.6em 0 0;gap:.55em;padding:0}
-  #tel-prova [data-solo=squilla] .tondo{flex:1;display:flex;align-items:center;justify-content:center;gap:.45em;min-height:44px;border-radius:99px;font-size:1.12em;background:#146c3a}
-  #tel-prova [data-solo=squilla] .tondo.giu{background:#fff;color:var(--rosso)}
-  #tel-prova [data-solo=squilla] .tondo i{width:auto;height:auto;background:none;color:inherit}
-  #tel-prova [data-solo=squilla] .tondo svg{width:1.45em;height:1.45em}
-  /* le icone della schermata Home, appena accennate */
-  #tel-prova [data-solo=squilla]::after{content:"";flex:none;height:3.6em;margin:1.2em .6em 0;background:url(casa.svg) center/100% auto no-repeat}
+/* Prima schermata da telefono: telefono INTERO. Stretti: al centro. Fold chiuso e aperto in verticale: accanto al testo. */
+.riga,.inizio-stretto{display:none}
+/* STRADA «al centro»: testo accorciato (titolo su due righe, la frase lunga scende sotto), telefono INTERO e dritto al centro della prima schermata. */
+@media(max-width:439px) and (orientation:portrait){
+  .apertura{row-gap:8px;padding-bottom:22px!important;align-content:start}
+  .apertura h1{font-size:min(8.8vw,3.4rem);line-height:1;text-wrap:balance;letter-spacing:-.03em}
+  .apertura h1 .occhietti{display:none}
+  .apertura .parole>h1{order:-2}.apertura .parole>.riga{display:block;order:-1;margin:0;font-size:1rem;line-height:1.3}.apertura .azioni{order:0}
+  .inizio-largo{display:none}.inizio-stretto{display:inline}
+  .apertura .parole>.guida{order:4;font-size:1.0625rem;line-height:1.4;margin-top:10px}
+  .apertura .parole>.nota{order:5;margin:0}
+  .apertura .gioco{--wg:min(250px,62vw,calc((100svh - 224px - min(17.6vw,6.8rem))/1.95))}
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco{order:2;overflow:visible;height:auto;font-size:1rem;gap:0;margin-top:2px!important;justify-self:center}
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco .tel{--w:var(--wg);font-size:calc(var(--w)/20);box-shadow:inset 0 0 0 .12em #6f68a0,0 0 0 2px #0c0a18,.9em .6em 0 #17132e55}
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .invito{order:-1;z-index:3;margin:0 0 7px;padding:5px 14px;font-size:1rem;white-space:nowrap;box-shadow:0 3px 0 #17132e55}
+  /* telefono vero: fotocamera e ora */
+  #tel-prova [data-solo=squilla],#tel-prova [data-solo=rifiutata]{padding:30px 9px 14px;gap:3px;border-radius:2.2em}
+  #tel-prova .chiamata::before{content:"14:27";position:absolute;top:9px;left:16px;font:700 12px/1 inherit;opacity:.9}
+  #tel-prova .chiamata::after{content:"";position:absolute;top:8px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#0c0a18}
+  .apertura:is([data-fase=rosso],[data-fase=chiusa]) #tel-prova .schermo::before,.apertura:is([data-fase=rosso],[data-fase=chiusa]) #tel-prova .schermo::after{content:none}
+  #tel-prova .chiamata .ora{margin-top:4px;font-size:14px}
+  #tel-prova [data-solo=squilla] .chi{font-size:clamp(15.5px,1.6em,21px);white-space:nowrap}
+  #tel-prova [data-solo=squilla] .striscia{margin:8px 0 0;padding:9px 6px 10px;border-radius:14px;border-width:2px;gap:4px}
+  #tel-prova [data-solo=squilla] .striscia b{font-size:clamp(17px,1.9em,21px);white-space:normal;line-height:1.1;text-wrap:balance}
+  #tel-prova [data-solo=squilla] .striscia span{font-size:15px;line-height:1.22;text-wrap:balance}
+  #tel-prova [data-solo=squilla] .tasti{margin-top:auto;padding-bottom:4px;justify-content:space-around}
+  #tel-prova [data-solo=squilla] .tondo{grid-auto-flow:row;justify-items:center;gap:4px;font-size:14px;padding:0}
+  #tel-prova [data-solo=squilla] .tondo i{width:52px;height:52px}
+  #tel-prova [data-solo=squilla] .tondo svg{width:26px;height:26px}
+  #tel-prova [data-solo=squilla] .verde i{background:#1f9d57;color:#fff}
+  #tel-prova [data-solo=squilla] .tondo.rosso i{background:var(--rosso);color:#fff}
+  #tel-prova [data-solo=rifiutata] .chi{font-size:21px}
+  #tel-prova [data-solo=rifiutata] .dopo{font-size:14px;line-height:1.3;margin-block:8px auto}
+  #tel-prova [data-solo=rifiutata] .contorno{font-size:14.5px;padding:6px 4px;min-height:46px}
+}
+/* STRADA «accanto»: titolo sopra, poi a sinistra testo e pulsanti, a destra il telefono INTERO, piccolo e inclinato. Dentro: poche cose, grandi. */
+@media(min-width:440px) and (max-width:759px) and (orientation:portrait){
+  .apertura{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(12px,4vw,28px);row-gap:8px;padding-bottom:22px!important;align-items:start;align-content:start}
+  .apertura{--fs:min(11.4vw,7.4svh,5rem)}
+  .apertura .parole>h1{grid-column:1/-1;font-size:var(--fs)}
+  .apertura .parole>*{grid-column:1}
+  .apertura .guida{font-size:1.0625rem;line-height:1.35;margin-top:4px}
+  .apertura .azioni{display:grid;grid-template-columns:1fr;gap:2px;justify-items:start;justify-self:stretch}
+  .apertura .azioni .bottone{padding-inline:clamp(12px,4vw,24px)}
+  .apertura .parole>.nota{margin:0;font-size:1rem;line-height:1.35}
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco{grid-column:2;grid-row:2/span 6;align-self:start;overflow:visible;height:auto;font-size:1rem;gap:10px;margin:14px 6px 0 0!important;justify-items:center}
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco .tel{--w:var(--wg);font-size:calc(var(--w)/20);rotate:2deg;box-shadow:inset 0 0 0 .12em #6f68a0,0 0 0 2px #0c0a18,.9em .6em 0 #17132e55}
+  /* il fumetto giallo diventa una riga corta sotto il telefono */
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .invito{order:2;margin:0;padding:6px 12px;font-size:0;line-height:1.15;max-width:calc(var(--wg) + 16px);rotate:2deg}
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .invito::before{font-size:1rem}
+  .apertura[data-fase=squilla] .invito::before{content:"Prova: rispondi"}
+  .apertura[data-fase=rifiutata] .invito::before{content:"Rifiutare va bene"}
+  /* telefono vero: fotocamera e ora */
+  #tel-prova [data-solo=squilla],#tel-prova [data-solo=rifiutata]{padding:26px 7px 12px;gap:3px;border-radius:2.2em}
+  #tel-prova .chiamata::before{content:"14:27";position:absolute;top:7px;left:14px;font:700 11px/1 inherit;opacity:.9}
+  #tel-prova .chiamata::after{content:"";position:absolute;top:6px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#0c0a18}
+  .apertura:is([data-fase=rosso],[data-fase=chiusa]) #tel-prova .schermo::before,.apertura:is([data-fase=rosso],[data-fase=chiusa]) #tel-prova .schermo::after{content:none}
+  /* dentro: meno cose, più grandi (misure in px, non seguono il rimpicciolimento) */
+  #tel-prova .chiamata .ora{margin-top:2px;font-size:clamp(13px,.92em + 5px,16px)}
+  #tel-prova [data-solo=squilla] .chi{font-size:clamp(16px,1em + 8px,22px);white-space:normal;line-height:1.08;text-wrap:balance}
+  #tel-prova [data-solo=squilla] .striscia{margin:8px 0 0;padding:9px 4px 10px;border-radius:14px;border-width:2px;gap:0}
+  #tel-prova [data-solo=squilla] .striscia b{font-size:clamp(16px,1em + 8px,22px);white-space:normal;line-height:1.1;text-wrap:balance}
+  #tel-prova [data-solo=squilla] .striscia span{display:none}
+  #tel-prova [data-solo=squilla] .tasti{margin-top:auto;padding-bottom:4px;justify-content:space-around}
+  #tel-prova [data-solo=squilla] .tondo{grid-auto-flow:row;justify-items:center;gap:4px;font-size:13px;min-width:48px;padding:0}
+  #tel-prova [data-solo=squilla] .tondo i{width:48px;height:48px}
+  #tel-prova [data-solo=squilla] .tondo svg{width:24px;height:24px}
+  #tel-prova [data-solo=squilla] .verde i{background:#1f9d57;color:#fff}
+  #tel-prova [data-solo=squilla] .tondo.rosso i{background:var(--rosso);color:#fff}
+  #tel-prova [data-solo=rifiutata] .chi{font-size:20px}
+  #tel-prova [data-solo=rifiutata] .dopo{font-size:13.5px;line-height:1.3;margin-block:6px auto}
+  #tel-prova [data-solo=rifiutata] .contorno{font-size:14px;padding:6px 4px;min-height:46px;line-height:1.1}
+  .apertura .occhioni{opacity:.55}
+}
+@media(min-width:440px) and (max-width:759px) and (orientation:portrait){.apertura .gioco{--wg:clamp(148px,41vw,min(250px,calc((100svh - 152px - 2.85*var(--fs))/1.95)))}}
+/* sui telefoni larghi (Fold) dentro c'è posto anche per il perché */
+@media(min-width:440px) and (max-width:759px) and (orientation:portrait){
+  #tel-prova [data-solo=squilla] .striscia{gap:4px}
+  #tel-prova [data-solo=squilla] .striscia span{display:block;font-size:15px;line-height:1.25;text-wrap:balance}
 }
