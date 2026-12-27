@@ -645,8 +645,9 @@ html.fermo{overflow:hidden}
   .passi-prova .passaparola{margin:0}
 }
 
-/* Fascia gialla: una freccia sola, pallini da toccare dove c'è posto per il dito */
-.pallini{display:flex;margin-left:-16px}
-.sotto .pallini button{width:44px;min-height:48px;padding:0;display:grid;place-items:center;background:none;border-radius:12px}
-@media(max-width:379px){.pallini{margin-left:0}.sotto .pallini button{width:20px;place-items:center start;pointer-events:none}}
+/* Fascia gialla: una freccia sola, pallini piccoli e vicini. Cliccabili col mouse, col dito no: sono un segno. */
+.pallini{display:flex;margin-left:-5px}
+.sotto .pallini button{width:22px;min-width:0;min-height:48px;padding:0;display:grid;place-items:center;background:none;border-radius:8px}
+@media(hover:none),(pointer:coarse){.sotto .pallini button{pointer-events:none}}
+@media(max-width:359px){.pallini{margin-left:-3px}.sotto .pallini button{width:16px}.sotto b{width:10px;height:10px}}
 @media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){.nastro{cursor:pointer}}
