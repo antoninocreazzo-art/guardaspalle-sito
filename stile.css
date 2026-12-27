@@ -805,7 +805,7 @@ html.fermo{overflow:hidden}
   .apertura h1{position:relative;font-size:min(6.7vw,14svh,7.5rem);max-width:7.3em}
   .apertura .parole{gap:min(26px,3.2svh)}
   .apertura .occhioni{display:none}
-  .apertura h1 .occhietti{display:block;position:absolute;left:4.92em;top:1.0em;width:1.5em;height:.727em;rotate:-6deg;color:var(--giallo);overflow:visible}
+  .apertura h1 .occhietti{display:block;position:absolute;left:4.92em;top:1.0em;width:1.5em;height:.727em;color:var(--giallo);overflow:visible}
   .apertura h1 .occhietti .pupille{transition:transform .12s linear}
   .apertura:is([data-fase=rosso],[data-fase=chiusa]) h1 .occhietti{color:#fff}
   .apertura .gioco{position:relative;gap:0}
