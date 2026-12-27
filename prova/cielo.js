@@ -19,6 +19,8 @@
     voci: [...g.querySelectorAll('ul > li')].map(li => ({ id: li.firstElementChild.dataset.f, stato: li.classList[0], nome: li.firstElementChild.textContent, testo: li.querySelector('p').innerHTML })),
   }));
 
+  globalThis.argomentiMappa = argomenti;
+
   const cielo = fa('div', 'cielo segue'), palco = fa('div', 'palco-cielo'), barra = fa('div', 'barra-cielo');
   const fili = document.createElementNS(NS, 'svg'); fili.setAttribute('aria-hidden', 'true');
   const telefono = fa('div', 'tel tel-cielo'); telefono.setAttribute('aria-hidden', 'true');
