@@ -851,3 +851,15 @@ html.fermo{overflow:hidden}
   @media(prefers-reduced-motion:reduce){.truffa>.occhioni .pupille{transform:none!important;transition:none!important}}
 }
 /* FINE OCCHIALI PC */
+
+/* «Hai un dubbio?» sul PC: la colonna del titolo resta in vista mentre si leggono le risposte. */
+.chiedi-dubbio{display:none}
+/* INIZIO DUBBI PC */
+@media(min-width:1081px){
+  .capo-dubbi{position:sticky;top:clamp(96px,14svh,132px);align-self:start;display:grid;gap:clamp(20px,3.4svh,34px);justify-items:start}
+  .capo-dubbi>h2{margin:0}
+  .capo-dubbi>.chiedi-dubbio{display:grid;gap:10px;justify-items:start;justify-self:stretch;max-width:430px;padding:clamp(20px,2vw,30px);border-radius:28px;background:#ece8ff}
+  .chiedi-dubbio p{margin:0;font-size:1.1875rem;line-height:1.45}.chiedi-dubbio .indirizzo-dubbi{margin-top:6px;font-size:1.125rem}.indirizzo-dubbi b{white-space:nowrap}.chiedi-dubbio .guida{font:800 clamp(1.4rem,1.9vw,1.75rem)/1.15 var(--titoli)}
+  .chiedi-dubbio .bottone{margin-top:8px;background:var(--viola);color:#fff}
+}
+/* FINE DUBBI PC */
