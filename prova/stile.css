@@ -795,8 +795,9 @@ html.fermo{overflow:hidden}
 /* Occhi sotto 440 px: telefono un poco a sinistra, i due occhi interi sbucano da dietro il bordo destro. */
 @media(max-width:439px) and (orientation:portrait){
   .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco{--sp:clamp(16px,7vw,30px);position:relative;translate:calc(var(--sp)*-1) 0}
-  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco .invito{translate:var(--sp) 0}
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco .invito{translate:calc(var(--sp)*.4) 0}
   .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco .tel{position:relative;z-index:1}
-  .apertura .gioco>.occhietti{display:block;position:absolute;z-index:2;margin:0;--lo:min(118px,calc((100vw - var(--wg))/2 + var(--sp) - 8px));width:var(--lo);height:calc(var(--lo)*.484);left:calc(50% + var(--wg)/2 + 2px);bottom:calc(var(--wg)*1.95*.66);rotate:8deg;color:var(--giallo)}
+  .apertura .gioco>.occhietti{display:block;position:absolute;z-index:2;margin:0;--lo:min(118px,calc((100vw - var(--wg))/2 + var(--sp) - 16px));width:var(--lo);height:calc(var(--lo)*.484);left:calc(50% + var(--wg)/2 + 6px);bottom:calc(var(--wg)*1.95*.66);rotate:8deg;color:var(--giallo)}
   .apertura:is([data-fase=rosso],[data-fase=chiusa]) .gioco>.occhietti{display:none}
 }
+@media(max-width:345px){.apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco .invito{translate:var(--sp) 0}}
