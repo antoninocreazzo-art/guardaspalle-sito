@@ -107,7 +107,7 @@
   const apertura = uno('.apertura'), telefono = uno('#tel-prova');
   const inviti = {
     squilla: 'Così ti avvisa Guardaspalle. Rispondi.',
-    rosso: 'Ora tocca «Riattacca».',
+    rosso: 'Dimostrazione: ora tocca «Riattacca».',
     chiusa: 'Fatto. Più giù trovi la truffa intera.',
     rifiutata: 'Rifiutare va benissimo.',
   };
