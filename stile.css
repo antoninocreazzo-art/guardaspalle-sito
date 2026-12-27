@@ -615,10 +615,9 @@ html.fermo{overflow:hidden}
   #tel-mappa{--w:clamp(264px,calc((100svh - 210px)/1.95),276px)}.ala{min-height:calc(clamp(515px,100svh - 210px,538px) - 62px)}.comandi{bottom:-16px}.rete{padding-bottom:16px}
 }
 
-/* Fascia gialla: frecce, dito, tastiera */
+/* Fascia gialla: clic, dito, tastiera */
 .nastro{touch-action:pan-y pinch-zoom}
 .comandi-frasi{display:flex;gap:8px}.comandi-frasi[hidden]{display:none}
-.sotto [data-frase]{width:48px;min-height:48px;padding:0;display:grid;place-items:center}.sotto [data-frase] svg{width:24px;height:24px}
 .sotto .ferma-frasi{min-height:48px;min-width:96px;padding:0 12px}
 .sotto button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
@@ -639,7 +638,7 @@ html.fermo{overflow:hidden}
   .passi-prova .passaparola{margin:0}
 }
 
-/* Fascia gialla: una freccia sola, pallini piccoli e vicini. Cliccabili col mouse, col dito no: sono un segno. */
+/* Fascia gialla: niente freccia, pallini piccoli e vicini. Cliccabili col mouse, col dito no: sono un segno. */
 .pallini{display:flex;margin-left:-5px}
 .sotto .pallini button{width:22px;min-width:0;min-height:48px;padding:0;display:grid;place-items:center;background:none;border-radius:8px}
 @media(hover:none),(pointer:coarse){.sotto .pallini button{pointer-events:none}}

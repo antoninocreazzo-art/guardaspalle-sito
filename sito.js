@@ -393,7 +393,7 @@
   let dov = scrollY;
   addEventListener('scroll', () => { if (Math.abs(scrollY - dov) < 8) return; testata.classList.toggle('via', scrollY > dov && scrollY > 90); dov = scrollY; }, { passive: true });
 
-  // La fascia gialla: va da sola quando si vede, si cambia con le frecce, con il dito o da tastiera.
+  // La fascia gialla: va da sola quando si vede, si cambia con un clic, con il dito di lato, con i pallini o da tastiera.
   // Dopo un gesto si ferma e riparte solo se lo chiedi. Da ferma mostra sempre una frase intera.
   const fascia = uno('.nastro'), ferma = uno('.nastro .ferma-frasi'), frasi = tutti('.una li');
   let voluta = false, inVista = false;
@@ -414,7 +414,6 @@
     muovi();
     new IntersectionObserver(([e]) => { inVista = e.isIntersecting; muovi(); }, { threshold: .4 }).observe(fascia);
     ferma.addEventListener('click', () => { voluta = !voluta; if (voluta) intera(); etichetta(); muovi(); });
-    tutti('[data-frase]', fascia).forEach(b => b.addEventListener('click', () => vai(+b.dataset.frase)));
     tutti('[data-pallino]', fascia).forEach(b => b.addEventListener('click', () => { const n = +b.dataset.pallino; porta(n, n < quale() ? -1 : 1); }));
     fascia.addEventListener('keydown', e => {
       const passo = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
