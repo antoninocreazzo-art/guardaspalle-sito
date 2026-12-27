@@ -594,7 +594,7 @@ html.fermo{overflow:hidden}
 .ali{display:none}
 @media(min-width:760px) and (max-width:1080px) and (min-height:481px) and (orientation:landscape){
   .con-ali .rete{display:block;min-height:0;max-width:none}.con-ali .rete>:is(.schede,.centro,.ala,.dopo-argomento,.fili){display:none!important}
-  .ali{--ix:0;--iy:0;--alto:clamp(530px,calc(100svh - 14px),640px);--wt:calc(min(var(--alto) - 88px,510px)/1.95);position:relative;height:var(--alto);display:grid;grid-template-columns:minmax(0,1fr) var(--wt) minmax(0,1fr);gap:28px}
+  .ali{--ix:0;--iy:0;--alto:clamp(530px,calc(100svh - 14px),640px);--wt:calc(min(var(--alto) - 88px,474px)/1.95);position:relative;height:var(--alto);display:grid;grid-template-columns:minmax(0,1fr) var(--wt) minmax(0,1fr);gap:24px}
   .ali>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .ali>svg path{fill:none;stroke:var(--viola-su);stroke-width:2}.ali>svg .viva{stroke:var(--giallo);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 11;animation:filo-ali .8s linear infinite}
   .ali:is(.fermo,.dorme)>svg .viva{animation-play-state:paused}@keyframes filo-ali{to{stroke-dashoffset:-12}}
@@ -604,12 +604,12 @@ html.fermo{overflow:hidden}
   .comandi-ali{display:flex;align-items:center;gap:10px;width:max-content}.comandi-ali button{min-height:48px;padding:0 18px;border:2px solid #fff;border-radius:99px;background:var(--viola);color:#fff;font:700 1.0625rem/1 Atkin,Verdana,sans-serif;cursor:pointer}
   .punti-ali{display:flex;gap:6px}.punti-ali i{width:9px;height:9px;border-radius:9px;background:#ffffff70}.punti-ali .ora{width:24px;background:#fff}
   .lato-ali{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;min-width:0}
-  .testa-ali{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:4px 16px;border:2px solid #ffffff70;border-radius:99px;background:#6a4ee6;color:#fff;font:800 1.125rem/1.1 var(--titoli);text-align:left;cursor:pointer}
-  .sx .testa-ali{flex-direction:row-reverse;text-align:right}.perle-ali{display:flex;gap:6px}.perle-ali .perla{width:9px;height:9px;box-shadow:none}
+  .testa-ali{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:4px 16px;border:2px solid #ffffff70;border-radius:99px;background:#6a4ee6;color:#fff;font:800 1.0625rem/1.1 var(--titoli);text-align:left;cursor:pointer}
+  .sx .testa-ali{flex-direction:row-reverse;text-align:right}.perle-ali{display:flex;gap:5px}.perle-ali .perla{width:11px;height:11px;box-shadow:none}
   .perla{width:13px;height:13px;border-radius:50%;background:#fff;display:block;flex:none}.perla.accendi{background:var(--viola);box-shadow:inset 0 0 0 3px #fff!important}.perle-ali .accendi{box-shadow:inset 0 0 0 2px #fff!important}.perla.usi{background:var(--giallo);border-radius:3px}.perla.domani{background:#a999ff;border-radius:3px;rotate:45deg}
   .aperto .testa-ali{min-height:40px;padding:0 2px;border-color:#0000;background:none;color:#ffd166;font-size:1.375rem}.aperto .perle-ali{display:none}.sx .aperto .testa-ali{justify-content:flex-start}
   .gruppo-ali ul{display:none;list-style:none;margin:0;padding:0}.aperto ul{display:block}
-  .gruppo-ali li button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:3px 10px 3px 0;border:0;border-radius:14px;background:none;color:#fff;font:600 1.0625rem/1.15 Atkin,Verdana,sans-serif;text-align:left;cursor:pointer;transition:background-color .2s,color .2s}
+  .gruppo-ali li button{display:flex;align-items:center;gap:8px;letter-spacing:-.012em;width:100%;min-height:44px;padding:3px 10px 3px 0;border:0;border-radius:14px;background:none;color:#fff;font:600 1.0625rem/1.15 Atkin,Verdana,sans-serif;text-align:left;cursor:pointer;transition:background-color .2s,color .2s}
   .sx li button{flex-direction:row-reverse;text-align:right;padding:3px 0 3px 10px}
   .gruppo-ali .scelta{background:#fff;color:var(--ink);padding-inline:12px!important}.scelta .perla:not(.usi,.domani,.accendi){background:var(--viola)}
   .scheda-ali{margin-top:10px;padding:16px 18px;border-radius:20px;background:#fff;color:var(--ink)}.titolo-ali{display:block;font:800 1.3125rem/1.12 var(--titoli);margin-bottom:6px;text-wrap:balance}.scheda-ali p{margin:0;font-size:1.0625rem;line-height:1.36}
