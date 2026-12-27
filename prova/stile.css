@@ -710,7 +710,7 @@ html.fermo{overflow:hidden}
 /* La chiamata finta sta in una scheda: altrove non si vede, sugli schermi stretti è la finestrella che compare sopra la schermata Home. Così i tasti in alto sono al loro posto. */
 .scheda{display:contents}
 @media(max-width:759px) and (orientation:portrait){
-  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco{height:calc(50px + 19.6em)}
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco{height:calc(50px + 19em)}
   #tel-prova [data-solo=squilla]{background:linear-gradient(#8f7ae8,#5f49c9);padding:1.35em .55em 0;gap:0}
   .scheda{display:flex;flex-direction:column;background:#1d1838;border-radius:1.6em;padding:.5em .5em .6em;box-shadow:0 .5em 1.2em #17132e66}
   #tel-prova [data-solo=squilla] .ora{margin:0;font-size:1.05em}
@@ -723,5 +723,5 @@ html.fermo{overflow:hidden}
   #tel-prova [data-solo=squilla] .tondo i{width:auto;height:auto;background:none;color:inherit}
   #tel-prova [data-solo=squilla] .tondo svg{width:1.45em;height:1.45em}
   /* le icone della schermata Home, appena accennate */
-  #tel-prova [data-solo=squilla]::after{content:"";flex:none;height:13em;margin:1.1em .7em 0;background:radial-gradient(circle,#ffffff4d 1.45em,#0000 1.5em) 0 0/25% 4em}
+  #tel-prova [data-solo=squilla]::after{content:"";flex:none;height:3.6em;margin:1.2em .6em 0;background:url(casa.svg) center/100% auto no-repeat}
 }
