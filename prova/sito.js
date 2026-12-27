@@ -99,7 +99,7 @@
     const ascolta = () => { addEventListener('deviceorientation', gira, { passive: true }); addEventListener('devicemotion', pesa, { passive: true }); };
     const chiedi = self.DeviceOrientationEvent?.requestPermission;
     // iPhone e i Chrome recenti danno l'inclinazione solo con un permesso, che si può chiedere solo dopo un tocco.
-    // Se non arriva niente compare un pulsante accanto agli occhi: mai una domanda a sorpresa.
+    // Se non arriva niente compare un pulsante in fondo, accanto agli occhi grandi: mai una domanda a sorpresa, e niente che distragga in apertura.
     const pulsante = () => {
       const b = Object.assign(document.createElement('button'), { type: 'button', className: 'attiva-occhi', textContent: 'Fatti seguire: inclina il telefono' });
       const accendi = async () => {
@@ -109,7 +109,7 @@
         b.textContent = 'Ora inclina il telefono'; setTimeout(() => b.remove(), 3500);
       };
       b.addEventListener('click', accendi, { once: true });
-      uno('.apertura h1').after(b);
+      uno('.passaparola').append(b);
     };
     // Con «riduci animazioni» gli occhi seguono solo il dito; l'inclinazione si accende se la persona lo chiede.
     if (fermo.matches) pulsante();
@@ -405,22 +405,45 @@
   let dov = scrollY;
   addEventListener('scroll', () => { if (Math.abs(scrollY - dov) < 8) return; testata.classList.toggle('via', scrollY > dov && scrollY > 90); dov = scrollY; }, { passive: true });
 
-  // La fascia gialla parte quando si vede. «Ferma» lascia sempre una frase intera, mai a metà del cambio.
-  const fascia = uno('.nastro'), ferma = uno('.nastro button');
-  let voluta = false, inVista = false;
-  const muovi = () => fascia.classList.toggle('ferma', voluta || !inVista);
+  // La fascia gialla: va da sola quando si vede, si cambia con le frecce, con il dito o da tastiera.
+  // Dopo un gesto si ferma e riparte solo se lo chiedi. Da ferma mostra sempre una frase intera.
+  const fascia = uno('.nastro'), ferma = uno('.nastro .ferma-frasi'), frasi = tutti('.una li');
+  let voluta = false, inVista = false, colMouse = false;
+  const muovi = () => fascia.classList.toggle('ferma', voluta || colMouse || !inVista);
   if (self.IntersectionObserver && fascia.getAnimations) {
-    ferma.hidden = false;
+    const TEMPO = 4000, moti = () => fascia.getAnimations({ subtree: true }).filter(a => a.animationName);
+    const ora = () => moti()[0]?.currentTime ?? 0;
+    const quale = () => Math.floor(((ora() + 500) % (TEMPO * frasi.length)) / TEMPO);
+    const mostra = n => moti().forEach(a => { a.currentTime = n * TEMPO + 300; });
+    const intera = () => { const fase = ora() % TEMPO; if (fase < 200 || fase > 3500) mostra(quale()); };
+    const etichetta = () => { ferma.textContent = voluta ? 'Riparti' : 'Ferma'; };
+    const vai = passo => {
+      const n = (quale() + passo + frasi.length) % frasi.length;
+      voluta = true; etichetta(); muovi(); mostra(n);
+      if (!fermo.matches) frasi[n].firstElementChild.animate([{ opacity: 0, translate: `${passo * 28}px` }, { opacity: 1, translate: '0px' }], { duration: 260, easing: 'ease-out' });
+    };
+    uno('.comandi-frasi').hidden = false;
     muovi();
     new IntersectionObserver(([e]) => { inVista = e.isIntersecting; muovi(); }, { threshold: .4 }).observe(fascia);
-    ferma.addEventListener('click', () => {
-      voluta = !voluta;
-      ferma.textContent = voluta ? 'Riparti' : 'Ferma';
-      if (voluta) {
-        const moti = fascia.getAnimations({ subtree: true }), t = moti[0]?.currentTime ?? 0, fase = t % 4000;
-        if (fase < 200 || fase > 3500) moti.forEach(a => { a.currentTime = (fase > 3500 ? t - fase + 4000 : t - fase) + 300; });
-      }
-      muovi();
+    ferma.addEventListener('click', () => { voluta = !voluta; if (voluta) intera(); else colMouse = false; etichetta(); muovi(); });
+    tutti('[data-frase]', fascia).forEach(b => b.addEventListener('click', () => vai(+b.dataset.frase)));
+    fascia.addEventListener('keydown', e => {
+      const passo = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (passo) { e.preventDefault(); vai(passo); }
+    });
+    // Con il mouse sopra la frase resta lì: il tempo di leggerla.
+    const elenco = uno('.una');
+    elenco.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { colMouse = true; intera(); muovi(); } });
+    elenco.addEventListener('pointerleave', () => { colMouse = false; muovi(); });
+    // Con il dito: solo un gesto chiaramente di lato, la pagina scorre sempre.
+    let da = null;
+    fascia.addEventListener('pointerdown', e => { da = e.pointerType !== 'mouse' && e.isPrimary && !e.target.closest('button') ? e : null; });
+    fascia.addEventListener('pointercancel', () => { da = null; });
+    fascia.addEventListener('pointerup', e => {
+      if (!da || e.pointerId !== da.pointerId) return;
+      const x = e.clientX - da.clientX, y = e.clientY - da.clientY;
+      da = null;
+      if (Math.abs(x) >= 48 && Math.abs(x) >= 2 * Math.abs(y)) vai(x < 0 ? 1 : -1);
     });
   }
 

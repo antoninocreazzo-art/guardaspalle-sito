@@ -90,8 +90,8 @@ nav{display:flex;gap:24px;margin-left:auto}nav a{white-space:nowrap;text-decorat
 .una li{grid-area:1/1;align-self:center;opacity:0;animation:una 16s infinite;animation-delay:calc(var(--n)*4s - .3s)}.una br{display:none}.una span{white-space:nowrap}
 @keyframes una{0%{opacity:0;transform:translateX(5vw)}3%,24%{opacity:1;transform:none}26.500%,100%{opacity:0;transform:translateX(-4vw)}}
 .sotto{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:14px}.sotto i{display:flex;gap:10px}
-.sotto b{width:12px;height:12px;border-radius:50%;background:var(--ink);opacity:.3;animation:punto 16s infinite;animation-delay:calc(var(--n)*4s - .3s)}
-@keyframes punto{0%{opacity:.3}2%,25%{opacity:1}26%,100%{opacity:.3}}
+.sotto b{width:12px;height:12px;border-radius:50%;background:var(--ink);opacity:.5;animation:punto 16s infinite;animation-delay:calc(var(--n)*4s - .3s)}
+@keyframes punto{0%{opacity:.5;scale:.75}2%,25%{opacity:1;scale:1.15}26%,100%{opacity:.5;scale:.75}}
 .sotto button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--ink);color:#fff;cursor:pointer}
 .nastro.ferma :is(li,b){animation-play-state:paused}
 @media(max-width:760px){.una{font-size:11.500vw}.una br{display:inline}}
@@ -621,3 +621,12 @@ html.fermo{overflow:hidden}
   .schede{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}.schede button{min-height:48px;padding:4px 10px;font-size:1.0625rem;line-height:1.1}
   #tel-mappa{--w:clamp(264px,calc((100svh - 210px)/1.95),276px)}.ala{min-height:calc(clamp(515px,100svh - 210px,538px) - 62px)}.comandi{bottom:-16px}.rete{padding-bottom:16px}
 }
+
+/* Fascia gialla: frecce, dito, tastiera */
+.nastro{touch-action:pan-y pinch-zoom}
+.comandi-frasi{display:flex;gap:8px}.comandi-frasi[hidden]{display:none}
+.sotto [data-frase]{width:48px;min-height:48px;padding:0;display:grid;place-items:center}.sotto [data-frase] svg{width:24px;height:24px}
+.sotto .ferma-frasi{min-height:48px;min-width:96px;padding:0 12px}
+.sotto button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:359px){.sotto i{gap:5px}.sotto b{width:10px;height:10px}}
+.prendi .attiva-occhi{display:block;margin-top:24px}
