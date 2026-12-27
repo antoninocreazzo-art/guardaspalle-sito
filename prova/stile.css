@@ -787,3 +787,7 @@ html.fermo{overflow:hidden}
   #tel-prova [data-solo=squilla] .striscia{gap:4px}
   #tel-prova [data-solo=squilla] .striscia span{display:block;font-size:15px;line-height:1.25;text-wrap:balance}
 }
+/* Schermi stretti ma alti (iPhone): c'è posto per dire che cosa controlla */
+.riga-alta{display:none}
+@media(max-width:439px) and (min-height:690px) and (orientation:portrait){.riga-alta{display:inline}.riga .se-attesa{display:none!important}.apertura .gioco{--wg:min(250px,62vw,calc((100svh - 246px - min(17.6vw,6.8rem))/1.95))}}
+@media(min-width:600px) and (max-width:759px) and (orientation:portrait){#tel-prova [data-solo=squilla] .striscia span{font-size:18px}#tel-prova [data-solo=squilla] .striscia b{font-size:24px}}
