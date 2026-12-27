@@ -334,11 +334,10 @@
       b.addEventListener('click', () => { const su = dove.classList.toggle('aperta'); b.textContent = su ? chiudi : apri; b.setAttribute('aria-expanded', su); });
       dopo(b);
     };
-    const domande = tutti('.dubbi details'), limiti = uno('.limiti'), come = uno('.prendi .come'), punti = uno('.capitoli');
+    const domande = tutti('.dubbi details'), limiti = uno('.limiti'), punti = uno('.capitoli');
     raccogli(uno('.dubbi'), domande.slice(4), `Altre ${domande.length - 4} domande`, 'Meno domande', b => uno('.dubbi').append(b));
     tutti('li', limiti).slice(0, 3).forEach(li => { const s = document.createElement('span'); s.append(...[...li.childNodes].slice(1)); li.append(s); });
     raccogli(limiti, tutti('li span', limiti), 'Spiegami meglio', 'Chiudi le spiegazioni', b => uno('.patto', limiti).after(b));
-    raccogli(come.parentElement, [come.previousElementSibling, come, come.nextElementSibling], 'Come funziona la prova', 'Chiudi', b => come.previousElementSibling.before(b));
     raccogli(uno('.video'), [punti], 'Vai a un punto del video', 'Chiudi i punti', b => punti.before(b));
   }
   campo.addEventListener('change', scrivi);

@@ -863,3 +863,33 @@ html.fermo{overflow:hidden}
   .chiedi-dubbio .bottone{margin-top:8px;background:var(--viola);color:#fff}
 }
 /* FINE DUBBI PC */
+
+/* INIZIO RITOCCHI 27 DIC SERA */
+#controllo{align-content:start}
+@media(min-width:1081px){
+  #tel-prova [data-solo=squilla] .striscia{margin-inline:-.7em;padding:.8em .6em .9em}
+  #tel-prova [data-solo=squilla] .striscia b{font-size:clamp(19px,1.4em,26px)}
+  #tel-prova [data-solo=squilla] .striscia span{font-size:clamp(17px,1.15em,21px)}
+}
+@media(min-width:1081px) and (max-height:700px){#tel-prova [data-solo=squilla] .striscia{padding:.5em .4em .6em}#tel-prova [data-solo=squilla] .striscia span{font-size:16px;line-height:1.22}}
+/* Fold aperto in orizzontale: lo stesso telefono degli altri formati */
+@media(min-width:760px) and (max-width:1080px) and (orientation:landscape){
+  #tel-prova .chiamata::before{content:"14:27";position:absolute;top:.85em;left:1.6em;font-weight:700;font-size:.9em;opacity:.9}
+  #tel-prova .chiamata::after{content:"";position:absolute;top:.75em;left:50%;width:.9em;height:.9em;margin-left:-.45em;border-radius:50%;background:#0c0a18}
+  #tel-prova .verde i{background:#1f9d57;color:#fff}
+  #tel-prova .tondo.rosso i{background:var(--rosso);color:#fff}
+  #tel-prova [data-solo=squilla] .chi{text-wrap:balance}
+  #tel-prova [data-solo=squilla] .striscia{margin-inline:-.7em;padding:.7em .5em .8em}
+  #tel-prova [data-solo=squilla] .striscia b{text-wrap:balance;font-size:19px}
+  #tel-prova [data-solo=squilla] .striscia span{text-wrap:balance;font-size:16px;line-height:1.28}
+  #tel-prova [data-solo=squilla] .tondo{font-size:15px}
+}
+/* «Non trovi la risposta?» anche sotto il PC, dopo le domande */
+@media(max-width:1080px){
+  .capo-dubbi{display:contents}
+  .chiedi-dubbio{order:1;display:grid;gap:10px;justify-items:start;padding:24px;border-radius:28px;background:#ece8ff}
+  .chiedi-dubbio p{margin:0;font-size:1.125rem;line-height:1.45}.chiedi-dubbio .guida{font:800 1.5rem/1.15 var(--titoli)}.indirizzo-dubbi b{white-space:nowrap}
+  .chiedi-dubbio .bottone{margin-top:6px;background:var(--viola);color:#fff}
+}
+@media(min-width:761px) and (max-width:1080px) and (orientation:landscape){.capo-dubbi{display:grid;gap:22px;align-content:start}.capo-dubbi>h2{margin:0}}
+/* FINE RITOCCHI 27 DIC SERA */
