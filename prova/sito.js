@@ -97,31 +97,8 @@
       muoviOcchi();
     };
     const ascolta = () => { addEventListener('deviceorientation', gira, { passive: true }); addEventListener('devicemotion', pesa, { passive: true }); };
-    const chiedi = self.DeviceOrientationEvent?.requestPermission;
-    // iPhone e i Chrome recenti danno l'inclinazione solo con un permesso, che si può chiedere solo dopo un tocco.
-    // Se non arriva niente compare un pulsante in fondo, accanto agli occhi grandi: mai una domanda a sorpresa, e niente che distragga in apertura.
-    const pulsante = () => {
-      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'attiva-occhi', textContent: 'Muovi gli occhi inclinando il telefono' });
-      const nota = Object.assign(document.createElement('p'), { className: 'nota-occhi', textContent: 'È solo un gioco grafico. Il telefono può chiederti il permesso di usare i sensori di movimento: servono solo a girare gli occhi. Il movimento non viene salvato né inviato.' });
-      const via = () => setTimeout(() => { b.remove(); nota.remove(); }, 3500);
-      const accendi = async () => {
-        const si = chiedi ? await chiedi.call(DeviceOrientationEvent).catch(() => 'denied') : 'granted';
-        if (si !== 'granted') { b.textContent = 'Va bene: seguono il dito'; via(); return; }
-        voluti = true; neutro = null; removeEventListener('deviceorientation', gira); removeEventListener('devicemotion', pesa); ascolta();
-        b.textContent = 'Ora inclina il telefono'; via();
-      };
-      b.addEventListener('click', accendi, { once: true });
-      uno('.passaparola').append(b, nota);
-    };
-    // Con «riduci animazioni» gli occhi seguono solo il dito; l'inclinazione si accende se la persona lo chiede.
-    if (fermo.matches) pulsante();
-    else {
-      ascolta();
-      let messo = false;
-      const forse = () => { if (messo || inclina.c || sensori || !self.DeviceOrientationEvent) return; messo = true; pulsante(); };
-      navigator.permissions?.query({ name: 'accelerometer' }).then(s => { if (s.state === 'prompt' && chiedi) forse(); }).catch(() => {});
-      setTimeout(forse, 900);
-    }
+    // L'inclinazione è un di più: vale solo dove il browser la dà da solo. La pagina non chiede mai permessi.
+    if (!fermo.matches) ascolta();
   }
   if (adDito) tutti('.apertura .gioco, .prendi').forEach(e => e.classList.add('segue'));
   addEventListener('focusin', e => guardaElemento(e.target));

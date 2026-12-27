@@ -578,7 +578,6 @@ html.fermo{overflow:hidden}
   .occhietti{display:inline-block;width:2.2em;height:1.066em;margin-left:.22em;vertical-align:-.2em;color:var(--giallo);overflow:visible}
   .apertura:is([data-fase=rosso],[data-fase=chiusa]) .occhietti{color:#fff}
   .occhietti .pupille{transition:transform .12s linear}
-  .attiva-occhi{justify-self:start;align-self:start;min-height:48px;padding:6px 18px;border:2px solid var(--giallo);border-radius:99px;background:none;color:var(--giallo);font:700 1.0625rem/1.2 Atkin,Verdana,sans-serif;cursor:pointer}
   .subito{display:block;width:100%;max-width:560px}.subito label{display:block;font-weight:700;margin-bottom:8px}
   .subito div{display:flex;gap:6px;padding:5px;border-radius:99px;background:#fff}
   .subito textarea{flex:1;min-width:0;min-height:48px;height:48px;padding:11px 0 11px 18px;border:0;border-radius:99px;background:none;color:var(--ink);font-size:1.125rem;line-height:1.4;resize:none;overflow:hidden;white-space:nowrap}
@@ -629,5 +628,3 @@ html.fermo{overflow:hidden}
 .sotto .ferma-frasi{min-height:48px;min-width:96px;padding:0 12px}
 .sotto button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media(max-width:359px){.sotto i{gap:5px}.sotto b{width:10px;height:10px}}
-.prendi .attiva-occhi{display:block;margin-top:24px}
-.nota-occhi{margin:12px 0 0;max-width:34em;font-size:1rem;line-height:1.5}
