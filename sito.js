@@ -14,7 +14,7 @@
   tutti('[data-metti]').forEach(b => b.addEventListener('click', () => metti(b.dataset.metti)));
 
   // Gli occhiali guardano: il mouse sul computer; sul telefono seguono l'inclinazione, il dito e lo scorrimento.
-  const occhioni = tutti('.occhioni, .marchio .vivi'), seguono = document.getElementsByClassName('segue');
+  const occhioni = tutti('.occhioni, .marchio .vivi, .occhietti'), seguono = document.getElementsByClassName('segue');
   const stringi = (v, a = -1, b = 1) => Math.min(b, Math.max(a, v));
   const occhio = { x: 0, y: 0, vx: 0, vy: 0, meta: null, ritmo: 0, prima: 0 };
   const inclina = { x: 0, y: 0, c: false }, corsa = { v: 0 };
@@ -32,7 +32,7 @@
   // Una molla morbida: le pupille arrivano, rimbalzano appena e si fermano. Quando sono ferme non si calcola niente.
   const passo = ora => {
     const dt = Math.min(.032, (ora - occhio.prima) / 1000 || .016); occhio.prima = ora;
-    let mx = (inclina.c ? inclina.x : svago.x), my = (inclina.c ? inclina.y : svago.y) + corsa.v * .6;
+    let mx = (inclina.c ? inclina.x : svago.x), my = (inclina.c ? inclina.y : svago.y) + corsa.v;
     const d = Math.hypot(mx, my); if (d > 1) { mx /= d; my /= d; }
     corsa.v *= .93;
     occhio.vx += ((mx - occhio.x) * 120 - occhio.vx * 14) * dt; occhio.vy += ((my - occhio.y) * 120 - occhio.vy * 14) * dt;
@@ -41,9 +41,11 @@
     const mosso = Math.abs(mx - occhio.x) + Math.abs(my - occhio.y) + Math.abs(occhio.vx) + Math.abs(occhio.vy) + Math.abs(corsa.v) > .01;
     occhio.ritmo = mosso && !document.hidden ? requestAnimationFrame(passo) : 0;
   };
-  const muoviOcchi = () => { if (!fermo.matches && !occhio.ritmo) { occhio.prima = performance.now(); occhio.ritmo = requestAnimationFrame(passo); } };
-  const guarda = (x, y) => { if (fermo.matches) return; dito = { x, y }; posa(); };
-  const adDito = matchMedia('(hover: none)').matches;
+  let voluti = !fermo.matches;
+  const muoviOcchi = () => { if (voluti && !occhio.ritmo) { occhio.prima = performance.now(); occhio.ritmo = requestAnimationFrame(passo); } };
+  const guarda = (x, y) => { dito = { x, y }; posa(); };
+  // Molti Samsung dichiarano di avere il mouse anche quando non c'è: si guarda se lo schermo si tocca.
+  const adDito = navigator.maxTouchPoints > 0;
   let lascia = 0;
   const molla = (ms = 900) => { clearTimeout(lascia); lascia = setTimeout(() => { dito = null; muoviOcchi(); }, ms); };
   const guardaElemento = e => { const r = e.getBoundingClientRect(); guarda(r.left + r.width / 2, r.top + r.height / 2); if (adDito) molla(1500); };
@@ -53,42 +55,52 @@
     attesaOcchi = requestAnimationFrame(() => { attesaOcchi = 0; guarda(e.clientX, e.clientY); });
   }, { passive: true });
   if (adDito) {
-    const tocca = e => { clearTimeout(lascia); const t = e.touches[0]; if (t) guarda(t.clientX, t.clientY); };
+    // Mentre la pagina scorre, dito e occhi si muovono insieme: lì gli occhi seguono la corsa, non il dito.
+    let scorre = 0;
+    const tocca = e => { if (performance.now() - scorre < 250) return; clearTimeout(lascia); const t = e.touches[0]; if (t) guarda(t.clientX, t.clientY); };
     const lasciato = () => molla();
     addEventListener('touchstart', tocca, { passive: true }); addEventListener('touchmove', tocca, { passive: true });
     addEventListener('touchend', lasciato, { passive: true }); addEventListener('touchcancel', lasciato, { passive: true });
     let y = scrollY, quando = 0;
-    addEventListener('scroll', () => { const ora = performance.now(); corsa.v = stringi((scrollY - y) / Math.max(8, ora - quando) * 1000 / 1500); y = scrollY; quando = ora; muoviOcchi(); }, { passive: true });
+    addEventListener('scroll', () => { const ora = performance.now(); const salto = scrollY - y; if (salto) { corsa.v = stringi(corsa.v * .5 + salto / Math.max(8, ora - quando) * 1000 / 450); scorre = ora; dito = null; clearTimeout(lascia); } y = scrollY; quando = ora; muoviOcchi(); }, { passive: true });
     // A riposo ogni tanto danno un'occhiata in giro.
-    const occhiata = () => { if (!inclina.c || Math.hypot(inclina.x, inclina.y) < .1) { const a = Math.random() * 6.28, f = Math.random() < .35 ? 0 : .8; svago = { x: Math.cos(a) * f, y: Math.sin(a) * f }; muoviOcchi(); } setTimeout(occhiata, 2600 + Math.random() * 2600); };
+    const occhiata = () => { if (voluti && (!inclina.c || Math.hypot(inclina.x, inclina.y) < .1)) { const a = Math.random() * 6.28, f = Math.random() < .35 ? 0 : .8; svago = { x: Math.cos(a) * f, y: Math.sin(a) * f }; muoviOcchi(); } setTimeout(occhiata, 2600 + Math.random() * 2600); };
     setTimeout(occhiata, 1500);
     // L'inclinazione del telefono. I valori restano nella pagina: servono solo a muovere gli occhi.
-    let neutro = null, ultima = 0;
+    let neutro = null, ultima = 0, orientato = false, sensori = false, peso = null;
     const gira = e => {
       if (e.beta === null || e.gamma === null) return;
+      if (!orientato) { orientato = sensori = true; removeEventListener('devicemotion', pesa); }
+      piega(e.gamma, e.beta);
+    };
+    // Riserva: a telefono fermo l'orientamento arriva una volta sola, e certi telefoni non lo mandano.
+    // Allora l'inclinazione si ricava dalla gravità. Smette appena arriva l'orientamento vero.
+    const pesa = e => {
+      const g = e.accelerationIncludingGravity;
+      if (!g || g.x === null || g.z === null) return;
+      sensori = true;
+      if (orientato) return;
+      const s = /iPhone|iPad/.test(navigator.userAgent) ? -1 : 1;
+      peso = peso ? { x: peso.x + (g.x - peso.x) * .2, y: peso.y + (g.y - peso.y) * .2, z: peso.z + (g.z - peso.z) * .2 } : { x: g.x, y: g.y, z: g.z };
+      const grado = 180 / Math.PI;
+      piega(Math.atan2(-s * peso.x, Math.hypot(peso.y, peso.z)) * grado, Math.atan2(s * peso.y, s * peso.z) * grado);
+    };
+    const piega = (gamma, beta) => {
       const v = screen.orientation?.angle || 0;
-      let gx = e.gamma, gy = e.beta;
-      if (v === 90) { gx = e.beta; gy = -e.gamma; } else if (v === 270) { gx = -e.beta; gy = e.gamma; }
-      const ora = performance.now(), k = 1 - Math.exp(-(ora - ultima) / 4000); ultima = ora;
+      let gx = gamma, gy = beta;
+      if (v === 90) { gx = beta; gy = -gamma; } else if (v === 270) { gx = -beta; gy = gamma; }
+      const ora = performance.now(), k = 1 - Math.exp(-(ora - ultima) / 12000); ultima = ora;
       if (!neutro || Math.abs(gx - neutro.x) > 60 || Math.abs(gy - neutro.y) > 60) neutro = { x: gx, y: gy };
       neutro.x += (gx - neutro.x) * k; neutro.y += (gy - neutro.y) * k;
-      const morbida = d => Math.abs(d) < 1.5 ? 0 : stringi((d - Math.sign(d) * 1.5) / 16);
+      const morbida = d => Math.abs(d) < 1 ? 0 : stringi((d - Math.sign(d)) / 11);
       inclina.x = morbida(gx - neutro.x); inclina.y = morbida(gy - neutro.y); inclina.c = true;
       muoviOcchi();
     };
-    const ascolta = () => addEventListener('deviceorientation', gira, { passive: true });
-    const chiedi = self.DeviceOrientationEvent?.requestPermission;
-    if (!fermo.matches) {
-      ascolta();
-      // Su iPhone serve il permesso: se non arriva niente compare un pulsante, e la domanda parte solo dopo il tocco.
-      if (chiedi) setTimeout(() => {
-        if (inclina.c) return;
-        const b = Object.assign(document.createElement('button'), { type: 'button', className: 'attiva-occhi', textContent: 'Fai muovere gli occhi inclinando il telefono' });
-        b.addEventListener('click', async () => { try { if (await DeviceOrientationEvent.requestPermission() === 'granted') ascolta(); } catch { /* restano il dito e lo scorrimento */ } b.remove(); });
-        uno('.apertura .gioco').append(b);
-      }, 1500);
-    }
+    const ascolta = () => { addEventListener('deviceorientation', gira, { passive: true }); addEventListener('devicemotion', pesa, { passive: true }); };
+    // L'inclinazione è un di più: vale solo dove il browser la dà da solo. La pagina non chiede mai permessi.
+    if (!fermo.matches) ascolta();
   }
+  if (adDito) tutti('.apertura .gioco, .prendi').forEach(e => e.classList.add('segue'));
   addEventListener('focusin', e => guardaElemento(e.target));
 
   // La finta chiamata in apertura.
@@ -218,6 +230,10 @@
       else scheda(r.livello, r.titolo, [...r.righe, ...r.motivi], true);
     } catch { scheda('attenzione', 'Non sono riuscito a controllarlo', ['Nel dubbio non aprire link e non dare codici.']); }
   };
+  // Il campo in alto: stesso controllo, senza cercare la sezione.
+  const incolla = uno('#incolla');
+  uno('#subito').addEventListener('submit', e => { e.preventDefault(); if (!incolla.value.trim()) { incolla.focus(); return; } messaggio.value = incolla.value; incolla.blur(); esamina(); uno('#controllo').scrollIntoView({ block: 'start', behavior: fermo.matches ? 'instant' : 'smooth' }); });
+  incolla.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); uno('#subito').requestSubmit(); } });
   uno('#controllo').addEventListener('submit', e => { e.preventDefault(); esamina(); });
   uno('#esempi').addEventListener('click', e => { const b = e.target.closest('[data-esempio]'); if (b) { messaggio.value = esempi[b.dataset.esempio][1]; esamina(); } });
 
@@ -227,7 +243,7 @@
     voci.forEach(v => v.isIntersecting ? sopra.add(v.target) : sopra.delete(v.target));
     sempre.hidden = sopra.size > 0;
   }, { rootMargin: '-15% 0px 0px 0px' });
-  [uno('.vera'), apertura, truffa, uno('.schede'), uno('.rete'), uno('.esempi'), uno('#controllo'), video, uno('.capitoli'), uno('.aiuto'), uno('.prendi'), uno('footer')].forEach(e => vede.observe(e));
+  [uno('.vera'), uno('.patto'), apertura, truffa, uno('.schede'), uno('.rete'), uno('.esempi'), uno('#controllo'), video, uno('.capitoli'), uno('.aiuto'), uno('.prendi'), uno('footer')].forEach(e => vede.observe(e));
 
   // Schermi larghi: il video è orizzontale. La scelta si fa una volta, prima che parta.
   if (matchMedia('(min-width: 900px)').matches) { video.width = 1920; video.height = 1080; video.poster = `${video.dataset.largo}.jpg`; video.src = `${video.dataset.largo}.mp4`; video.classList.add('largo'); }
@@ -283,7 +299,7 @@
       ['', 'Presenta denuncia-querela a Polizia o Carabinieri, di persona, e mandane copia alla banca.'],
     ]],
   ];
-  const campo = uno('#scelte'), piano = uno('#piano');
+  const campo = uno('#scelte'), piano = uno('#piano'), vaiPassi = uno('.vai-passi');
   campo.insertAdjacentHTML('beforeend', fatti.map(([id, t]) => `<label><input type="checkbox" id="fatto-${id}" value="${id}"><span>${t}</span></label>`).join(''));
   const scrivi = () => {
     const si = tutti(':checked', campo).map(c => c.value);
@@ -293,7 +309,28 @@
       const lista = `<ol>${righe.map(([per, t]) => `<li${per ? ' class="nuovo"' : ''}><span>${t}</span></li>`).join('')}</ol>`;
       return n ? `<details${aperti[n - 1] ?? !stretto.matches ? ' open' : ''}><summary>${quando}</summary>${lista}</details>` : `<h3>${quando}</h3>${lista}`;
     }).join('');
+    // Sul telefono i passi stanno sotto le caselle, fuori dallo schermo: un pulsante dice che sono cambiati e ci porta.
+    const subito = tutti('ol', piano)[0].children.length;
+    vaiPassi.textContent = `Vedi i ${subito} passi da fare subito`;
+    vaiPassi.hidden = !si.length;
+    if (si.length && !fermo.matches) vaiPassi.animate([{ transform: 'scale(.94)' }, { transform: 'scale(1.04)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' });
   };
+  // Sul telefono la pagina è raccolta: niente sparisce, le parti lunghe si aprono con un tocco. Sul computer si vede tutto.
+  {
+    const raccogli = (dove, parti, apri, chiudi, dopo) => {
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'apri', textContent: apri });
+      dove.classList.add('contiene'); parti.forEach(p => p.classList.add('raccolto'));
+      b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', () => { const su = dove.classList.toggle('aperta'); b.textContent = su ? chiudi : apri; b.setAttribute('aria-expanded', su); });
+      dopo(b);
+    };
+    const domande = tutti('.dubbi details'), limiti = uno('.limiti'), come = uno('.prendi .come'), punti = uno('.capitoli');
+    raccogli(uno('.dubbi'), domande.slice(4), `Altre ${domande.length - 4} domande`, 'Meno domande', b => uno('.dubbi').append(b));
+    tutti('li', limiti).slice(0, 3).forEach(li => { const s = document.createElement('span'); s.append(...[...li.childNodes].slice(1)); li.append(s); });
+    raccogli(limiti, tutti('li span', limiti), 'Spiegami meglio', 'Chiudi le spiegazioni', b => uno('.patto', limiti).after(b));
+    raccogli(come.parentElement, [come.previousElementSibling, come, come.nextElementSibling], 'Come funziona la prova', 'Chiudi', b => come.previousElementSibling.before(b));
+    raccogli(uno('.video'), [punti], 'Vai a un punto del video', 'Chiudi i punti', b => punti.before(b));
+  }
   campo.addEventListener('change', scrivi);
   scrivi();
 
@@ -347,22 +384,45 @@
   let dov = scrollY;
   addEventListener('scroll', () => { if (Math.abs(scrollY - dov) < 8) return; testata.classList.toggle('via', scrollY > dov && scrollY > 90); dov = scrollY; }, { passive: true });
 
-  // La fascia gialla parte quando si vede. «Ferma» lascia sempre una frase intera, mai a metà del cambio.
-  const fascia = uno('.nastro'), ferma = uno('.nastro button');
-  let voluta = false, inVista = false;
-  const muovi = () => fascia.classList.toggle('ferma', voluta || !inVista);
+  // La fascia gialla: va da sola quando si vede, si cambia con le frecce, con il dito o da tastiera.
+  // Dopo un gesto si ferma e riparte solo se lo chiedi. Da ferma mostra sempre una frase intera.
+  const fascia = uno('.nastro'), ferma = uno('.nastro .ferma-frasi'), frasi = tutti('.una li');
+  let voluta = false, inVista = false, colMouse = false;
+  const muovi = () => fascia.classList.toggle('ferma', voluta || colMouse || !inVista);
   if (self.IntersectionObserver && fascia.getAnimations) {
-    ferma.hidden = false;
+    const TEMPO = 4000, moti = () => fascia.getAnimations({ subtree: true }).filter(a => a.animationName);
+    const ora = () => moti()[0]?.currentTime ?? 0;
+    const quale = () => Math.floor(((ora() + 500) % (TEMPO * frasi.length)) / TEMPO);
+    const mostra = n => moti().forEach(a => { a.currentTime = n * TEMPO + 300; });
+    const intera = () => { const fase = ora() % TEMPO; if (fase < 200 || fase > 3500) mostra(quale()); };
+    const etichetta = () => { ferma.textContent = voluta ? 'Riparti' : 'Ferma'; };
+    const vai = passo => {
+      const n = (quale() + passo + frasi.length) % frasi.length;
+      voluta = true; etichetta(); muovi(); mostra(n);
+      if (!fermo.matches) frasi[n].firstElementChild.animate([{ opacity: 0, translate: `${passo * 28}px` }, { opacity: 1, translate: '0px' }], { duration: 260, easing: 'ease-out' });
+    };
+    uno('.comandi-frasi').hidden = false;
     muovi();
     new IntersectionObserver(([e]) => { inVista = e.isIntersecting; muovi(); }, { threshold: .4 }).observe(fascia);
-    ferma.addEventListener('click', () => {
-      voluta = !voluta;
-      ferma.textContent = voluta ? 'Riparti' : 'Ferma';
-      if (voluta) {
-        const moti = fascia.getAnimations({ subtree: true }), t = moti[0]?.currentTime ?? 0, fase = t % 4000;
-        if (fase < 200 || fase > 3500) moti.forEach(a => { a.currentTime = (fase > 3500 ? t - fase + 4000 : t - fase) + 300; });
-      }
-      muovi();
+    ferma.addEventListener('click', () => { voluta = !voluta; if (voluta) intera(); else colMouse = false; etichetta(); muovi(); });
+    tutti('[data-frase]', fascia).forEach(b => b.addEventListener('click', () => vai(+b.dataset.frase)));
+    fascia.addEventListener('keydown', e => {
+      const passo = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (passo) { e.preventDefault(); vai(passo); }
+    });
+    // Con il mouse sopra la frase resta lì: il tempo di leggerla.
+    const elenco = uno('.una');
+    elenco.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { colMouse = true; intera(); muovi(); } });
+    elenco.addEventListener('pointerleave', () => { colMouse = false; muovi(); });
+    // Con il dito: solo un gesto chiaramente di lato, la pagina scorre sempre.
+    let da = null;
+    fascia.addEventListener('pointerdown', e => { da = e.pointerType !== 'mouse' && e.isPrimary && !e.target.closest('button') ? e : null; });
+    fascia.addEventListener('pointercancel', () => { da = null; });
+    fascia.addEventListener('pointerup', e => {
+      if (!da || e.pointerId !== da.pointerId) return;
+      const x = e.clientX - da.clientX, y = e.clientY - da.clientY;
+      da = null;
+      if (Math.abs(x) >= 48 && Math.abs(x) >= 2 * Math.abs(y)) vai(x < 0 ? 1 : -1);
     });
   }
 
