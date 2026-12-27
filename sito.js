@@ -25,7 +25,8 @@
       if (r.bottom < 0 || r.top > innerHeight) continue;
       let x = occhio.x, y = occhio.y;
       if (dito) { const dx = dito.x - (r.left + r.width / 2), dy = dito.y - (r.top + r.height * .6), d = Math.hypot(dx, dy) || 1, f = Math.min(1, d / (innerWidth * .35)); x = dx / d * f; y = dy / d * f; }
-      uno('.pupille', o).style.transform = `translate(${x * (o.classList.contains('vivi') ? 4 : 5.4)}px,${y * (o.classList.contains('vivi') ? 4 : 5.4)}px)`;
+      const k = o.classList.contains('vivi') ? 4 : o.closest('.truffa') ? 3 : 5.4;
+      uno('.pupille', o).style.transform = `translate(${x * k}px,${y * k}px)`;
     }
     [...seguono].forEach(e => { e.style.setProperty('--ix', inclina.x.toFixed(3)); e.style.setProperty('--iy', inclina.y.toFixed(3)); });
   };
