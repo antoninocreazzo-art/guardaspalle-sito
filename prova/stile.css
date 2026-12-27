@@ -553,11 +553,21 @@ html.fermo{overflow:hidden}
 @keyframes avanza{from{transform:scaleX(0)}to{transform:none}}
 @keyframes timbro{from{scale:0;rotate:-120deg}}
 
-/* pagina più corta sui telefoni */
-.altre-domande{display:none}
+/* pagina più corta sui telefoni: le parti lunghe si aprono con un tocco */
+.apri{display:none}
 @media(max-width:639px){
-  .altre-domande{display:flex;width:100%;margin-top:-12px;background:none;border:2px solid var(--ink);color:var(--ink)}
-  .dubbi:not(.tutte) details:nth-of-type(n+5){display:none}
-  .prendi{padding-bottom:22vw}.apertura{padding-bottom:50vw!important}
+  /* chi apre ha la stessa forma delle domande: una riga con il «+», diversa dai pulsanti che fanno qualcosa */
+  .apri{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:60px;padding:8px 0;border:0;border-block:2px solid currentColor;background:none;color:inherit;font:800 1.25rem/1.15 var(--titoli);text-align:left;cursor:pointer}
+  .apri::after{content:"+";font-size:1.75rem;line-height:1;color:var(--viola);transition:rotate .25s}.apri[aria-expanded=true]::after{rotate:45deg}
+  .limiti .apri::after{color:var(--giallo)}.prendi .apri::after{color:#fff}
+  .contiene:not(.aperta) .raccolto{display:none}
+  .aperta .raccolto{animation:apre .28s cubic-bezier(.2,.8,.2,1)}
+  .controlla,.dubbi,.video,.limiti,.vera{padding-block:38px}
+  .limiti:has(.apri):not(.aperta) li:not(:last-child){padding-block:12px;min-height:70px;display:flex;align-items:center}.limiti:has(.apri):not(.aperta) li:not(:last-child)::before{top:10px}.limiti:has(.apri):not(.aperta) li b{margin:0}
+  .limiti .apri{margin-top:20px;border-color:#4b4568}.dubbi .apri{margin-top:-32px}.video .apri,.video .capitoli{order:1}
+  .prendi{padding-bottom:22vw}.apertura{padding-bottom:42vw!important}
   textarea{min-height:126px;height:126px}
+  .esempi{flex-wrap:wrap}
+  .vera li{flex-basis:min(54vw,250px)}
 }
+@media(max-width:639px) and (prefers-reduced-motion:reduce){.aperta .raccolto{animation:none}}

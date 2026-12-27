@@ -244,7 +244,7 @@
     voci.forEach(v => v.isIntersecting ? sopra.add(v.target) : sopra.delete(v.target));
     sempre.hidden = sopra.size > 0;
   }, { rootMargin: '-15% 0px 0px 0px' });
-  [uno('.vera'), apertura, truffa, uno('.schede'), uno('.rete'), uno('.esempi'), uno('#controllo'), video, uno('.capitoli'), uno('.aiuto'), uno('.prendi'), uno('footer')].forEach(e => vede.observe(e));
+  [uno('.vera'), uno('.patto'), apertura, truffa, uno('.schede'), uno('.rete'), uno('.esempi'), uno('#controllo'), video, uno('.capitoli'), uno('.aiuto'), uno('.prendi'), uno('footer')].forEach(e => vede.observe(e));
 
   // Schermi larghi: il video è orizzontale. La scelta si fa una volta, prima che parta.
   if (matchMedia('(min-width: 900px)').matches) { video.width = 1920; video.height = 1080; video.poster = `${video.dataset.largo}.jpg`; video.src = `${video.dataset.largo}.mp4`; video.classList.add('largo'); }
@@ -316,11 +316,22 @@
     vaiPassi.hidden = !si.length;
     if (si.length && !fermo.matches) vaiPassi.animate([{ transform: 'scale(.94)' }, { transform: 'scale(1.04)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' });
   };
-  // Sul telefono le domande in fondo sono quattro, le altre si aprono con un tocco.
-  const domande = tutti('.dubbi details'), altre = document.createElement('button');
-  altre.type = 'button'; altre.className = 'bottone altre-domande'; altre.textContent = `Altre ${domande.length - 4} domande`;
-  altre.addEventListener('click', () => { uno('.dubbi').classList.add('tutte'); altre.remove(); uno('summary', domande[4]).focus({ preventScroll: true }); });
-  uno('.dubbi').append(altre);
+  // Sul telefono la pagina è raccolta: niente sparisce, le parti lunghe si aprono con un tocco. Sul computer si vede tutto.
+  {
+    const raccogli = (dove, parti, apri, chiudi, dopo) => {
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'apri', textContent: apri });
+      dove.classList.add('contiene'); parti.forEach(p => p.classList.add('raccolto'));
+      b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', () => { const su = dove.classList.toggle('aperta'); b.textContent = su ? chiudi : apri; b.setAttribute('aria-expanded', su); });
+      dopo(b);
+    };
+    const domande = tutti('.dubbi details'), limiti = uno('.limiti'), come = uno('.prendi .come'), punti = uno('.capitoli');
+    raccogli(uno('.dubbi'), domande.slice(4), `Altre ${domande.length - 4} domande`, 'Meno domande', b => uno('.dubbi').append(b));
+    tutti('li', limiti).slice(0, 3).forEach(li => { const s = document.createElement('span'); s.append(...[...li.childNodes].slice(1)); li.append(s); });
+    raccogli(limiti, tutti('li span', limiti), 'Spiegami meglio', 'Chiudi le spiegazioni', b => uno('.patto', limiti).after(b));
+    raccogli(come.parentElement, [come.previousElementSibling, come, come.nextElementSibling], 'Come funziona la prova', 'Chiudi', b => come.previousElementSibling.before(b));
+    raccogli(uno('.video'), [punti], 'Vai a un punto del video', 'Chiudi i punti', b => punti.before(b));
+  }
   campo.addEventListener('change', scrivi);
   scrivi();
 
