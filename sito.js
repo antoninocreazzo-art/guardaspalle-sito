@@ -258,7 +258,7 @@
   [uno('.vera'), uno('.patto'), apertura, truffa, uno('.schede'), uno('.rete'), uno('.esempi'), uno('#controllo'), video, uno('.capitoli'), uno('.aiuto'), uno('.prendi'), uno('footer')].forEach(e => vede.observe(e));
 
   // Schermi larghi: il video è orizzontale. La scelta si fa una volta, prima che parta.
-  if (matchMedia('(min-width: 900px)').matches) { video.width = 1920; video.height = 1080; video.poster = `${video.dataset.largo}.jpg`; video.src = `${video.dataset.largo}.mp4`; video.classList.add('largo'); }
+  if (matchMedia('(min-width: 900px), (min-width: 640px) and (min-height: 600px)').matches) { video.width = 1920; video.height = 1080; video.poster = `${video.dataset.largo}.jpg`; video.src = `${video.dataset.largo}.mp4`; video.classList.add('largo'); }
   // Video: i pulsanti saltano al punto giusto e si accende quello in corso.
   const capitoli = tutti('.capitoli button');
   // Se il video esce dallo schermo si ferma; a tutto schermo o nel riquadro mobile no.

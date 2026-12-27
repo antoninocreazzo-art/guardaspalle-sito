@@ -1184,3 +1184,366 @@ html.fermo{overflow:hidden}
 #tel-prova.stringi-2 [data-solo=squilla] .striscia span{display:none!important}
 #tel-prova.stringi-3 [data-solo=squilla] .ora{display:none}
 /* FINE TASTI INTERI */
+
+/* INIZIO CITTÀ DISTESA: la mappa sugli schermi a tocco in orizzontale (Fold aperto, tablet) */
+/* La città del telefono aperta come una carta: due pagine, il fiume in mezzo, il ponte in alto da cui partono
+   le due strade. Tutti i 31 luoghi in una schermata. Toccando un nome il segnaposto ci va, la strada si accende
+   e il telefono si posa sulla pagina di fronte. Si muovono solo transform e opacity (e il tratteggio della
+   strada accesa, per poco). La classe ds-si la mette lo script solo dove c'è davvero uno schermo a tocco. */
+.ds,.ds-guida{display:none}
+@media(any-pointer:coarse) and (orientation:landscape) and (min-width:760px) and (max-width:1080px) and (min-height:481px){
+  .ds-si .mappa .rete>:not(.ds){display:none!important}
+  .ds-si .mappa .rete{display:block!important;height:auto!important;min-height:0!important;max-width:none!important;padding:0!important;margin:0}
+  .ds-si .mappa .intro>.guida:not(.ds-guida),.ds-si .mappa .intro>.legenda,.ds-si .mappa .solo-voce{display:none!important}
+  .ds-si .mappa{padding:22px var(--lato) 0}
+  .ds-si .mappa .intro{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;margin-bottom:12px}
+  .ds-si .mappa .intro h2{font-size:clamp(2.125rem,3.7vw,3rem)}
+  .ds-si .mappa .intro .ds-guida{display:block;flex:1 1 300px;margin:0;font-size:1.125rem;line-height:1.3;max-width:none;text-wrap:balance}
+  .ds-si .mappa .intro .ds-guida b{color:#ffd166;white-space:nowrap}
+
+  .ds{display:block;position:relative;margin:0 calc(-1*var(--lato));overflow:clip;color:#fff;user-select:none;-webkit-user-select:none;
+    background:linear-gradient(var(--viola) 0,#3a25a8 26px,#261c6c 90px,#1b1540 44%,var(--ink) 78%,#130f29 100%)}
+
+  /* la terra: quartieri, vie, fiume, strade */
+  .ds-terra,.ds-terra svg{position:absolute;left:0;top:0;pointer-events:none}
+  .ds-terra svg{display:block;overflow:hidden}
+  .ds-confine{fill:none;stroke:#fff;stroke-opacity:.32;stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round}
+  .ds-traversa{fill:none;stroke:#8f7bff;stroke-opacity:.13;stroke-width:5;stroke-linecap:round}
+  .ds-riva{fill:none;stroke:#8f7bff;stroke-opacity:.55;stroke-width:25;stroke-linecap:round}
+  .ds-acqua{fill:none;stroke:var(--viola);stroke-width:20;stroke-linecap:round}
+  .ds-flutto{fill:none;stroke:#fff;stroke-opacity:.3;stroke-width:1.5;stroke-dasharray:14 22;stroke-linecap:round}
+  .ds-ponte{fill:none;stroke:#fff;stroke-opacity:.85;stroke-width:21}
+  .ds-piazza{fill:#3a2aa6;stroke:#fff;stroke-opacity:.8;stroke-width:1.5}
+  .ds-segno{color:#fff;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .ds-ombra{fill:none;stroke:#0d0a1c;stroke-width:19;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.9}
+  .ds-asfalto{fill:none;stroke:#8f7bff;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+  .ds-tratti{fill:none;stroke:#fff;stroke-opacity:.5;stroke-width:1.5;stroke-dasharray:5 8}
+  .ds-scia{fill:none;stroke:var(--giallo);stroke-opacity:.22;stroke-width:24;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .75s cubic-bezier(.4,0,.2,1)}
+  .ds-luce{fill:none;stroke:var(--giallo);stroke-width:12;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .75s cubic-bezier(.4,0,.2,1)}
+  .ds-rotonda{fill:#17132e;stroke:#8f7bff;stroke-width:5}
+  .ds-rotonda.ds-via{stroke:var(--giallo)}
+
+  /* le forme degli stati: tondo pieno, anello, quadrato, rombo */
+  .ds-pin{flex:none;display:block;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #17132e}
+  .ds-pin.accendi{background:#17132e;box-shadow:inset 0 0 0 4px #fff,0 0 0 3px #17132e}
+  .ds-pin.usi{background:var(--giallo);border-radius:4px}
+  .ds-pin.domani{background:#b3a4ff;border-radius:3px;transform:rotate(45deg) scale(.84)}
+
+  /* la legenda, in basso nella pagina di sinistra come sulle carte */
+  .ds-nota{position:absolute;display:flex;flex-wrap:wrap;align-items:center;gap:5px 26px;padding:8px 14px 9px;border-radius:18px;background:linear-gradient(#241b63e6,#17132ee6);box-shadow:inset 0 0 0 1.5px #ffffff3d;transition:opacity .3s}
+  .ds-nota.ds-sotto{opacity:0}
+  .ds-invito{flex:1 1 200px;margin:0;font:800 1.0625rem/1.2 var(--titoli);color:var(--giallo);text-wrap:balance}
+  .ds-corta .ds-invito{display:none}
+  .ds-legenda{display:grid;grid-template-columns:repeat(2,max-content);gap:4px 26px;margin:0;padding:0;list-style:none;font:700 1rem/1.25 Atkin,Verdana,sans-serif}
+  .ds-legenda li{display:flex;align-items:center;gap:9px;white-space:nowrap}
+
+  /* i quartieri e i luoghi */
+  .ds-pagina{position:absolute;left:0;top:0;width:0;height:0}
+  .ds-quartiere{position:absolute;display:flex;flex-direction:column;justify-content:center;margin:0;font:800 1.4375rem/1 var(--titoli);letter-spacing:-.02em;color:#ffd166;text-shadow:0 2px 0 #17132e,0 0 14px #17132e}
+  .ds-quartiere b{font-weight:800;text-wrap:balance}
+  .ds-quartiere span{display:block;margin-top:3px;font:700 1rem/1.1 Atkin,Verdana,sans-serif;letter-spacing:0;color:#fff;opacity:.86}
+  .ds-quartiere.ds-sx{text-align:right}
+  .ds-stretta .ds-quartiere span{display:none}
+  .ds-luogo{position:absolute;display:flex;align-items:center;gap:8px;min-height:44px;padding:3px 0;border:0;border-radius:12px;background:none;color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ds-luogo.ds-sx{flex-direction:row-reverse;text-align:right}
+  .ds-nome{flex:1;min-width:0;font:700 1rem/1.14 Atkin,Verdana,sans-serif;text-wrap:balance;overflow-wrap:break-word;text-shadow:0 1px 0 #17132e,0 0 6px #17132e,0 0 12px #17132e;transition:transform .15s}
+  .ds-luogo:active .ds-nome{transform:scale(.95)}
+  .ds-luogo.ds-qui .ds-nome{color:#ffd166}
+  .ds-luogo:focus-visible{outline:3px solid var(--giallo);outline-offset:-2px}
+  .ds-media .ds-nome{font-size:1.0625rem}.ds-media .ds-quartiere{font-size:1.5625rem}
+  .ds-grande .ds-nome{font-size:1.1875rem}.ds-grande .ds-quartiere{font-size:1.75rem}.ds-grande .ds-quartiere span,.ds-grande .ds-legenda{font-size:1.0625rem}
+
+  /* il segnaposto con gli occhiali */
+  .ds-segna{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform}
+  .ds-segna svg{position:absolute;left:-16px;top:-45px;width:32px;height:41px;overflow:visible;transform-origin:50% 100%;animation:ds-salto 2.8s ease-in-out infinite}
+  .ds-eco{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--giallo);opacity:0;animation:ds-eco 2.8s ease-out infinite}
+  @keyframes ds-salto{50%{transform:translateY(-5px)}}
+  @keyframes ds-eco{0%{transform:scale(.4);opacity:.9}70%,100%{transform:scale(1.5);opacity:0}}
+  .ds-media .ds-segna svg{left:-19px;top:-54px;width:38px;height:48.5px}
+  .ds-dorme .ds-segna svg,.ds-dorme .ds-eco{animation-play-state:paused}
+
+  /* il foglio con il telefono: copre una pagina, l'altra resta com'è */
+  .ds-ala{position:absolute;top:0;bottom:0;pointer-events:none}
+  .ds-ala.ds-a-dx{right:0}.ds-ala.ds-a-sx{left:0}
+  .ds-foglio{position:sticky;overflow:hidden;color:#fff;pointer-events:auto;touch-action:pan-y;
+    background:radial-gradient(90% 60% at 24% 50%,#5536da8c,#5536da00),linear-gradient(#2a2070,#17132e 34%,#120e27);box-shadow:inset 0 0 0 1.5px #ffffff40,0 0 30px #0a0818b3;
+    visibility:hidden;transition:transform .4s cubic-bezier(.5,0,.8,.5),visibility 0s .4s;will-change:transform}
+  .ds-a-dx .ds-foglio{border-radius:26px 0 0 26px;transform:translateX(104%)}
+  .ds-a-sx .ds-foglio{border-radius:0 26px 26px 0;transform:translateX(-104%)}
+  .ds-ala .ds-foglio.ds-aperto{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.16,.95,.25,1),visibility 0s}
+  .ds-testa{position:absolute;left:14px;right:14px;top:12px;display:flex;align-items:center;gap:14px;min-height:48px}
+  .ds-torna{flex:none;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border:0;border-radius:24px;background:#fff;color:var(--ink);font:700 1.0625rem/1 Atkin,Verdana,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+  .ds-torna svg{width:16px;height:16px}
+  .ds-dove{margin:0;font:800 1.0625rem/1.12 var(--titoli);color:#ffd166;letter-spacing:-.005em;text-wrap:balance}
+  .ds-dove span{display:inline-block;font:700 1rem/1.12 Atkin,Verdana,sans-serif;color:#fff;opacity:.88;white-space:nowrap}
+
+  .ds-foglio .ds-tel{position:absolute;left:14px;top:var(--ty);margin:0;pointer-events:none;box-shadow:inset 0 0 0 .12em #4b4568,0 0 0 1px #ffffff2e,0 18px 50px #5536dab3;transform:translateY(30px) scale(.92);opacity:0;transition:transform .3s,opacity .25s}
+  .ds-aperto .ds-tel{transform:none;opacity:1;transition:transform .7s cubic-bezier(.16,.9,.2,1) .1s,opacity .4s .1s}
+  .ds-tel .capo{font-size:.95em;gap:.35em}.ds-tel .capo span{padding:.35em .5em;font-size:.85em}.ds-tel .capo svg{width:1.8em}
+  .ds-tel.allarme>*{animation:ds-scossa .38s}
+  @keyframes ds-scossa{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
+  .ds-bagliore{position:absolute;left:calc(14px - var(--tw)*.2);top:calc(var(--ty) - var(--tw)*.2);width:calc(var(--tw)*1.4);height:calc(var(--tw)*2.35);border-radius:26%/14%;background:radial-gradient(closest-side,#ff3b4d 50%,#ff3b4d00);opacity:0;transition:opacity .5s;pointer-events:none}
+  .ds-aperto.ds-pericolo .ds-bagliore{opacity:.5}
+
+  .ds-scheda{position:absolute;left:calc(14px + var(--tw) + 16px);top:var(--sy);width:var(--col);color:#fff}
+  .ds-metro{visibility:hidden;pointer-events:none;left:0;top:0}
+  .ds-titolo{margin:0 0 8px;font:800 1.5rem/1.04 var(--titoli);letter-spacing:-.02em;text-wrap:balance;hyphens:manual;outline:0}
+  .ds-testo{margin:0;font-size:1.0625rem;line-height:1.32;text-wrap:pretty}
+  .ds-stato{display:inline-flex;align-items:center;gap:8px;margin:11px 0 0;min-height:34px;padding:5px 13px 5px 10px;border-radius:17px;text-wrap:balance;background:#fff;color:var(--ink);font:700 1.0625rem/1.1 Atkin,Verdana,sans-serif}
+  .ds-stato::before{content:"";width:14px;height:14px;flex:none;border-radius:50%;background:var(--viola)}
+  .ds-stato.accendi{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.ds-stato.accendi::before{background:none;box-shadow:inset 0 0 0 3px #fff}
+  .ds-stato.usi{background:var(--giallo)}.ds-stato.usi::before{background:var(--ink);border-radius:3px}
+  .ds-stato.domani{background:#c9bdff}.ds-stato.domani::before{background:var(--viola);border-radius:3px;transform:rotate(45deg) scale(.86)}
+  .ds-largo .ds-testo{font-size:1.1875rem;line-height:1.36}.ds-largo .ds-titolo{font-size:1.75rem}
+  .ds-ampio .ds-testo{font-size:1.3125rem;line-height:1.38}.ds-ampio .ds-titolo{font-size:2.125rem;margin-bottom:12px}.ds-ampio .ds-stato{font-size:1.1875rem;margin-top:16px}.ds-ampio .ds-dove{font-size:1.25rem}
+  .ds-fitto .ds-titolo{font-size:1.3125rem;margin-bottom:6px}.ds-fitto .ds-testo{font-size:1rem;line-height:1.25}.ds-fitto .ds-stato{margin-top:7px;font-size:1rem}
+
+  /* avanti e indietro lungo la strada: in mezzo, il tratto del quartiere con i suoi luoghi */
+  .ds-barra{position:absolute;left:14px;right:14px;bottom:12px;display:flex;align-items:center;gap:16px;height:58px}
+  .ds-freccia{flex:none;width:58px;height:58px;border:0;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+  .ds-freccia svg{width:26px;height:26px}
+  .ds-prima{background:#ffffff14;color:#fff;box-shadow:inset 0 0 0 2.5px #fff}
+  .ds-dopo{background:var(--giallo);color:var(--ink);box-shadow:0 0 22px #ffc02e73}
+  .ds-freccia:active,.ds-torna:active{transform:scale(.92)}
+  .ds-foglio button:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
+  .ds-linea{flex:1;position:relative;display:flex;align-items:center;justify-content:space-evenly;height:44px}
+  .ds-linea::before{content:"";position:absolute;left:0;right:0;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:#8f7bff;box-shadow:0 0 0 3px #0d0a1c}
+  .ds-linea .ds-pin{position:relative;width:13px;height:13px;box-shadow:0 0 0 2.5px #17132e}
+  .ds-linea .ds-pin.accendi{box-shadow:inset 0 0 0 3.5px #fff,0 0 0 2.5px #17132e}
+  .ds-linea .ds-ora::after{content:"";position:absolute;inset:-9px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--giallo),0 0 14px #ffc02e99}
+  .ds-linea .ds-pin.domani.ds-ora::after{transform:scale(1.19)}
+}
+@media(any-pointer:coarse) and (orientation:landscape) and (min-width:760px) and (max-width:1080px) and (min-height:481px) and (prefers-reduced-motion:reduce){
+  .ds *,.ds *::before,.ds *::after{transition:none!important;animation:none!important}
+}
+/* FINE CITTÀ DISTESA */
+
+/* INIZIO CITTÀ LARGA: la mappa su pieghevole aperto e tablet in verticale */
+/* La città del telefono, ridisegnata per gli schermi larghi tenuti in verticale: la strada maestra serpeggia da un bordo
+   all'altro, un tornante per quartiere, con i luoghi sopra e sotto. Scorre con la pagina. Toccando un nome il disco con
+   gli occhiali ci va, la strada si accende e dal basso sale il foglio con telefono e testo affiancati.
+   Si muovono solo transform e opacity (e il tratteggio della strada accesa, per poco). */
+.cl,.cl-guida,.cl-foglio{display:none}
+@media(orientation:portrait) and (min-width:640px) and (max-width:1080px) and (min-height:600px){
+  .mappa.con-cl .rete>:not(.cl),.mappa.con-cl .cielo,.mappa.con-cl .solo-voce,.mappa.con-cl .intro .guida:not(.cl-guida),.mappa.con-cl .intro .legenda{display:none!important}
+  .mappa.con-cl .intro .cl-guida{display:block}
+  .mappa.con-cl{padding-bottom:0}
+  .mappa.con-cl .rete{display:block;min-height:0;height:auto;margin-top:0;padding:0}
+  .cl{display:block;position:relative;margin:26px calc(-1*var(--lato)) 0;overflow:hidden;color:#fff;user-select:none;-webkit-user-select:none;
+    background:linear-gradient(var(--viola) 0,#3a25a8 44px,#241b66 130px,#1b1540 250px,var(--ink) 460px,#130f29 100%)}
+
+  /* la terra: quartieri, vie, fiume, strada maestra */
+  .cl-terra,.cl-terra svg{position:absolute;left:0;top:0;pointer-events:none}
+  .cl-terra svg{display:block;overflow:hidden}
+  .cl-riva{fill:none;stroke:#8f7bff;stroke-opacity:.5;stroke-width:25;stroke-linecap:round}
+  .cl-acqua{fill:none;stroke:var(--viola);stroke-width:20;stroke-linecap:round}
+  .cl-flutto{fill:none;stroke:#fff;stroke-opacity:.3;stroke-width:1.5;stroke-dasharray:14 22;stroke-linecap:round}
+  .cl-ponte{fill:none;stroke:#fff;stroke-opacity:.88;stroke-width:25}
+  .cl-piazza{fill:#5536da;fill-opacity:.55;stroke:#fff;stroke-opacity:.3;stroke-width:1.5}
+  .cl-segno{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .cl-segno .cl-oro{stroke:var(--giallo);fill:var(--giallo)}
+  .cl-ombra{fill:none;stroke:#0d0a1c;stroke-width:23;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.9}
+  .cl-asfalto{fill:none;stroke:#8f7bff;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+  .cl-tratti{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:1.6;stroke-dasharray:6 9}
+  .cl-stelo{fill:none;stroke:#8f7bff;stroke-width:5;stroke-linecap:round}
+  .cl-stelo.cl-qui{stroke:var(--giallo)}
+  .cl-scia{fill:none;stroke:var(--giallo);stroke-opacity:.22;stroke-width:28;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .8s cubic-bezier(.4,0,.2,1)}
+  .cl-luce{fill:none;stroke:var(--giallo);stroke-width:15;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .8s cubic-bezier(.4,0,.2,1)}
+  .cl-verso{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .cl-rotonda{fill:#17132e;stroke:#8f7bff;stroke-width:5}
+  .cl-rotonda.cl-arrivo{stroke:var(--giallo)}
+
+  /* l'indice: i sei quartieri in fila sulla strada */
+  .cl-mini{position:absolute;left:16px;right:16px;top:14px;height:80px;border-radius:22px;background:linear-gradient(#241b63e6,#17132ee6);box-shadow:inset 0 0 0 1.5px #ffffff3d,0 14px 34px #0d0a1c80}
+  .cl-minivia{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:22px;pointer-events:none}
+  .cl-mv-bordo{fill:none;stroke:#0d0a1c;stroke-width:13;stroke-opacity:.8}
+  .cl-mv{fill:none;stroke:#8f7bff;stroke-width:8}
+  .cl-mv-nodo{fill:#fff;stroke:#17132e;stroke-width:3}
+  .cl-mv-nodo.cl-qui{fill:var(--giallo)}
+  .cl-vai{position:absolute;top:0;height:80px;display:flex;align-items:center;justify-content:center;padding:34px 2px 2px;border:0;border-radius:18px;background:none;color:#fff;font:800 1.0625rem/1.04 var(--titoli);letter-spacing:-.01em;text-align:center;text-wrap:balance;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cl-vai span{display:block;text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-color:#ffffff80;text-underline-offset:4px;transition:transform .15s}
+  .cl-vai.cl-qui{color:#ffd166}
+  .cl-vai:active span{transform:scale(.93)}
+  .cl-ampia .cl-vai{font-size:1.1875rem}
+
+  .cl-legenda{position:absolute;left:14px;right:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:5px 26px;margin:0;padding:0;list-style:none;font:700 1rem/1.25 Atkin,Verdana,sans-serif}
+  .cl-legenda li{display:flex;align-items:center;gap:9px;white-space:nowrap}
+  .cl-ampia .cl-legenda{font-size:1.0625rem}
+
+  /* le forme degli stati: tondo pieno, anello, quadrato, rombo */
+  .cl-pin{flex:none;display:block;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #17132e}
+  .cl-pin.accendi{background:#17132e;box-shadow:inset 0 0 0 4px #fff,0 0 0 3px #17132e}
+  .cl-pin.usi{background:var(--giallo);border-radius:4px}
+  .cl-pin.domani{background:#b3a4ff;border-radius:3px;transform:rotate(45deg) scale(.84)}
+
+  /* i quartieri e i luoghi */
+  .cl-citta{position:absolute;left:0;top:0;width:0;height:0}
+  .cl-quartiere{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;margin:0;text-align:center;outline:0;pointer-events:none}
+  .cl-quartiere b{display:block;font:800 1.5rem/1 var(--titoli);letter-spacing:-.02em;color:#ffd166;text-wrap:balance;text-shadow:0 2px 0 #17132e,0 0 14px #17132e}
+  .cl-quartiere:focus-visible b{outline:3px solid var(--giallo);outline-offset:5px;border-radius:8px}
+  .cl-ampia .cl-quartiere b{font-size:1.75rem}
+  .cl-luogo{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;margin:0;padding:3px 3px;border:0;border-radius:14px;background:none;color:#fff;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cl-luogo.cl-su{justify-content:flex-end}
+  .cl-luogo.cl-giu{justify-content:flex-start}
+  .cl-nome{display:block;max-width:100%;font:700 1.125rem/1.15 Atkin,Verdana,sans-serif;text-wrap:balance;overflow-wrap:break-word;text-shadow:0 1px 0 #17132e,0 0 6px #17132e,0 0 12px #17132e;transition:transform .15s}
+  .cl-luogo .cl-pin{position:absolute;margin:-8px 0 0 -8px}
+  .cl-luogo.cl-qui .cl-pin::after{content:"";position:absolute;inset:-7px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--giallo)}
+  .cl-luogo.cl-qui .cl-pin.domani::after{transform:scale(1.19)}
+  .cl-luogo:active .cl-nome{transform:scale(.95)}
+  .cl-luogo.cl-qui .cl-nome{color:#ffd166}
+  .cl-luogo:focus-visible,.cl-vai:focus-visible{outline:3px solid var(--giallo);outline-offset:-2px}
+  .cl-ampia .cl-nome{font-size:1.1875rem}
+
+  /* il disco con gli occhiali, sulla strada */
+  .cl-segna{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform}
+  .cl-segna svg{position:absolute;left:-17px;top:-17px;width:34px;height:34px;overflow:visible}
+  .cl-eco{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--giallo);opacity:0;animation:cl-eco 2.8s ease-out infinite}
+  @keyframes cl-eco{0%{transform:scale(.6);opacity:.9}70%,100%{transform:scale(1.7);opacity:0}}
+  .cl-dorme .cl-eco{animation-play-state:paused}
+
+  /* il foglio del dettaglio */
+  .cl-foglio{display:block;position:fixed;left:0;right:0;bottom:0;z-index:18;overflow:hidden;color:#fff;border-radius:30px 30px 0 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+    background:radial-gradient(70% 80% at 18% 50%,#5536da8c,#5536da00),linear-gradient(#2a2070,#17132e 34%,#120e27);box-shadow:inset 0 1.5px 0 #ffffff59,0 -10px 30px #0a081880;
+    transform:translateY(104%);visibility:hidden;transition:transform .42s cubic-bezier(.5,0,.8,.5),visibility 0s .42s;will-change:transform}
+  .cl-foglio.cl-aperto{transform:none;visibility:visible;transition:transform .62s cubic-bezier(.16,.95,.25,1),visibility 0s}
+  .cl-presa{position:absolute;left:50%;top:7px;width:48px;height:5px;margin-left:-24px;border-radius:3px;background:#ffffff59}
+  .cl-dentro{position:relative;width:min(100%,880px);height:100%;margin:0 auto}
+  .cl-colonna{position:absolute;left:calc(24px + var(--tw) + 26px);width:var(--col);top:20px;bottom:20px;display:flex;flex-direction:column}
+  .cl-testa{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .cl-torna{flex:none;display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 18px 0 13px;border:0;border-radius:24px;background:#fff;color:var(--ink);font:700 1.0625rem/1 Atkin,Verdana,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+  .cl-torna svg{width:18px;height:18px}
+  .cl-dove{margin:0;font:800 1.1875rem/1.12 var(--titoli);color:#ffd166;letter-spacing:-.005em;text-wrap:balance}
+  .cl-dove span{display:inline-block;margin-left:4px;font:700 1rem/1.12 Atkin,Verdana,sans-serif;color:#fff;opacity:.88;white-space:nowrap}
+
+  .cl-tel{position:absolute;left:24px;top:var(--ty);margin:0;pointer-events:none;box-shadow:inset 0 0 0 .12em #4b4568,0 0 0 1px #ffffff2e,0 18px 50px #5536dab3;transform:translateY(40px) scale(.9);opacity:0;transition:transform .3s,opacity .25s;will-change:transform}
+  .cl-aperto .cl-tel{transform:none;opacity:1;transition:transform .7s cubic-bezier(.16,.9,.2,1) .1s,opacity .4s .1s}
+  .cl-tel .capo{font-size:.95em;gap:.35em}.cl-tel .capo span{padding:.35em .5em;font-size:.85em}.cl-tel .capo svg{width:1.8em}
+  .cl-tel.allarme>*{animation:cl-scossa .38s}
+  @keyframes cl-scossa{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
+  .cl-bagliore{position:absolute;left:calc(24px - var(--tw)*.2);top:calc(var(--ty) - var(--tw)*.2);width:calc(var(--tw)*1.4);height:calc(var(--tw)*2.35);border-radius:26%/14%;background:radial-gradient(closest-side,#ff3b4d 50%,#ff3b4d00);opacity:0;transition:opacity .5s;pointer-events:none}
+  .cl-aperto.cl-pericolo .cl-bagliore{opacity:.5}
+
+  .cl-scheda{margin:auto 0;padding:12px 0;color:#fff}
+  .cl-metro{position:absolute;left:0;top:0;margin:0;padding:0;visibility:hidden;pointer-events:none}
+  .cl-titolo{margin:0 0 9px;font:800 1.75rem/1.04 var(--titoli);letter-spacing:-.02em;text-wrap:balance;hyphens:manual;outline:0}
+  .cl-testo{margin:0;font-size:1.125rem;line-height:1.38;text-wrap:pretty}
+  .cl-stato{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;min-height:34px;padding:5px 14px 5px 10px;border-radius:17px;background:#fff;color:var(--ink);font:700 1.0625rem/1.1 Atkin,Verdana,sans-serif}
+  .cl-stato::before{content:"";width:14px;height:14px;flex:none;border-radius:50%;background:var(--viola)}
+  .cl-stato.accendi{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.cl-stato.accendi::before{background:none;box-shadow:inset 0 0 0 3px #fff}
+  .cl-stato.usi{background:var(--giallo)}.cl-stato.usi::before{background:var(--ink);border-radius:3px}
+  .cl-stato.domani{background:#c9bdff}.cl-stato.domani::before{background:var(--viola);border-radius:3px;transform:rotate(45deg) scale(.86)}
+
+  .cl-grande .cl-titolo{font-size:2.125rem;margin-bottom:12px}.cl-grande .cl-testo{font-size:1.25rem}.cl-grande .cl-stato{font-size:1.125rem;margin-top:16px}.cl-grande .cl-dove{font-size:1.3125rem}
+  /* avanti e indietro lungo la strada: in mezzo, il tratto del quartiere con i suoi luoghi */
+  .cl-barra{flex:none;display:flex;align-items:center;gap:18px;height:58px}
+  .cl-freccia{flex:none;width:58px;height:58px;border:0;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+  .cl-freccia svg{width:26px;height:26px}
+  .cl-prima{background:#ffffff14;color:#fff;box-shadow:inset 0 0 0 2.5px #fff}
+  .cl-dopo{background:var(--giallo);color:var(--ink);box-shadow:0 0 22px #ffc02e73}
+  .cl-freccia:active,.cl-torna:active{transform:scale(.92)}
+  .cl-foglio button:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
+  .cl-linea{flex:1;position:relative;display:flex;align-items:center;justify-content:space-evenly;height:44px}
+  .cl-linea::before{content:"";position:absolute;left:0;right:0;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:#8f7bff;box-shadow:0 0 0 3px #0d0a1c}
+  .cl-linea .cl-pin{position:relative;width:13px;height:13px;box-shadow:0 0 0 2.5px #17132e}
+  .cl-linea .cl-pin.accendi{box-shadow:inset 0 0 0 3.5px #fff,0 0 0 2.5px #17132e}
+  .cl-linea .cl-ora::after{content:"";position:absolute;inset:-9px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--giallo),0 0 14px #ffc02e99}
+  .cl-linea .cl-pin.domani.cl-ora::after{transform:scale(1.19)}
+}
+@media(orientation:portrait) and (min-width:640px) and (max-width:1080px) and (min-height:600px) and (prefers-reduced-motion:reduce){
+  .cl *,.cl *::before,.cl *::after,.cl-foglio,.cl-foglio *,.cl-foglio *::before{transition:none!important;animation:none!important}
+}
+/* FINE CITTÀ LARGA */
+
+/* INIZIO SCHEMA PER IL DITO */
+/* INIZIO PCDITO: la mappa del computer, per il dito.
+   Schermi a tocco in orizzontale (Fold aperto, tablet). Telefono fermo al centro, due colonne con tutte le 31 voci
+   che scorrono con la pagina, un filo per voce, e la voce toccata che diventa la scheda bianca, come sul computer. */
+.pd,.pd-guida{display:none}
+@media (pointer:coarse) and (orientation:landscape) and (min-width:1081px) and (max-width:1400px) and (min-height:481px){
+  .mappa.con-pd .rete{display:block;height:auto;min-height:0;max-width:none;padding:0}
+  .mappa.con-pd .rete>:not(.pd){display:none!important}
+  .mappa.con-pd .intro :is(.legenda,.guida:not(.pd-guida)){display:none!important}
+  .mappa.con-pd .intro .pd-guida{display:block}
+  .mappa.con-pd .intro{margin-bottom:20px;gap:12px}
+  .pd{--su:76px;--wt:clamp(162px,calc((100svh - 166px)/1.95),330px);display:block}
+  .pd-legenda{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;margin:0 0 10px;padding:0;font-weight:700;font-size:1rem;line-height:1.3}
+  .pd-legenda li{display:flex;align-items:center;gap:9px}
+  .pd-rete{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--wt) minmax(0,1fr);gap:0 clamp(26px,calc(9vw - 56px),84px);align-items:start}
+  .pd-fili{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .pd-fili path{fill:none;stroke:var(--viola-su);stroke-width:2}
+  .pd-fili .viva{stroke:var(--giallo);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 13;animation:corre .7s linear infinite}
+  .pd-dorme .pd-fili .viva{animation-play-state:paused}
+  /* le forme degli stati: tondo pieno, anello, quadrato, rombo */
+  .pd-perla{display:block;flex:none;width:13px;height:13px;border-radius:50%;background:#fff}
+  .pd-perla.accendi{background:var(--viola);box-shadow:inset 0 0 0 3px #fff}
+  .pd-perla.usi{background:var(--giallo);border-radius:3px}
+  .pd-perla.domani{background:#a999ff;border-radius:3px;rotate:45deg}
+  /* le due colonne */
+  .pd-ala{position:relative;z-index:1;display:flex;flex-direction:column;min-width:0}
+  .pd-ala ul{display:contents}
+  .pd-ala h3{font-size:1.25rem;color:#ffd166;letter-spacing:-.01em;padding:14px 0 2px}.pd-ala>div:first-child h3{padding-top:0}
+  .pd-ala>div{display:contents}
+  .pd-sx h3{text-align:right}
+  .pd-voce{list-style:none;border-radius:20px}
+  .pd-voce>button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:2px 0;border:0;border-radius:20px;background:none;color:inherit;font:600 1.0625rem/1.14 Atkin,Verdana,sans-serif;text-align:left;text-wrap:balance;cursor:pointer;touch-action:manipulation}
+  .pd-sx .pd-voce>button{flex-direction:row-reverse;text-align:right}
+  .pd-voce>p{display:none}
+  .pd-voce>button:active{opacity:.75}
+  /* la voce viva: la scheda bianca. Resta in vista mentre si scorre. */
+  .pd-voce.viva{position:sticky;top:var(--su);bottom:8px;z-index:3;background:#fff;color:var(--ink);padding:6px 16px 14px;box-shadow:0 0 0 6px var(--viola)}
+  .pd-voce.viva>button{flex-direction:row;text-align:left;font:800 1.375rem/1.06 var(--titoli);letter-spacing:-.015em;padding:4px 0}
+  .pd-voce.viva>button:active{opacity:1}
+  .pd-voce.viva>p{display:block;font-size:1rem;line-height:1.34;text-wrap:pretty}
+  .viva .pd-perla.solo{background:var(--viola)}
+  .viva .pd-perla.accendi{background:#fff;box-shadow:inset 0 0 0 3px var(--viola)}
+  .viva .pd-perla.usi{box-shadow:0 0 0 2px var(--ink)}
+  .viva .pd-perla.domani{background:var(--viola-su)}
+  /* il telefono al centro: fermo mentre le colonne scorrono */
+  .pd-centro{position:sticky;top:var(--su);z-index:2;display:grid;justify-items:center;gap:10px;padding-top:4px}
+  .pd .pd-tel{--w:var(--wt);width:var(--wt);height:calc(var(--wt)*1.95);font-size:calc(var(--wt)/18.6);margin:0;box-shadow:inset 0 0 0 .12em #4b4568,.8em .5em 0 #17132e40}
+  .pd-tel .schermo{animation:arriva .26s cubic-bezier(.2,.9,.3,1)}
+  .pd-tel.allarme{animation:scossa .38s}
+  .pd-tel .capo{font-size:.95em;gap:.35em}.pd-tel .capo span{padding:.35em .5em;font-size:.85em}.pd-tel .capo svg{width:1.8em}
+  .pd-comandi{display:flex;align-items:center;gap:12px}
+  .pd-comandi button{min-height:44px;padding:0 20px;border:2px solid #fff;border-radius:99px;background:var(--viola);color:#fff;font:700 1.0625rem/1 Atkin,Verdana,sans-serif;cursor:pointer;touch-action:manipulation}
+  .pd-comandi button:active{scale:.96}
+  .pd-punti{display:flex;gap:6px}.pd-punti i{width:9px;height:9px;border-radius:9px;background:#ffffff70}.pd-punti .ora{width:24px;background:#fff}
+}
+/* Fold aperto: margini stretti, così le colonne tengono i nomi su una riga */
+@media (pointer:coarse) and (orientation:landscape) and (min-width:1081px) and (max-width:1400px) and (min-height:481px){
+  .pd-voce>button{font-size:1.125rem}.pd-voce.viva>button{font-size:1.5rem}.pd-voce.viva>p{font-size:1.0625rem}.pd-ala h3{font-size:1.375rem}.pd-legenda{font-size:1.0625rem}
+}
+@media (prefers-reduced-motion:reduce){.pd-fili .viva{animation:none}}
+/* FINE PCDITO */
+
+@media (pointer:coarse) and (orientation:landscape) and (min-width:1081px) and (max-width:1400px) and (min-height:481px){
+  .mappa.con-pd{padding-top:34px}.mappa.con-pd .intro{margin-bottom:0}.mappa.con-pd .intro h2{font-size:clamp(2.75rem,4.4vw,3.75rem);max-width:none}
+}
+/* FINE SCHEMA PER IL DITO */
+
+/* INIZIO SCHERMI GRANDI A TOCCO: Fold aperto e tablet, sezioni fuori dalla mappa */
+/* In verticale il video è quello largo, con i punti da saltare subito sotto */
+@media(min-width:640px) and (max-width:980px) and (min-height:600px) and (orientation:portrait){
+  .video{grid-template-columns:minmax(0,1fr);gap:18px}
+  .video>video{order:0;margin-bottom:0}
+  .video .capitoli{order:1;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+  .video .capitoli li{grid-column:span 2}.video .capitoli li:nth-child(n+4){grid-column:span 3}
+  .video .dopo-video{order:2;grid-column:1;width:auto;justify-self:start;margin-top:4px}
+  .video .testo{order:3}
+  [data-stato=attesa] .prendi{padding-bottom:72px}[data-stato=attesa] .prendi>.occhioni{display:none}
+}
+@media(min-width:640px) and (max-width:759px) and (min-height:600px) and (orientation:portrait){
+  .apertura .guida{font-size:1.25rem;line-height:1.4}
+  .apertura .parole>.nota{font-size:1.125rem}
+  .apertura .azioni{gap:12px;margin-block:6px}
+  .apertura .azioni .vai-mappa{display:inline-flex}
+}
+@media(min-width:760px) and (max-width:980px) and (min-height:600px) and (orientation:portrait){
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco .tel{--w:clamp(230px,calc((100svh - 600px)/1.95),350px)}
+}
+/* In orizzontale: schermate vere e video più grandi */
+@media(any-pointer:coarse) and (min-width:760px) and (max-width:1080px) and (min-height:481px) and (orientation:landscape){
+  .vera ul{gap:18px}
+  .video{grid-template-columns:minmax(0,1fr) minmax(0,2.05fr);gap:24px}
+}
+/* FINE SCHERMI GRANDI A TOCCO */
