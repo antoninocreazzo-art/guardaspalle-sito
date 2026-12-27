@@ -387,8 +387,8 @@
   // La fascia gialla: va da sola quando si vede, si cambia con le frecce, con il dito o da tastiera.
   // Dopo un gesto si ferma e riparte solo se lo chiedi. Da ferma mostra sempre una frase intera.
   const fascia = uno('.nastro'), ferma = uno('.nastro .ferma-frasi'), frasi = tutti('.una li');
-  let voluta = false, inVista = false, colMouse = false;
-  const muovi = () => fascia.classList.toggle('ferma', voluta || colMouse || !inVista);
+  let voluta = false, inVista = false;
+  const muovi = () => fascia.classList.toggle('ferma', voluta || !inVista);
   if (self.IntersectionObserver && fascia.getAnimations) {
     const TEMPO = 4000, moti = () => fascia.getAnimations({ subtree: true }).filter(a => a.animationName);
     const ora = () => moti()[0]?.currentTime ?? 0;
@@ -396,24 +396,25 @@
     const mostra = n => moti().forEach(a => { a.currentTime = n * TEMPO + 300; });
     const intera = () => { const fase = ora() % TEMPO; if (fase < 200 || fase > 3500) mostra(quale()); };
     const etichetta = () => { ferma.textContent = voluta ? 'Riparti' : 'Ferma'; };
-    const vai = passo => {
-      const n = (quale() + passo + frasi.length) % frasi.length;
+    const porta = (n, passo) => {
       voluta = true; etichetta(); muovi(); mostra(n);
       if (!fermo.matches) frasi[n].firstElementChild.animate([{ opacity: 0, translate: `${passo * 28}px` }, { opacity: 1, translate: '0px' }], { duration: 260, easing: 'ease-out' });
     };
+    const vai = passo => porta((quale() + passo + frasi.length) % frasi.length, passo);
     uno('.comandi-frasi').hidden = false;
     muovi();
     new IntersectionObserver(([e]) => { inVista = e.isIntersecting; muovi(); }, { threshold: .4 }).observe(fascia);
-    ferma.addEventListener('click', () => { voluta = !voluta; if (voluta) intera(); else colMouse = false; etichetta(); muovi(); });
+    ferma.addEventListener('click', () => { voluta = !voluta; if (voluta) intera(); etichetta(); muovi(); });
     tutti('[data-frase]', fascia).forEach(b => b.addEventListener('click', () => vai(+b.dataset.frase)));
+    tutti('[data-pallino]', fascia).forEach(b => b.addEventListener('click', () => { const n = +b.dataset.pallino; porta(n, n < quale() ? -1 : 1); }));
     fascia.addEventListener('keydown', e => {
       const passo = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
       if (passo) { e.preventDefault(); vai(passo); }
     });
-    // Con il mouse sopra la frase resta lì: il tempo di leggerla.
-    const elenco = uno('.una');
-    elenco.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { colMouse = true; intera(); muovi(); } });
-    elenco.addEventListener('pointerleave', () => { colMouse = false; muovi(); });
+    // Con il mouse: un clic in qualunque punto della fascia passa alla frase dopo. Con il dito no, si tocca per sbaglio scorrendo.
+    let mouse = false;
+    fascia.addEventListener('pointerdown', e => { mouse = e.pointerType === 'mouse'; });
+    fascia.addEventListener('click', e => { if (mouse && !e.target.closest('button') && !String(getSelection())) vai(1); });
     // Con il dito: solo un gesto chiaramente di lato, la pagina scorre sempre.
     let da = null;
     fascia.addEventListener('pointerdown', e => { da = e.pointerType !== 'mouse' && e.isPrimary && !e.target.closest('button') ? e : null; });
