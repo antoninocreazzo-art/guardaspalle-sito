@@ -630,3 +630,4 @@ html.fermo{overflow:hidden}
 .sotto button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media(max-width:359px){.sotto i{gap:5px}.sotto b{width:10px;height:10px}}
 .prendi .attiva-occhi{display:block;margin-top:24px}
+.nota-occhi{margin:12px 0 0;max-width:34em;font-size:1rem;line-height:1.5}

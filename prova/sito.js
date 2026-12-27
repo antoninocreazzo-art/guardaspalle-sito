@@ -101,15 +101,17 @@
     // iPhone e i Chrome recenti danno l'inclinazione solo con un permesso, che si può chiedere solo dopo un tocco.
     // Se non arriva niente compare un pulsante in fondo, accanto agli occhi grandi: mai una domanda a sorpresa, e niente che distragga in apertura.
     const pulsante = () => {
-      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'attiva-occhi', textContent: 'Fatti seguire: inclina il telefono' });
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'attiva-occhi', textContent: 'Muovi gli occhi inclinando il telefono' });
+      const nota = Object.assign(document.createElement('p'), { className: 'nota-occhi', textContent: 'È solo un gioco grafico. Il telefono può chiederti il permesso di usare i sensori di movimento: servono solo a girare gli occhi. Il movimento non viene salvato né inviato.' });
+      const via = () => setTimeout(() => { b.remove(); nota.remove(); }, 3500);
       const accendi = async () => {
         const si = chiedi ? await chiedi.call(DeviceOrientationEvent).catch(() => 'denied') : 'granted';
-        if (si !== 'granted') { b.textContent = 'Va bene: seguono il dito'; setTimeout(() => b.remove(), 3500); return; }
+        if (si !== 'granted') { b.textContent = 'Va bene: seguono il dito'; via(); return; }
         voluti = true; neutro = null; removeEventListener('deviceorientation', gira); removeEventListener('devicemotion', pesa); ascolta();
-        b.textContent = 'Ora inclina il telefono'; setTimeout(() => b.remove(), 3500);
+        b.textContent = 'Ora inclina il telefono'; via();
       };
       b.addEventListener('click', accendi, { once: true });
-      uno('.passaparola').append(b);
+      uno('.passaparola').append(b, nota);
     };
     // Con «riduci animazioni» gli occhi seguono solo il dito; l'inclinazione si accende se la persona lo chiede.
     if (fermo.matches) pulsante();
