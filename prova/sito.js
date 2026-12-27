@@ -32,7 +32,7 @@
   // Una molla morbida: le pupille arrivano, rimbalzano appena e si fermano. Quando sono ferme non si calcola niente.
   const passo = ora => {
     const dt = Math.min(.032, (ora - occhio.prima) / 1000 || .016); occhio.prima = ora;
-    let mx = (inclina.c ? inclina.x : svago.x), my = (inclina.c ? inclina.y : svago.y) + corsa.v * .6;
+    let mx = (inclina.c ? inclina.x : svago.x), my = (inclina.c ? inclina.y : svago.y) + corsa.v;
     const d = Math.hypot(mx, my); if (d > 1) { mx /= d; my /= d; }
     corsa.v *= .93;
     occhio.vx += ((mx - occhio.x) * 120 - occhio.vx * 14) * dt; occhio.vy += ((my - occhio.y) * 120 - occhio.vy * 14) * dt;
@@ -41,9 +41,11 @@
     const mosso = Math.abs(mx - occhio.x) + Math.abs(my - occhio.y) + Math.abs(occhio.vx) + Math.abs(occhio.vy) + Math.abs(corsa.v) > .01;
     occhio.ritmo = mosso && !document.hidden ? requestAnimationFrame(passo) : 0;
   };
-  const muoviOcchi = () => { if (!fermo.matches && !occhio.ritmo) { occhio.prima = performance.now(); occhio.ritmo = requestAnimationFrame(passo); } };
-  const guarda = (x, y) => { if (fermo.matches) return; dito = { x, y }; posa(); };
-  const adDito = matchMedia('(hover: none)').matches;
+  let voluti = !fermo.matches;
+  const muoviOcchi = () => { if (voluti && !occhio.ritmo) { occhio.prima = performance.now(); occhio.ritmo = requestAnimationFrame(passo); } };
+  const guarda = (x, y) => { dito = { x, y }; posa(); };
+  // Molti Samsung dichiarano di avere il mouse anche quando non c'è: si guarda se lo schermo si tocca.
+  const adDito = navigator.maxTouchPoints > 0;
   let lascia = 0;
   const molla = (ms = 900) => { clearTimeout(lascia); lascia = setTimeout(() => { dito = null; muoviOcchi(); }, ms); };
   const guardaElemento = e => { const r = e.getBoundingClientRect(); guarda(r.left + r.width / 2, r.top + r.height / 2); if (adDito) molla(1500); };
@@ -53,14 +55,16 @@
     attesaOcchi = requestAnimationFrame(() => { attesaOcchi = 0; guarda(e.clientX, e.clientY); });
   }, { passive: true });
   if (adDito) {
-    const tocca = e => { clearTimeout(lascia); const t = e.touches[0]; if (t) guarda(t.clientX, t.clientY); };
+    // Mentre la pagina scorre, dito e occhi si muovono insieme: lì gli occhi seguono la corsa, non il dito.
+    let scorre = 0;
+    const tocca = e => { if (performance.now() - scorre < 250) return; clearTimeout(lascia); const t = e.touches[0]; if (t) guarda(t.clientX, t.clientY); };
     const lasciato = () => molla();
     addEventListener('touchstart', tocca, { passive: true }); addEventListener('touchmove', tocca, { passive: true });
     addEventListener('touchend', lasciato, { passive: true }); addEventListener('touchcancel', lasciato, { passive: true });
     let y = scrollY, quando = 0;
-    addEventListener('scroll', () => { const ora = performance.now(); corsa.v = stringi((scrollY - y) / Math.max(8, ora - quando) * 1000 / 1500); y = scrollY; quando = ora; muoviOcchi(); }, { passive: true });
+    addEventListener('scroll', () => { const ora = performance.now(); const salto = scrollY - y; if (salto) { corsa.v = stringi(corsa.v * .5 + salto / Math.max(8, ora - quando) * 1000 / 450); scorre = ora; dito = null; clearTimeout(lascia); } y = scrollY; quando = ora; muoviOcchi(); }, { passive: true });
     // A riposo ogni tanto danno un'occhiata in giro.
-    const occhiata = () => { if (!inclina.c || Math.hypot(inclina.x, inclina.y) < .1) { const a = Math.random() * 6.28, f = Math.random() < .35 ? 0 : .8; svago = { x: Math.cos(a) * f, y: Math.sin(a) * f }; muoviOcchi(); } setTimeout(occhiata, 2600 + Math.random() * 2600); };
+    const occhiata = () => { if (voluti && (!inclina.c || Math.hypot(inclina.x, inclina.y) < .1)) { const a = Math.random() * 6.28, f = Math.random() < .35 ? 0 : .8; svago = { x: Math.cos(a) * f, y: Math.sin(a) * f }; muoviOcchi(); } setTimeout(occhiata, 2600 + Math.random() * 2600); };
     setTimeout(occhiata, 1500);
     // L'inclinazione del telefono. I valori restano nella pagina: servono solo a muovere gli occhi.
     let neutro = null, ultima = 0, orientato = false, sensori = false, peso = null;
@@ -85,24 +89,36 @@
       const v = screen.orientation?.angle || 0;
       let gx = gamma, gy = beta;
       if (v === 90) { gx = beta; gy = -gamma; } else if (v === 270) { gx = -beta; gy = gamma; }
-      const ora = performance.now(), k = 1 - Math.exp(-(ora - ultima) / 4000); ultima = ora;
+      const ora = performance.now(), k = 1 - Math.exp(-(ora - ultima) / 12000); ultima = ora;
       if (!neutro || Math.abs(gx - neutro.x) > 60 || Math.abs(gy - neutro.y) > 60) neutro = { x: gx, y: gy };
       neutro.x += (gx - neutro.x) * k; neutro.y += (gy - neutro.y) * k;
-      const morbida = d => Math.abs(d) < 1.5 ? 0 : stringi((d - Math.sign(d) * 1.5) / 16);
+      const morbida = d => Math.abs(d) < 1 ? 0 : stringi((d - Math.sign(d)) / 11);
       inclina.x = morbida(gx - neutro.x); inclina.y = morbida(gy - neutro.y); inclina.c = true;
       muoviOcchi();
     };
     const ascolta = () => { addEventListener('deviceorientation', gira, { passive: true }); addEventListener('devicemotion', pesa, { passive: true }); };
     const chiedi = self.DeviceOrientationEvent?.requestPermission;
-    if (!fermo.matches) {
+    // iPhone e i Chrome recenti danno l'inclinazione solo con un permesso, che si può chiedere solo dopo un tocco.
+    // Se non arriva niente compare un pulsante accanto agli occhi: mai una domanda a sorpresa.
+    const pulsante = () => {
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'attiva-occhi', textContent: 'Fatti seguire: inclina il telefono' });
+      const accendi = async () => {
+        const si = chiedi ? await chiedi.call(DeviceOrientationEvent).catch(() => 'denied') : 'granted';
+        if (si !== 'granted') { b.textContent = 'Va bene: seguono il dito'; setTimeout(() => b.remove(), 3500); return; }
+        voluti = true; neutro = null; removeEventListener('deviceorientation', gira); removeEventListener('devicemotion', pesa); ascolta();
+        b.textContent = 'Ora inclina il telefono'; setTimeout(() => b.remove(), 3500);
+      };
+      b.addEventListener('click', accendi, { once: true });
+      uno('.apertura h1').after(b);
+    };
+    // Con «riduci animazioni» gli occhi seguono solo il dito; l'inclinazione si accende se la persona lo chiede.
+    if (fermo.matches) pulsante();
+    else {
       ascolta();
-      // Su iPhone serve il permesso: se non arriva niente compare un pulsante, e la domanda parte solo dopo il tocco.
-      if (chiedi) setTimeout(() => {
-        if (inclina.c || sensori) return;
-        const b = Object.assign(document.createElement('button'), { type: 'button', className: 'attiva-occhi', textContent: 'Fai muovere gli occhi inclinando il telefono' });
-        b.addEventListener('click', async () => { try { if (await DeviceOrientationEvent.requestPermission() === 'granted') ascolta(); } catch { /* restano il dito e lo scorrimento */ } b.remove(); });
-        uno('.apertura .gioco').append(b);
-      }, 1500);
+      let messo = false;
+      const forse = () => { if (messo || inclina.c || sensori || !self.DeviceOrientationEvent) return; messo = true; pulsante(); };
+      navigator.permissions?.query({ name: 'accelerometer' }).then(s => { if (s.state === 'prompt' && chiedi) forse(); }).catch(() => {});
+      setTimeout(forse, 900);
     }
   }
   if (adDito) tutti('.apertura .gioco, .prendi').forEach(e => e.classList.add('segue'));
@@ -235,6 +251,10 @@
       else scheda(r.livello, r.titolo, [...r.righe, ...r.motivi], true);
     } catch { scheda('attenzione', 'Non sono riuscito a controllarlo', ['Nel dubbio non aprire link e non dare codici.']); }
   };
+  // Il campo in alto: stesso controllo, senza cercare la sezione.
+  const incolla = uno('#incolla');
+  uno('#subito').addEventListener('submit', e => { e.preventDefault(); if (!incolla.value.trim()) { incolla.focus(); return; } messaggio.value = incolla.value; incolla.blur(); esamina(); uno('#controllo').scrollIntoView({ block: 'start', behavior: fermo.matches ? 'instant' : 'smooth' }); });
+  incolla.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); uno('#subito').requestSubmit(); } });
   uno('#controllo').addEventListener('submit', e => { e.preventDefault(); esamina(); });
   uno('#esempi').addEventListener('click', e => { const b = e.target.closest('[data-esempio]'); if (b) { messaggio.value = esempi[b.dataset.esempio][1]; esamina(); } });
 

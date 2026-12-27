@@ -468,7 +468,7 @@ html.fermo{overflow:hidden}
   .testo-cielo{position:absolute;font-size:1.0625rem;line-height:1.36;text-wrap:pretty;margin:0}.testo-cielo b{color:#ffd166}
   .freccia{position:absolute;width:50px;padding:0 0 4px;font-size:1.75rem;z-index:3}
   .barra-cielo{height:58px;display:flex;align-items:center;gap:14px;padding:4px 10px}.barra-cielo button{padding:0 18px}.guida-cielo{margin:0;font-weight:700}.rivedi-cielo{margin-left:auto}
-  .attiva-occhi{min-height:48px;padding:8px 20px;border:2px solid #fff;border-radius:99px;background:none;color:#fff;font-weight:700;font-size:1.0625rem;line-height:1.2}
+
 }
 @keyframes filo{to{stroke-dashoffset:-6}}
 @media(max-width:639px) and (min-height:481px) and (prefers-reduced-motion:no-preference){
@@ -571,3 +571,21 @@ html.fermo{overflow:hidden}
   .vera li{flex-basis:min(54vw,250px)}
 }
 @media(max-width:639px) and (prefers-reduced-motion:reduce){.aperta .raccolto{animation:none}}
+
+/* 27 dicembre, dopo la prova sul Fold8: occhi grandi nel titolo e campo per incollare subito in alto */
+.subito{display:none}
+@media(max-width:1080px){
+  .occhietti{display:inline-block;width:2.2em;height:1.066em;margin-left:.22em;vertical-align:-.2em;color:var(--giallo);overflow:visible}
+  .apertura:is([data-fase=rosso],[data-fase=chiusa]) .occhietti{color:#fff}
+  .occhietti .pupille{transition:transform .12s linear}
+  .attiva-occhi{justify-self:start;align-self:start;min-height:48px;padding:6px 18px;border:2px solid var(--giallo);border-radius:99px;background:none;color:var(--giallo);font:700 1.0625rem/1.2 Atkin,Verdana,sans-serif;cursor:pointer}
+  .subito{display:block;width:100%;max-width:560px}.subito label{display:block;font-weight:700;margin-bottom:8px}
+  .subito div{display:flex;gap:6px;padding:5px;border-radius:99px;background:#fff}
+  .subito textarea{flex:1;min-width:0;min-height:48px;height:48px;padding:11px 0 11px 18px;border:0;border-radius:99px;background:none;color:var(--ink);font-size:1.125rem;line-height:1.4;resize:none;overflow:hidden;white-space:nowrap}
+  .subito button{min-height:48px;padding:0 20px;border:0;border-radius:99px;background:var(--giallo);color:var(--ink);font:800 1.0625rem/1 var(--titoli);cursor:pointer}
+  .subito div:focus-within{outline:3px solid var(--giallo);outline-offset:3px}.subito textarea:focus{outline:0}
+}
+@media(max-width:760px){
+  /* il campo viene prima degli esempi: titolo, una riga, campo */
+  .controlla>div{display:contents}.controlla{gap:16px}.controlla h2,.controlla .guida{margin:0}.controlla form{order:1}.controlla>div>p:not(.guida){order:3;margin:0}.controlla .esempi{order:2}
+}
