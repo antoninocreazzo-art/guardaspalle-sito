@@ -106,11 +106,22 @@
   // La finta chiamata in apertura.
   const apertura = uno('.apertura'), telefono = uno('#tel-prova');
   const inviti = {
-    squilla: 'Provalo: rispondi alla chiamata.',
+    squilla: 'Così ti avvisa Guardaspalle. Rispondi.',
     rosso: 'Ora tocca «Riattacca».',
     chiusa: 'Fatto. Più giù trovi la truffa intera.',
     rifiutata: 'Rifiutare va benissimo.',
   };
+  // Prima squilla e basta: l'avviso rosso arriva dopo due secondi, e solo se si vede intero sullo schermo.
+  const mostraAvviso = () => {
+    if (!apertura.classList.contains('attende')) return;
+    apertura.classList.remove('attende');
+    if (apertura.dataset.fase === 'squilla') uno('#invito').textContent = inviti.squilla;
+  };
+  if (fermo.matches || !('IntersectionObserver' in self)) mostraAvviso();
+  else setTimeout(() => {
+    const vede = new IntersectionObserver(v => { if (v.some(x => x.intersectionRatio > .98)) { vede.disconnect(); mostraAvviso(); } }, { threshold: [0, .99, 1] });
+    vede.observe(uno('.striscia', telefono));
+  }, 2000);
   let quota = 0;
   apertura.addEventListener('click', e => {
     const b = e.target.closest('[data-vai]');
@@ -118,6 +129,7 @@
     const fase = b.dataset.vai;
     if (fase === 'rosso') quota = scrollY;
     const cambia = () => {
+      apertura.classList.remove('attende');
       apertura.dataset.fase = fase;
       uno('#invito').textContent = inviti[fase];
       if (fase === 'squilla' && stretto.matches) scrollTo({ top: quota, behavior: 'instant' });

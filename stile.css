@@ -671,3 +671,38 @@ html.fermo{overflow:hidden}
   .apertura:not([data-fase=rosso],[data-fase=chiusa]) .invito{order:-1;z-index:2;margin:0 0 -14px;padding:7px 16px;font-size:1.0625rem}
 }
 @media(min-width:640px) and (max-width:759px) and (orientation:portrait){.apertura{gap:16px}}
+
+/* Il telefono prima squilla tranquillo, poi arriva l'avviso: il suo posto è già riservato, così niente si sposta. */
+.attende #tel-prova .striscia{visibility:hidden;opacity:0}
+#tel-prova .striscia{transition:opacity .45s}
+@media(prefers-reduced-motion:reduce){#tel-prova .striscia{transition:none}}
+@media(max-width:759px) and (orientation:portrait){
+  #tel-prova [data-solo=squilla]{padding-top:1.6em;gap:.35em}
+  #tel-prova [data-solo=squilla] .striscia{margin-top:.55em;padding:.7em .8em .75em;gap:.25em}
+  #tel-prova [data-solo=squilla] .striscia b{font-size:1.18em;white-space:nowrap}
+  #tel-prova [data-solo=squilla] .striscia span{font-size:1.02em;line-height:1.25}
+}
+@media(min-width:400px) and (max-width:759px) and (orientation:portrait){.apertura .gioco{margin-top:-14px}}
+@media(min-width:760px) and (max-width:1080px){.apertura .invito{font-size:1.125rem;white-space:nowrap;padding:10px 16px}}
+
+/* Prima schermata da telefono: nota su Google Play sotto i pulsanti, e telefono che spunta dal bordo con «Rispondi» già visibile. */
+@media(max-width:759px) and (orientation:portrait){
+  .apertura .azioni{grid-template-columns:auto auto;gap:0 14px;align-items:center}
+  .apertura .azioni .vai-mappa{display:none}
+  .apertura .azioni .collegamento{grid-column:auto;white-space:nowrap}
+  .apertura .parole>.nota{order:0;margin:-6px 0 0}
+  .apertura{gap:8px;padding-top:8px;padding-bottom:0!important;min-height:0;align-content:start}
+  .apertura .gioco{margin-top:0!important}
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco{overflow:clip;font-size:calc(min(290px,42svh)/20);height:calc(20px + 16.4em)}
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco .tel{font-size:1em}
+  #tel-prova [data-solo=squilla]{padding-top:1.35em;gap:.2em}
+  #tel-prova [data-solo=squilla] .tasti{margin-top:.55em;padding-bottom:0}
+  #tel-prova [data-solo=squilla] .tondo{grid-auto-flow:column;align-items:center;font-size:1.1em}
+  #tel-prova [data-solo=squilla] .tondo i{width:3.1em;height:3.1em}
+  #tel-prova [data-solo=squilla] .striscia{margin-inline:-.9em;padding:.6em .5em .7em;margin-top:.4em}
+  #tel-prova [data-solo=squilla] .striscia span{font-size:.98em;text-wrap:balance}
+  #tel-prova [data-solo=squilla] .tondo i{width:2.8em;height:2.8em}
+}
+@media(max-width:399px){.apertura .collegamento .adesso{display:none}}
+@media(max-width:759px) and (orientation:portrait){#tel-prova [data-solo=rifiutata]{padding-top:1.35em;gap:.5em}#tel-prova [data-solo=rifiutata] .ora{margin-top:.2em}#tel-prova [data-solo=rifiutata] .dopo{margin-block:.3em}}
+.apertura .nota{text-wrap:balance}

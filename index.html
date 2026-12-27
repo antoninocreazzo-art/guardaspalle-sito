@@ -14,7 +14,7 @@
 <meta property="og:description" content="App antitruffa gratuita per Android. Prova la finta truffa, senza installare niente.">
 <meta property="og:image" content="https://guardaspalle.it/anteprima.png">
 <link rel="preload" href="f/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stile.css?v=1798368900">
+<link rel="stylesheet" href="stile.css?v=1798375156">
 <noscript><style>.gruppo>ul>li>p{display:block!important}.gruppo{display:block!important}.gruppo>ul>li{overflow:visible!important}.rete{height:auto!important}.comandi,.schede,.rivedi{display:none!important}</style></noscript>
 </head>
 <body>
@@ -29,21 +29,22 @@
 <header class="testata">
   <a class="marchio" href="#inizio"><svg class="vivi" viewBox="0 6 64 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.200" stroke-linecap="round"><circle cx="16" cy="20" r="10.500"/><circle cx="48" cy="20" r="10.500"/><path d="M26.500 18q5.500-4.500 11 0M8 13 2 8M56 13l6-5"/></g><g class="pupille" fill="currentColor"><circle cx="16" cy="20" r="4"/><circle cx="48" cy="20" r="4"/></g></svg>Guardaspalle</a>
   <nav aria-label="Sezioni">
-    <a href="#funzioni">La mappa</a>
-    <a href="#controlla">Controlla un messaggio</a>
     <a href="#truffa">Prova la truffa</a>
-    <a href="#aiuto">Temo una truffa</a>
+    <a href="#controlla">Controlla un messaggio</a>
+    <a href="#funzioni">La mappa</a>
     <a href="#video">Il video</a>
+    <a href="#aiuto">Temo una truffa</a>
   </nav>
   <a class="bottone chiaro piccolo" href="#prendila"><span class="se-attesa"><span class="lungo">Voglio provarla</span><span class="corto">Provala</span></span><span class="se-uscita">Scarica<span class="lungo">&nbsp;l'app</span></span></a>
   <details class="menu"><summary>Menu</summary><div>
-    <a href="#funzioni">La mappa delle funzioni</a><a href="#controlla">Controlla un messaggio</a><a href="#truffa">Prova la truffa</a><a href="#video">Il video</a><a href="#aiuto">Temo una truffa</a><a href="#dubbi">Domande</a>
+    <a href="#truffa">Prova la truffa</a><a href="#controlla">Controlla un messaggio</a><a href="#funzioni">La mappa delle funzioni</a><a href="#video">Il video</a><a href="#aiuto">Temo una truffa</a><a href="#dubbi">Domande</a>
 <a href="#prendila"><span class="se-attesa">Voglio provarla</span><span class="se-uscita">Scarica l'app</span></a>
   </div></details>
 </header>
 
 <main>
-<section class="apertura" id="inizio" data-fase="squilla">
+<section class="apertura attende" id="inizio" data-fase="squilla">
+  <noscript><style>.attende #tel-prova .striscia{visibility:visible!important;opacity:1!important}</style></noscript>
   <svg class="occhioni" viewBox="0 0 64 34" aria-hidden="true">
     <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="16" cy="20" r="10.5"/><circle cx="48" cy="20" r="10.5"/><path d="M26.5 18q5.500-4.500 11 0M8 13 2 6M56 13l6-7"/></g>
     <g class="pupille" fill="currentColor"><circle cx="16" cy="20" r="3.600"/><circle cx="48" cy="20" r="3.600"/></g>
@@ -58,9 +59,9 @@
     <div class="azioni">
       <a class="bottone chiaro" href="#prendila"><span class="se-attesa">Voglio provarla</span><span class="se-uscita">Scarica da Google Play</span></a>
       <a class="bottone scelto vai-mappa" href="#funzioni"><svg viewBox="0 0 30 30" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 6l10 9L5 24M25 6 15 15l10 9M3 15h24"/><g fill="currentColor"><circle cx="5" cy="6" r="3"/><circle cx="25" cy="6" r="3"/><circle cx="3" cy="15" r="3"/><circle cx="27" cy="15" r="3"/><circle cx="5" cy="24" r="3"/><circle cx="25" cy="24" r="3"/></g><rect x="10" y="7" width="10" height="16" rx="3" fill="#fff"/></svg>Guarda la mappa</a>
-      <a class="collegamento" href="#aiuto">Temo una truffa adesso</a>
+      <a class="collegamento" href="#aiuto">Temo una truffa<span class="adesso">&nbsp;adesso</span></a>
     </div>
-    <p class="nota se-attesa">Non è ancora su Google Play: stiamo cercando le prime persone per la prova.</p>
+    <p class="nota se-attesa"><span class="lungo-testo">Non è ancora su Google Play: stiamo cercando le prime persone per la prova.</span><span class="corto-testo">Non ancora su Google Play: provala fra i primi.</span></p>
     <p class="nota se-uscita">Gratis, senza pubblicità e senza registrazione.</p>
   </div>
 
@@ -102,7 +103,7 @@
         <button type="button" class="contorno" data-vai="squilla">Rivedi la chiamata</button>
       </div>
     </div>
-    <p class="invito" id="invito" role="status">Provalo: rispondi alla chiamata.</p>
+    <p class="invito" id="invito" role="status">Dimostrazione: una chiamata finta</p>
   </div>
 </section>
 
@@ -111,6 +112,59 @@
   <ul class="una"><li style="--n:0"><span>«Sono della <br>sua banca»</span></li><li style="--n:1"><span>«Mi legga <br>il codice»</span></li><li style="--n:2"><span>«Mamma, ho <br>cambiato numero»</span></li><li style="--n:3"><span>«Faccia <br>presto»</span></li></ul>
   <div class="sotto"><div class="pallini"><button type="button" data-pallino="0" aria-label="Frase 1 di 4"><b style="--n:0"></b></button><button type="button" data-pallino="1" aria-label="Frase 2 di 4"><b style="--n:1"></b></button><button type="button" data-pallino="2" aria-label="Frase 3 di 4"><b style="--n:2"></b></button><button type="button" data-pallino="3" aria-label="Frase 4 di 4"><b style="--n:3"></b></button></div><div class="comandi-frasi" hidden><button type="button" data-frase="1" aria-label="Frase successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ferma-frasi">Ferma</button></div></div>
 </div>
+
+<section class="truffa" id="truffa" data-vista="inizio">
+  <div class="voce">
+    <h2 id="battuta">Prova a farti truffare.</h2>
+    <p class="guida" id="sotto">Sei al telefono con un finto operatore della banca. Rispondi come faresti davvero e guarda che cosa succede. È una recita: nessuno ti chiama e non serve scrivere niente.</p>
+    <p class="trucco" id="trucco" hidden></p>
+    <div class="risposte" id="risposte"><button type="button" class="bottone giallo" data-passo="ufficio">Rispondi alla chiamata</button></div>
+  </div>
+  <div class="vede"><b>Che cosa vede Guardaspalle</b><ul id="segnali"><li>Numero non in rubrica</li><li>App della banca aperta</li><li>Codice arrivato</li></ul><p>Le parole no: non ascolta la telefonata.</p></div>
+  <div class="lato">
+    <div class="tel" id="tel-truffa">
+      <p class="finta">Prova: è una finta chiamata</p>
+      <div class="schermo chiamata" data-quando="chiamata"><p class="ora">In chiamata</p><p class="chi">Numero non in rubrica</p><div class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="schermo avviso" data-quando="app">
+        <p class="capo"><svg aria-hidden="true"><use href="#occhiali"/></svg>Guardaspalle <span>In chiamata</span></p>
+        <svg class="segno" aria-hidden="true"><use href="#allarme"/></svg>
+        <p class="t" tabindex="-1">Fermati. Sei al telefono e hai aperto l'app della banca</p>
+        <p>Nessuna banca ti guida al telefono dentro l'app.</p>
+        <p>Non fare bonifici e non confermare notifiche mentre sei in linea.</p>
+        <button type="button" class="riattacca" data-passo="salvo"><svg aria-hidden="true"><use href="#cornetta"/></svg>Riattacca</button>
+        <button type="button" class="contorno" data-passo="insiste">Continuo lo stesso</button>
+      </div>
+      <div class="schermo avviso" data-quando="codice">
+        <p class="capo"><svg aria-hidden="true"><use href="#occhiali"/></svg>Guardaspalle <span>In chiamata</span></p>
+        <p class="t" tabindex="-1">Fermati. Ti è arrivato un codice mentre sei al telefono</p>
+        <span class="solo-voce" id="annuncio" role="status"></span><div class="riquadro scuro conto"><b>Guardaspalle chiude la chiamata tra <em id="secondi">10</em> secondi</b><i id="barra"></i><button type="button" class="contorno" data-passo="perso">Non chiudere la chiamata</button></div>
+        <p>Non dettarlo a nessuno, nemmeno a chi dice di essere la banca.</p>
+        <button type="button" class="riattacca" data-passo="salvo"><svg aria-hidden="true"><use href="#cornetta"/></svg>Riattacca</button>
+      </div>
+      <div class="schermo avviso" data-quando="fine">
+        <p class="capo"><svg aria-hidden="true"><use href="#occhiali"/></svg>Guardaspalle</p>
+        <svg class="segno" aria-hidden="true"><use href="#allarme"/></svg>
+        <p class="t">Attenzione: possibile truffa</p>
+        <p class="riquadro">Chiamata chiusa. Se richiamano non rispondere: chiama tu la banca al numero sul retro della carta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="controlla" id="controlla">
+  <div>
+    <h2>Hai un messaggio o un link strano? Incollalo qui.</h2>
+    <p class="guida">Lo controlla lo stesso motore dell'app, dentro questa pagina. Il testo resta sul tuo telefono: non viene inviato.</p>
+    <p>Non ci credi? Metti il telefono in modalità aereo e riprova: funziona lo stesso.</p>
+    <div class="esempi" id="esempi"><span>Oppure prova con:</span></div>
+  </div>
+  <form id="controllo">
+    <label class="campo" for="messaggio">Il messaggio o il link</label>
+    <textarea id="messaggio" rows="6" maxlength="4000" placeholder="Incolla qui l'SMS, l'email, la chat o solo il link"></textarea>
+    <button class="bottone viola">Controlla</button>
+    <div id="verdetto" role="status"></div>
+  </form>
+</section>
 
 <section class="mappa" id="funzioni">
   <div class="intro">
@@ -188,59 +242,6 @@
         </ul>
         </div>
       </div>
-  </div>
-</section>
-
-<section class="controlla" id="controlla">
-  <div>
-    <h2>Hai un messaggio o un link strano? Incollalo qui.</h2>
-    <p class="guida">Lo controlla lo stesso motore dell'app, dentro questa pagina. Il testo resta sul tuo telefono: non viene inviato.</p>
-    <p>Non ci credi? Metti il telefono in modalità aereo e riprova: funziona lo stesso.</p>
-    <div class="esempi" id="esempi"><span>Oppure prova con:</span></div>
-  </div>
-  <form id="controllo">
-    <label class="campo" for="messaggio">Il messaggio o il link</label>
-    <textarea id="messaggio" rows="6" maxlength="4000" placeholder="Incolla qui l'SMS, l'email, la chat o solo il link"></textarea>
-    <button class="bottone viola">Controlla</button>
-    <div id="verdetto" role="status"></div>
-  </form>
-</section>
-
-<section class="truffa" id="truffa" data-vista="inizio">
-  <div class="voce">
-    <h2 id="battuta">Prova a farti truffare.</h2>
-    <p class="guida" id="sotto">Sei al telefono con un finto operatore della banca. Rispondi come faresti davvero e guarda che cosa succede. È una recita: nessuno ti chiama e non serve scrivere niente.</p>
-    <p class="trucco" id="trucco" hidden></p>
-    <div class="risposte" id="risposte"><button type="button" class="bottone giallo" data-passo="ufficio">Rispondi alla chiamata</button></div>
-  </div>
-  <div class="vede"><b>Che cosa vede Guardaspalle</b><ul id="segnali"><li>Numero non in rubrica</li><li>App della banca aperta</li><li>Codice arrivato</li></ul><p>Le parole no: non ascolta la telefonata.</p></div>
-  <div class="lato">
-    <div class="tel" id="tel-truffa">
-      <p class="finta">Prova: è una finta chiamata</p>
-      <div class="schermo chiamata" data-quando="chiamata"><p class="ora">In chiamata</p><p class="chi">Numero non in rubrica</p><div class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="schermo avviso" data-quando="app">
-        <p class="capo"><svg aria-hidden="true"><use href="#occhiali"/></svg>Guardaspalle <span>In chiamata</span></p>
-        <svg class="segno" aria-hidden="true"><use href="#allarme"/></svg>
-        <p class="t" tabindex="-1">Fermati. Sei al telefono e hai aperto l'app della banca</p>
-        <p>Nessuna banca ti guida al telefono dentro l'app.</p>
-        <p>Non fare bonifici e non confermare notifiche mentre sei in linea.</p>
-        <button type="button" class="riattacca" data-passo="salvo"><svg aria-hidden="true"><use href="#cornetta"/></svg>Riattacca</button>
-        <button type="button" class="contorno" data-passo="insiste">Continuo lo stesso</button>
-      </div>
-      <div class="schermo avviso" data-quando="codice">
-        <p class="capo"><svg aria-hidden="true"><use href="#occhiali"/></svg>Guardaspalle <span>In chiamata</span></p>
-        <p class="t" tabindex="-1">Fermati. Ti è arrivato un codice mentre sei al telefono</p>
-        <span class="solo-voce" id="annuncio" role="status"></span><div class="riquadro scuro conto"><b>Guardaspalle chiude la chiamata tra <em id="secondi">10</em> secondi</b><i id="barra"></i><button type="button" class="contorno" data-passo="perso">Non chiudere la chiamata</button></div>
-        <p>Non dettarlo a nessuno, nemmeno a chi dice di essere la banca.</p>
-        <button type="button" class="riattacca" data-passo="salvo"><svg aria-hidden="true"><use href="#cornetta"/></svg>Riattacca</button>
-      </div>
-      <div class="schermo avviso" data-quando="fine">
-        <p class="capo"><svg aria-hidden="true"><use href="#occhiali"/></svg>Guardaspalle</p>
-        <svg class="segno" aria-hidden="true"><use href="#allarme"/></svg>
-        <p class="t">Attenzione: possibile truffa</p>
-        <p class="riquadro">Chiamata chiusa. Se richiamano non rispondere: chiama tu la banca al numero sul retro della carta.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -353,9 +354,9 @@
 </dialog>
 <a class="bottone giallo sempre" href="#prendila" hidden><span class="se-attesa">Voglio provarla</span><span class="se-uscita">Scarica l'app</span></a>
 <p id="avvisino" role="status" hidden></p>
-<script src="sito.js?v=1798368900"></script>
-<script src="mappa.js?v=1798368900"></script>
-<script src="cielo.js?v=1798368900"></script>
-<script src="ali.js?v=1798368900"></script>
+<script src="sito.js?v=1798375156"></script>
+<script src="mappa.js?v=1798375156"></script>
+<script src="cielo.js?v=1798375156"></script>
+<script src="ali.js?v=1798375156"></script>
 </body>
 </html>
