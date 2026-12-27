@@ -791,3 +791,12 @@ html.fermo{overflow:hidden}
 .riga-alta{display:none}
 @media(max-width:439px) and (min-height:690px) and (orientation:portrait){.riga-alta{display:inline}.riga .se-attesa{display:none!important}.apertura .gioco{--wg:min(250px,62vw,calc((100svh - 246px - min(17.6vw,6.8rem))/1.95))}}
 @media(min-width:600px) and (max-width:759px) and (orientation:portrait){#tel-prova [data-solo=squilla] .striscia span{font-size:18px}#tel-prova [data-solo=squilla] .striscia b{font-size:24px}}
+
+/* Occhi sotto 440 px: telefono un poco a sinistra, i due occhi interi sbucano da dietro il bordo destro. */
+@media(max-width:439px) and (orientation:portrait){
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco{--sp:clamp(16px,7vw,30px);position:relative;translate:calc(var(--sp)*-1) 0}
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco .invito{translate:var(--sp) 0}
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco .tel{position:relative;z-index:1}
+  .apertura .gioco>.occhietti{display:block;position:absolute;z-index:2;margin:0;--lo:min(118px,calc((100vw - var(--wg))/2 + var(--sp) - 8px));width:var(--lo);height:calc(var(--lo)*.484);left:calc(50% + var(--wg)/2 + 2px);bottom:calc(var(--wg)*1.95*.66);rotate:8deg;color:var(--giallo)}
+  .apertura:is([data-fase=rosso],[data-fase=chiusa]) .gioco>.occhietti{display:none}
+}

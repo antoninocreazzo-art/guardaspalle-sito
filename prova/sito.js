@@ -103,6 +103,11 @@
   if (adDito) tutti('.apertura .gioco, .prendi').forEach(e => e.classList.add('segue'));
   addEventListener('focusin', e => guardaElemento(e.target));
 
+  // Sui telefoni stretti gli occhi gialli del titolo stanno accanto al telefono: è lo stesso disegno, continua a guardare.
+  { const o = uno('.apertura h1 .occhietti'), g = uno('.apertura .gioco'), casa = o?.parentNode, m = matchMedia('(max-width:439px) and (orientation:portrait)');
+    const sposta = () => (m.matches ? g : casa).appendChild(o);
+    if (o && g) { m.addEventListener('change', sposta); sposta(); } }
+
   // La finta chiamata in apertura.
   const apertura = uno('.apertura'), telefono = uno('#tel-prova');
   const inviti = {
