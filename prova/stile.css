@@ -843,5 +843,8 @@ html.fermo{overflow:hidden}
   .truffa{position:relative;isolation:isolate;overflow:clip}
   .truffa>.occhioni{--W:1300px;width:var(--W);height:calc(var(--W)*.625);left:calc(76.3% - var(--W)*.75);top:calc(50% - var(--W)*.3125);color:#2b2352;pointer-events:none}
   .truffa>.occhioni .pupille{transition:transform .12s linear}
+  /* Durante la recita, e con «riduci animazioni», la pupilla sta ferma al centro: si deve leggere. */
+  .truffa:not([data-vista=inizio])>.occhioni .pupille{transform:none!important;opacity:.55;transition:transform .5s ease,opacity .5s}
+  @media(prefers-reduced-motion:reduce){.truffa>.occhioni .pupille{transform:none!important;transition:none!important}}
 }
 /* FINE OCCHIALI PC */
