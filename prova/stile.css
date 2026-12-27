@@ -801,3 +801,34 @@ html.fermo{overflow:hidden}
   .apertura:is([data-fase=rosso],[data-fase=chiusa]) .gioco>.occhietti{display:none}
 }
 @media(max-width:345px){.apertura:not([data-fase=rosso],[data-fase=chiusa]) .gioco .invito{translate:var(--sp) 0}}
+/* INIZIO PC: prima schermata con disco e occhi (27 dic, scelta separata) */
+/* PC, idea «lente»: pagina pulita. Telefono moderno dritto dentro un grande disco chiaro, etichetta gialla sopra come un fumetto, occhi gialli nel titolo accanto a «il truffatore». */
+@media(min-width:1081px){
+  .apertura{--wt:clamp(200px,calc((100svh - 212px)/1.95),390px);grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);padding-block:20px 24px;min-height:min(900px,calc(100svh - 62px))}
+  .apertura h1{position:relative;font-size:min(6.7vw,14svh,7.5rem);max-width:7.3em}
+  .apertura .parole{gap:min(26px,3.2svh)}
+  .apertura .occhioni{display:none}
+  .apertura h1 .occhietti{display:block;position:absolute;left:4.92em;top:1.0em;width:1.5em;height:.727em;rotate:-6deg;color:var(--giallo);overflow:visible}
+  .apertura h1 .occhietti .pupille{transition:transform .12s linear}
+  .apertura:is([data-fase=rosso],[data-fase=chiusa]) h1 .occhietti{color:#fff}
+  .apertura .gioco{position:relative;gap:0}
+  .apertura .gioco::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:calc(var(--wt)*1.9);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#6a4ee6;transition:background-color .35s}
+  .apertura:is([data-fase=rosso],[data-fase=chiusa]) .gioco::before{background:var(--rosso)}
+  .apertura .gioco .tel{--w:var(--wt);box-shadow:inset 0 0 0 .12em #6f68a0,0 0 0 2px #0c0a18,1em .7em 0 #17132e55}
+  .apertura .gioco .invito{order:-1;z-index:3;margin:0 0 10px;font-size:1.125rem;padding:9px 18px;white-space:nowrap;box-shadow:0 4px 0 #17132e55}
+  #tel-prova .chiamata::before{content:"14:27";position:absolute;top:.85em;left:1.6em;font-weight:700;font-size:.9em;opacity:.9}
+  #tel-prova .chiamata::after{content:"";position:absolute;top:.75em;left:50%;width:.9em;height:.9em;margin-left:-.45em;border-radius:50%;background:#0c0a18}
+  #tel-prova .chiamata{padding-top:2.6em}
+  #tel-prova .chiamata .ora{margin-top:.9em}
+  #tel-prova .striscia{margin-top:1.6em}
+  #tel-prova .verde i{background:#1f9d57;color:#fff}
+  #tel-prova .tondo.rosso i{background:var(--rosso);color:#fff}
+  #tel-prova [data-solo=squilla] .chi{text-wrap:balance}
+  #tel-prova [data-solo=squilla] .striscia b{text-wrap:balance;font-size:clamp(18px,1.35em,26px)}
+  #tel-prova [data-solo=squilla] .striscia span{text-wrap:balance;font-size:clamp(15px,1.05em,20px);line-height:1.28}
+  #tel-prova [data-solo=squilla] .tondo{font-size:max(16px,.9em)}
+  #tel-prova [data-solo=squilla] .ora{font-size:max(16px,1em)}
+  .apertura .nota{font-size:1.0625rem}
+}
+@media(min-width:1081px) and (prefers-reduced-motion:no-preference){.apertura h1 .occhietti{animation:ciglia 5.2s 1.4s infinite;transform-origin:50% 62%}}
+/* FINE PC */
