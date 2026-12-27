@@ -664,3 +664,10 @@ html.fermo{overflow:hidden}
 .limiti{background:#ece8ff;color:var(--ink)}.limiti b,.limiti strong,.limiti .apri::after,.limiti svg{color:var(--viola)}.limiti li{border-color:#17132e38}
 .limiti .patto{color:var(--ink);border-color:var(--viola)}.limiti li::before{border-color:var(--viola);background:linear-gradient(45deg,#0000 calc(50% - 2px),var(--viola) calc(50% - 2px) calc(50% + 2px),#0000 calc(50% + 2px))}.limiti .apri{border-color:#17132e38;color:var(--ink)}
 @media(min-width:640px){.limiti li::before{content:none}}
+@media(max-width:759px) and (orientation:portrait){
+  .lungo-testo{display:none}.corto-testo{display:inline}
+  .apertura .parole{display:contents}.apertura .parole>*{justify-self:start}.apertura .gioco{order:2;gap:0}.apertura .parole>.nota{order:3}
+  .apertura .azioni .vai-mappa svg{display:none}
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .invito{order:-1;z-index:2;margin:0 0 -14px;padding:7px 16px;font-size:1.0625rem}
+}
+@media(min-width:640px) and (max-width:759px) and (orientation:portrait){.apertura{gap:16px}}
