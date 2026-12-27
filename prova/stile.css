@@ -552,3 +552,12 @@ html.fermo{overflow:hidden}
 @keyframes spunta{from{scale:.4}}
 @keyframes avanza{from{transform:scaleX(0)}to{transform:none}}
 @keyframes timbro{from{scale:0;rotate:-120deg}}
+
+/* pagina più corta sui telefoni */
+.altre-domande{display:none}
+@media(max-width:639px){
+  .altre-domande{display:flex;width:100%;margin-top:-12px;background:none;border:2px solid var(--ink);color:var(--ink)}
+  .dubbi:not(.tutte) details:nth-of-type(n+5){display:none}
+  .prendi{padding-bottom:22vw}.apertura{padding-bottom:50vw!important}
+  textarea{min-height:126px;height:126px}
+}

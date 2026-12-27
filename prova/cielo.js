@@ -50,7 +50,7 @@
     const W = palco.clientWidth, H = palco.clientHeight, L = Math.min(W, 440), lato = (W - L) / 2;
     // Gli argomenti girano intorno al telefono: tre sopra e tre sotto, quelli di lato scendono lungo i suoi fianchi.
     const p = 6, R = Math.round(Math.min(66, (L - 8) / 6 - p - 1, .112 * H)), g = R + p + 2;
-    const su = g + 1, w0 = Math.min((H - 4 * g - 14) / 1.95, .42 * L), cima = (H - w0 * 1.95) / 2;
+    const su = g + 1, w0 = Math.min((H - 4 * g - 26) / 1.95, .4 * L), cima = (H - w0 * 1.95) / 2;
     // Il fianco: il cerchio esterno scende finché resta staccato dal telefono e dal cerchio di mezzo.
     const fianco = L / 2 - w0 / 2 >= 2 * g + 4 ? cima + g : cima - Math.sqrt(Math.max(0, (g - 1) ** 2 - Math.max(0, L / 2 - w0 / 2 - g - 1) ** 2)) + 2;
     const lontano = Math.max(su, Math.min(fianco, H / 2 - g - 12));

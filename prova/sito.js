@@ -316,6 +316,11 @@
     vaiPassi.hidden = !si.length;
     if (si.length && !fermo.matches) vaiPassi.animate([{ transform: 'scale(.94)' }, { transform: 'scale(1.04)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' });
   };
+  // Sul telefono le domande in fondo sono quattro, le altre si aprono con un tocco.
+  const domande = tutti('.dubbi details'), altre = document.createElement('button');
+  altre.type = 'button'; altre.className = 'bottone altre-domande'; altre.textContent = `Altre ${domande.length - 4} domande`;
+  altre.addEventListener('click', () => { uno('.dubbi').classList.add('tutte'); altre.remove(); uno('summary', domande[4]).focus({ preventScroll: true }); });
+  uno('.dubbi').append(altre);
   campo.addEventListener('change', scrivi);
   scrivi();
 
