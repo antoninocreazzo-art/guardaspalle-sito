@@ -1172,3 +1172,15 @@ html.fermo{overflow:hidden}
   .m4 *,.m4 *::before,.m4-foglio,.m4-foglio *,.m4-foglio *::before{transition:none!important;animation:none!important}
 }
 /* FINE CITTÀ */
+
+/* INIZIO TASTI INTERI: sul telefono disegnato in verticale i tasti restano senza scritta, che finiva tagliata dal bordo.
+   Il nome resta per il lettore di schermo. Se lo spazio non basta (schermo basso, caratteri ingranditi) sito.js mette «stringi». */
+@media(max-width:759px) and (orientation:portrait){
+  #tel-prova [data-solo=squilla] .tondo{font-size:0!important;gap:0!important}
+  #tel-prova [data-solo=squilla] .tasti{flex:none;padding-bottom:6px!important}
+  #tel-prova [data-solo=squilla] .chi{white-space:normal!important;text-wrap:balance}
+}
+#tel-prova.stringi-1 [data-solo=squilla] .striscia span{font-size:13.5px!important;line-height:1.18!important}
+#tel-prova.stringi-2 [data-solo=squilla] .striscia span{display:none!important}
+#tel-prova.stringi-3 [data-solo=squilla] .ora{display:none}
+/* FINE TASTI INTERI */

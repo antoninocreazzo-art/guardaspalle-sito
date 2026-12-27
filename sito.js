@@ -384,6 +384,16 @@
     }
   });
 
+  // Il telefono disegnato all'inizio: se il contenuto non ci sta, si accorcia un passo alla volta. I tasti non si tagliano mai.
+  const telInizio = uno('#tel-prova'), squillo = uno('[data-solo=squilla]', telInizio);
+  const entra = () => {
+    telInizio.classList.remove('stringi-1', 'stringi-2', 'stringi-3');
+    for (let i = 1; i < 4 && squillo.clientHeight && squillo.scrollHeight > squillo.clientHeight + 1; i++) telInizio.classList.add(`stringi-${i}`);
+  };
+  const misuraInizio = new ResizeObserver(entra);
+  [telInizio, ...tutti('.chi, .striscia b, .striscia span', squillo)].forEach(e => misuraInizio.observe(e));
+  document.fonts?.ready.then(entra); entra();
+
   // Le schermate vere si sfogliano anche con le frecce.
   const fila = uno('.vera ul'), frecce = tutti('.sfoglia button');
   const limiti = () => { frecce[0].disabled = fila.scrollLeft < 8; frecce[1].disabled = fila.scrollLeft > fila.scrollWidth - fila.clientWidth - 8; };
