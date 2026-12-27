@@ -31,7 +31,7 @@
   const comeSiApre = PROVA.link ? 'Si apre la pagina per iscriversi alla prova.'
     : `Si apre ${conGmail ? 'Gmail' : 'la posta'} con l'email già scritta: tu premi solo <b>Invia</b>.`;
 
-  const doveInvia = android ? 'In Gmail premi la freccia in alto a destra.' : 'Premi <b>Invia</b> nella tua posta.';
+  const doveInvia = android ? 'In Gmail premi la freccia in alto a destra.' : `Premi <b>Invia</b> ${conGmail ? 'in Gmail' : 'nella tua posta'}.`;
 
   sede.classList.add('s1-sede');
   sede.innerHTML = `
@@ -55,10 +55,10 @@
             <div class="s1-campo" hidden>
               <label for="s1-conto">L'indirizzo Google del suo telefono <span>(se lo sai)</span></label>
               <input id="s1-conto" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nome@gmail.com" aria-describedby="s1-aiuto">
-              <p id="s1-aiuto" class="s1-aiuto">Finisce solo nell'email che mandi tu. Poi preparatela insieme.</p>
+              <p id="s1-aiuto" class="s1-aiuto">Lo scriviamo solo nell'email che mandi tu: il sito non lo salva.</p>
             </div>
-            <a class="bottone giallo grande s1-vai" href="#prendila">Voglio provarla${freccia}</a>
-            <p class="s1-come">${comeSiApre}</p>
+            <a class="bottone giallo grande s1-vai" href="#prendila"><span>Voglio provarla</span>${freccia}</a>
+            <p class="s1-come">${comeSiApre} Usiamo il tuo indirizzo solo per la prova: <a href="privacy.html">privacy</a>.</p>
           </div>
           <div class="s1-dopo" hidden>
             <h3 tabindex="-1"><i class="s1-aereo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 20.500V14l8-2-8-2V3.500L22 12z"/></svg></i>Manca solo Invia</h3>
@@ -66,6 +66,10 @@
             <div class="s1-riga">
               <a class="bottone giallo s1-riprova" href="#prendila">Non si è aperta? Riprova</a>
               <button type="button" class="s1-indietro">Torna indietro</button>
+            </div>
+            <div class="s1-vie">
+              <a class="s1-altra" href="#prendila">Apri un'altra app di posta</a>
+              <button type="button" class="s1-copia" data-copia aria-label="Copia l'indirizzo info@guardaspalle.it"><b class="indirizzo">${PROVA.email}</b><i>Copia</i></button>
             </div>
           </div>
         </div>
@@ -75,7 +79,7 @@
         <ol class="s1-passi">
           <li><b>Ti scriviamo noi</b> <span>quando la prova comincia.</span></li>
           <li><b>Tocchi un link di Google&nbsp;Play</b> <span>e la installi, gratis.</span></li>
-          <li><b>La tieni due settimane</b> <span>e, se vuoi, ci dici che cosa non va.</span></li>
+          <li><b>La tieni 14 giorni</b> <span>e, se vuoi, ci dici che cosa non va.</span></li>
         </ol>
       </div>
       <p class="s1-perche">Prima di farla uscire, Google chiede una prova con almeno 12 persone per 14 giorni. <b>Una puoi essere tu.</b></p>
@@ -90,7 +94,7 @@
     </div>`;
 
   const q = s => sede.querySelector(s);
-  const scena = q('.s1'), vai = q('.s1-vai'), avviso = q('.s1-avviso'), altra = q('.s1-altra'), riprova = q('.s1-riprova');
+  const scena = q('.s1'), vai = q('.s1-vai'), avviso = q('.s1-avviso'), altre = sede.querySelectorAll('.s1-altra'), riprova = q('.s1-riprova');
   const campo = q('.s1-campo'), conto = q('#s1-conto'), aiuto = q('#s1-aiuto'), prima = q('.s1-prima'), dopo = q('.s1-dopo');
   const aiutoBase = aiuto.textContent;
   if (!conGmail) q('.s1-posta span').hidden = true;
@@ -101,7 +105,7 @@
     const l = lettera();
     if (PROVA.link) { vai.href = PROVA.link; vai.target = '_blank'; vai.rel = 'noopener'; }
     else { vai.href = porta(l); if (!android && !apple) { vai.target = '_blank'; vai.rel = 'noopener'; } }
-    altra.href = mailto(l);
+    altre.forEach(a => { a.href = mailto(l); });
     avviso.href = porta(lettere.avviso());
     if (!android && !apple) { avviso.target = '_blank'; avviso.rel = 'noopener'; }
   };
@@ -116,6 +120,7 @@
     if (e.target.name !== 's1-chi') return;
     scena.dataset.chi = e.target.value;
     campo.hidden = e.target.value !== 'genitore';
+    vai.firstElementChild.textContent = campo.hidden ? 'Voglio provarla' : 'Voglio fargliela provare';
     segnaErrore(false);
     aggiorna();
   });
@@ -124,6 +129,7 @@
 
   // Dopo il tocco non diciamo «fatto»: la posta è aperta, ma l'email parte solo con Invia.
   const mostraDopo = da => {
+    q('.s1-vie .s1-altra').href = mailto(da === avviso ? lettere.avviso() : lettera());
     riprova.href = da.href; riprova.target = da.target; riprova.rel = da.rel;
     scena.dataset.fase = 'dopo';
     prima.hidden = true; dopo.hidden = false;

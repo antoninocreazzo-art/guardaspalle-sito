@@ -4,6 +4,8 @@
   const uno = (s, da = document) => da.querySelector(s);
   const tutti = (s, da = document) => [...da.querySelectorAll(s)];
   const fermo = matchMedia('(prefers-reduced-motion: reduce)');
+  // L'email per la prova, letta prima che la sezione diventi un biglietto.
+  const emailProva = uno('#modulo a').getAttribute('href');
   const stretto = matchMedia('(max-width: 760px) and (orientation: portrait)');
 
   // Oggi l'app non si scarica: "attesa" mostra come scriverci, "uscita" il pulsante per Google Play.
@@ -175,7 +177,7 @@
       uno('#trucco').hidden = !p.trucco;
       if (p.trucco) uno('#trucco').innerHTML = `<b>${p.trucco[0]}</b> ${p.trucco[1]}`;
       uno('#risposte').innerHTML = p.fine
-        ? '<div class="modulo se-attesa"><p class="campo">Vuoi questo avviso sul tuo telefono?</p><a class="bottone giallo" data-scrivi href="'+uno('#modulo a').getAttribute('href').replace(/&/g,'&amp;')+'">Voglio provarla</a><p class="nota">Scegli con quale posta scriverci: l\'email è già pronta.</p></div><a class="bottone giallo se-uscita" href="#prendila">Scarica l\'app</a><button type="button" class="bottone scelto" data-manda>Falla provare a qualcuno</button><button type="button" class="bottone scelto" data-passo="ufficio">Rifai la chiamata</button>'
+        ? '<div class="modulo se-attesa"><p class="campo">Vuoi questo avviso sul tuo telefono?</p><a class="bottone giallo" data-scrivi href="'+emailProva.replace(/&/g,'&amp;')+'">Voglio provarla</a><p class="nota">Scegli con quale posta scriverci: l\'email è già pronta.</p></div><a class="bottone giallo se-uscita" href="#prendila">Scarica l\'app</a><button type="button" class="bottone scelto" data-manda>Falla provare a qualcuno</button><button type="button" class="bottone scelto" data-passo="ufficio">Rifai la chiamata</button>'
         : bottoni(p.si);
       truffa.classList.remove('parla');
       if (p.dice) requestAnimationFrame(() => truffa.classList.add('parla'));
