@@ -406,7 +406,7 @@
     new IntersectionObserver(([e]) => { inVista = e.isIntersecting; muovi(); }, { threshold: .4 }).observe(fascia);
     ferma.addEventListener('click', () => { voluta = !voluta; if (voluta) intera(); else colMouse = false; etichetta(); muovi(); });
     tutti('[data-frase]', fascia).forEach(b => b.addEventListener('click', () => vai(+b.dataset.frase)));
-    tutti('[data-vai]', fascia).forEach(b => b.addEventListener('click', () => { const n = +b.dataset.vai; porta(n, n < quale() ? -1 : 1); }));
+    tutti('[data-pallino]', fascia).forEach(b => b.addEventListener('click', () => { const n = +b.dataset.pallino; porta(n, n < quale() ? -1 : 1); }));
     fascia.addEventListener('keydown', e => {
       const passo = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
       if (passo) { e.preventDefault(); vai(passo); }
