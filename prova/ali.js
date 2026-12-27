@@ -16,7 +16,7 @@
   punti.setAttribute('aria-hidden', 'true'); ferma.hidden = fermo.matches;
   const scheda = fa('div', 'scheda-ali'); scheda.setAttribute('aria-live', 'off');
   const gruppi = argomenti.map((a, i) => {
-    const g = fa('div', 'gruppo-ali'), testa = fa('button', 'testa-ali', `<span>${a.nome}</span><span class="perle-ali" aria-hidden="true">${a.voci.map(v => `<i class="perla ${v.stato}"></i>`).join('')}</span>`), lista = fa('ul');
+    const g = fa('div', 'gruppo-ali'), testa = fa('button', 'testa-ali', `<span>${a.nome}</span><span class="quante-ali" aria-hidden="true">${a.voci.length} voci</span>`), lista = fa('ul');
     testa.setAttribute('aria-label', `${a.nome}, ${a.voci.length} voci`);
     testa.addEventListener('click', () => { tocca(); vai(i, 0); });
     const voci = a.voci.map((v, k) => { const li = fa('li'), b = fa('button', '', `<i class="perla ${v.stato}"></i><span>${v.nome}</span>`); b.addEventListener('click', () => { tocca(); vai(i, k); }); li.append(b); lista.append(li); return b; });
