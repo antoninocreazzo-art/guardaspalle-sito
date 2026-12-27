@@ -705,3 +705,4 @@ html.fermo{overflow:hidden}
 }
 @media(max-width:399px){.apertura .collegamento .adesso{display:none}}
 @media(max-width:759px) and (orientation:portrait){#tel-prova [data-solo=rifiutata]{padding-top:1.35em;gap:.5em}#tel-prova [data-solo=rifiutata] .ora{margin-top:.2em}#tel-prova [data-solo=rifiutata] .dopo{margin-block:.3em}}
+.apertura .nota{text-wrap:balance}
