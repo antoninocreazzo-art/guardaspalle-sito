@@ -619,5 +619,5 @@ html.fermo{overflow:hidden}
 /* Fold aperto in verticale: sei argomenti in griglia, telefono un po' più stretto, voci su una riga */
 @media(min-width:640px) and (max-width:759px) and (min-height:481px) and (orientation:portrait){
   .schede{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}.schede button{min-height:48px;padding:4px 10px;font-size:1.0625rem;line-height:1.1}
-  #tel-mappa{--w:clamp(264px,calc((100svh - 210px)/1.95),276px)}.ala{min-height:calc(clamp(515px,100svh - 210px,538px) - 62px)}
+  #tel-mappa{--w:clamp(264px,calc((100svh - 210px)/1.95),276px)}.ala{min-height:calc(clamp(515px,100svh - 210px,538px) - 62px)}.comandi{bottom:-16px}.rete{padding-bottom:16px}
 }
