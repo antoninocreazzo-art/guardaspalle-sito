@@ -14,7 +14,7 @@
 <meta property="og:description" content="App antitruffa gratuita per Android. Prova la finta truffa, senza installare niente.">
 <meta property="og:image" content="https://guardaspalle.it/anteprima.png">
 <link rel="preload" href="f/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stile.css?v=1798367189">
+<link rel="stylesheet" href="stile.css?v=1798368900">
 <noscript><style>.gruppo>ul>li>p{display:block!important}.gruppo{display:block!important}.gruppo>ul>li{overflow:visible!important}.rete{height:auto!important}.comandi,.schede,.rivedi{display:none!important}</style></noscript>
 </head>
 <body>
@@ -30,14 +30,14 @@
   <a class="marchio" href="#inizio"><svg class="vivi" viewBox="0 6 64 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.200" stroke-linecap="round"><circle cx="16" cy="20" r="10.500"/><circle cx="48" cy="20" r="10.500"/><path d="M26.500 18q5.500-4.500 11 0M8 13 2 8M56 13l6-5"/></g><g class="pupille" fill="currentColor"><circle cx="16" cy="20" r="4"/><circle cx="48" cy="20" r="4"/></g></svg>Guardaspalle</a>
   <nav aria-label="Sezioni">
     <a href="#funzioni">La mappa</a>
-    <a href="#truffa">Prova la truffa</a>
     <a href="#controlla">Controlla un messaggio</a>
+    <a href="#truffa">Prova la truffa</a>
     <a href="#aiuto">Temo una truffa</a>
     <a href="#video">Il video</a>
   </nav>
   <a class="bottone chiaro piccolo" href="#prendila"><span class="se-attesa"><span class="lungo">Voglio provarla</span><span class="corto">Provala</span></span><span class="se-uscita">Scarica<span class="lungo">&nbsp;l'app</span></span></a>
   <details class="menu"><summary>Menu</summary><div>
-    <a href="#funzioni">La mappa delle funzioni</a><a href="#truffa">Prova la truffa</a><a href="#controlla">Controlla un messaggio</a><a href="#video">Il video</a><a href="#aiuto">Temo una truffa</a><a href="#dubbi">Domande</a>
+    <a href="#funzioni">La mappa delle funzioni</a><a href="#controlla">Controlla un messaggio</a><a href="#truffa">Prova la truffa</a><a href="#video">Il video</a><a href="#aiuto">Temo una truffa</a><a href="#dubbi">Domande</a>
 <a href="#prendila"><span class="se-attesa">Voglio provarla</span><span class="se-uscita">Scarica l'app</span></a>
   </div></details>
 </header>
@@ -54,8 +54,7 @@
   </div>
   <div class="parole">
     <h1>Ti avvisa mentre il truffatore è al telefono.<svg class="occhietti" viewBox="0 3 64 31" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><circle cx="16" cy="20" r="10.5"/><circle cx="48" cy="20" r="10.5"/><path d="M26.5 18q5.5-4.5 11 0M8 13 2 6M56 13l6-7"/></g><g class="pupille" fill="currentColor"><circle cx="16" cy="20" r="3.8"/><circle cx="48" cy="20" r="3.8"/></g></svg></h1>
-    <p class="guida">App gratuita per Android. Se una telefonata, un messaggio o un'email hanno i segni di una truffa, te lo dice subito e in grande.</p>
-    <form class="subito" id="subito"><label for="incolla">Hai un messaggio o un link sospetto?</label><div><textarea id="incolla" rows="1" maxlength="4000" placeholder="Incollalo qui" enterkeyhint="go"></textarea><button>Controlla</button></div></form>
+    <p class="guida"><span class="lungo-testo">App gratuita per Android. Se una telefonata, un messaggio o un'email hanno i segni di una truffa, te lo dice subito e in grande.</span><span class="corto-testo">App gratuita per Android: se una telefonata, un messaggio o un'email sanno di truffa, te lo dice subito.</span></p>
     <div class="azioni">
       <a class="bottone chiaro" href="#prendila"><span class="se-attesa">Voglio provarla</span><span class="se-uscita">Scarica da Google Play</span></a>
       <a class="bottone scelto vai-mappa" href="#funzioni"><svg viewBox="0 0 30 30" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 6l10 9L5 24M25 6 15 15l10 9M3 15h24"/><g fill="currentColor"><circle cx="5" cy="6" r="3"/><circle cx="25" cy="6" r="3"/><circle cx="3" cy="15" r="3"/><circle cx="27" cy="15" r="3"/><circle cx="5" cy="24" r="3"/><circle cx="25" cy="24" r="3"/></g><rect x="10" y="7" width="10" height="16" rx="3" fill="#fff"/></svg>Guarda la mappa</a>
@@ -192,6 +191,21 @@
   </div>
 </section>
 
+<section class="controlla" id="controlla">
+  <div>
+    <h2>Hai un messaggio o un link strano? Incollalo qui.</h2>
+    <p class="guida">Lo controlla lo stesso motore dell'app, dentro questa pagina. Il testo resta sul tuo telefono: non viene inviato.</p>
+    <p>Non ci credi? Metti il telefono in modalità aereo e riprova: funziona lo stesso.</p>
+    <div class="esempi" id="esempi"><span>Oppure prova con:</span></div>
+  </div>
+  <form id="controllo">
+    <label class="campo" for="messaggio">Il messaggio o il link</label>
+    <textarea id="messaggio" rows="6" maxlength="4000" placeholder="Incolla qui l'SMS, l'email, la chat o solo il link"></textarea>
+    <button class="bottone viola">Controlla</button>
+    <div id="verdetto" role="status"></div>
+  </form>
+</section>
+
 <section class="truffa" id="truffa" data-vista="inizio">
   <div class="voce">
     <h2 id="battuta">Prova a farti truffare.</h2>
@@ -228,21 +242,6 @@
       </div>
     </div>
   </div>
-</section>
-
-<section class="controlla" id="controlla">
-  <div>
-    <h2>Hai un messaggio o un link strano? Incollalo qui.</h2>
-    <p class="guida">Lo controlla lo stesso motore dell'app, dentro questa pagina. Il testo resta sul tuo telefono: non viene inviato.</p>
-    <p>Non ci credi? Metti il telefono in modalità aereo e riprova: funziona lo stesso.</p>
-    <div class="esempi" id="esempi"><span>Oppure prova con:</span></div>
-  </div>
-  <form id="controllo">
-    <label class="campo" for="messaggio">Il messaggio o il link</label>
-    <textarea id="messaggio" rows="6" maxlength="4000" placeholder="Incolla qui l'SMS, l'email, la chat o solo il link"></textarea>
-    <button class="bottone viola">Controlla</button>
-    <div id="verdetto" role="status"></div>
-  </form>
 </section>
 
 <section class="limiti">
@@ -354,9 +353,9 @@
 </dialog>
 <a class="bottone giallo sempre" href="#prendila" hidden><span class="se-attesa">Voglio provarla</span><span class="se-uscita">Scarica l'app</span></a>
 <p id="avvisino" role="status" hidden></p>
-<script src="sito.js?v=1798367189"></script>
-<script src="mappa.js?v=1798367189"></script>
-<script src="cielo.js?v=1798367189"></script>
-<script src="ali.js?v=1798367189"></script>
+<script src="sito.js?v=1798368900"></script>
+<script src="mappa.js?v=1798368900"></script>
+<script src="cielo.js?v=1798368900"></script>
+<script src="ali.js?v=1798368900"></script>
 </body>
 </html>

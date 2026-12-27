@@ -573,16 +573,10 @@ html.fermo{overflow:hidden}
 @media(max-width:639px) and (prefers-reduced-motion:reduce){.aperta .raccolto{animation:none}}
 
 /* 27 dicembre, dopo la prova sul Fold8: occhi grandi nel titolo e campo per incollare subito in alto */
-.subito{display:none}
 @media(max-width:1080px){
   .occhietti{display:inline-block;width:2.2em;height:1.066em;margin-left:.22em;vertical-align:-.2em;color:var(--giallo);overflow:visible}
   .apertura:is([data-fase=rosso],[data-fase=chiusa]) .occhietti{color:#fff}
   .occhietti .pupille{transition:transform .12s linear}
-  .subito{display:block;width:100%;max-width:560px}.subito label{display:block;font-weight:700;margin-bottom:8px}
-  .subito div{display:flex;gap:6px;padding:5px;border-radius:99px;background:#fff}
-  .subito textarea{flex:1;min-width:0;min-height:48px;height:48px;padding:11px 0 11px 18px;border:0;border-radius:99px;background:none;color:var(--ink);font-size:1.125rem;line-height:1.4;resize:none;overflow:hidden;white-space:nowrap}
-  .subito button{min-height:48px;padding:0 20px;border:0;border-radius:99px;background:var(--giallo);color:var(--ink);font:800 1.0625rem/1 var(--titoli);cursor:pointer}
-  .subito div:focus-within{outline:3px solid var(--giallo);outline-offset:3px}.subito textarea:focus{outline:0}
 }
 @media(max-width:760px){
   /* il campo viene prima degli esempi: titolo, una riga, campo */
@@ -651,3 +645,29 @@ html.fermo{overflow:hidden}
 @media(hover:none),(pointer:coarse){.sotto .pallini button{pointer-events:none}}
 @media(max-width:359px){.pallini{margin-left:-3px}.sotto .pallini button{width:16px}.sotto b{width:10px;height:10px}}
 @media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){.nastro{cursor:pointer}}
+
+/* Prima schermata da telefono: si deve vedere l'app. Pulsanti su una riga, niente striscia, telefono che entra con l'avviso rosso. */
+.corto-testo{display:none}
+@media(max-width:639px) and (orientation:portrait){
+  .lungo-testo{display:none}.corto-testo{display:inline}
+  .apertura{gap:12px}
+  .apertura .azioni{display:grid;grid-template-columns:auto auto;gap:2px 8px;justify-self:stretch;justify-content:start}
+  .apertura .azioni .bottone{min-height:48px;padding:0 clamp(12px,4vw,22px);font-size:clamp(1rem,4.6vw,1.125rem);white-space:nowrap}.apertura .azioni .vai-mappa svg{display:none}
+  .apertura .azioni .collegamento{grid-column:1/-1;justify-self:start}
+  .apertura .gioco{margin-top:0}
+}
+@media(max-width:759px) and (orientation:portrait){
+  .squillino{display:none}
+  #tel-prova [data-solo=squilla] .ora{margin-top:.2em}#tel-prova [data-solo=squilla] .chi{font-size:1.45em;white-space:nowrap}#tel-prova [data-solo=squilla] .striscia{margin-top:1.1em}
+}
+/* «Quello che non farà mai» viene dopo la truffa, che è scura: qui fondo chiaro, così le due parti si distinguono */
+.limiti{background:#ece8ff;color:var(--ink)}.limiti b,.limiti strong,.limiti .apri::after,.limiti svg{color:var(--viola)}.limiti li{border-color:#17132e38}
+.limiti .patto{color:var(--ink);border-color:var(--viola)}.limiti li::before{border-color:var(--viola);background:linear-gradient(45deg,#0000 calc(50% - 2px),var(--viola) calc(50% - 2px) calc(50% + 2px),#0000 calc(50% + 2px))}.limiti .apri{border-color:#17132e38;color:var(--ink)}
+@media(min-width:640px){.limiti li::before{content:none}}
+@media(max-width:759px) and (orientation:portrait){
+  .lungo-testo{display:none}.corto-testo{display:inline}
+  .apertura .parole{display:contents}.apertura .parole>*{justify-self:start}.apertura .gioco{order:2;gap:0}.apertura .parole>.nota{order:3}
+  .apertura .azioni .vai-mappa svg{display:none}
+  .apertura:not([data-fase=rosso],[data-fase=chiusa]) .invito{order:-1;z-index:2;margin:0 0 -14px;padding:7px 16px;font-size:1.0625rem}
+}
+@media(min-width:640px) and (max-width:759px) and (orientation:portrait){.apertura{gap:16px}}

@@ -231,9 +231,6 @@
     } catch { scheda('attenzione', 'Non sono riuscito a controllarlo', ['Nel dubbio non aprire link e non dare codici.']); }
   };
   // Il campo in alto: stesso controllo, senza cercare la sezione.
-  const incolla = uno('#incolla');
-  uno('#subito').addEventListener('submit', e => { e.preventDefault(); if (!incolla.value.trim()) { incolla.focus(); return; } messaggio.value = incolla.value; incolla.blur(); esamina(); uno('#controllo').scrollIntoView({ block: 'start', behavior: fermo.matches ? 'instant' : 'smooth' }); });
-  incolla.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); uno('#subito').requestSubmit(); } });
   uno('#controllo').addEventListener('submit', e => { e.preventDefault(); esamina(); });
   uno('#esempi').addEventListener('click', e => { const b = e.target.closest('[data-esempio]'); if (b) { messaggio.value = esempi[b.dataset.esempio][1]; esamina(); } });
 
