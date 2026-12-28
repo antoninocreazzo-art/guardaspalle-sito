@@ -213,6 +213,7 @@ summary{display:flex;justify-content:space-between;gap:20px;align-items:center;m
 summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:2rem;color:var(--viola)}[open]>summary::after{content:"–"}
 details p{padding:0 40px 22px 0;max-width:38em}
 footer{background:var(--ink);color:#fff;padding:44px var(--lato) 110px;display:grid;gap:12px;font-size:1rem}
+footer .motto{margin:-4px 0 8px;font:800 clamp(1.375rem,2.2vw,1.75rem)/1.15 var(--titoli);letter-spacing:-.01em;color:#ffd166;text-wrap:balance}
 .sempre{position:fixed;z-index:15;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:none;min-height:52px;font-size:1.125rem;box-shadow:0 4px 0 #17132e55}
 
 .capitoli{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px;justify-items:start}.capitoli button{min-height:48px;padding:8px 18px;border:2px solid var(--ink);border-radius:99px;background:none;font-weight:700;cursor:pointer}.capitoli button:is(:hover,[aria-current=true]){background:var(--ink);color:#fff}
