@@ -6,7 +6,7 @@
 if (navigator.maxTouchPoints > 0 && globalThis.argomentiMappa && globalThis.sceneMappa) {
   const sezione = document.querySelector('.mappa'), rete = sezione.querySelector('.rete');
   const scene = globalThis.sceneMappa, argomenti = globalThis.argomentiMappa;
-  const dentro = matchMedia('(pointer:coarse) and (orientation:landscape) and (min-width:1081px) and (max-width:1400px) and (min-height:481px)');
+  const dentro = matchMedia('(any-pointer:coarse) and (orientation:landscape) and (min-width:760px) and (max-width:1080px) and (min-height:481px), (pointer:coarse) and (orientation:landscape) and (min-width:1081px) and (max-width:1400px) and (min-height:481px)');
   const fermo = matchMedia('(prefers-reduced-motion: reduce)');
   const NS = 'http://www.w3.org/2000/svg', curva = 'cubic-bezier(.2,.8,.2,1)';
   const STATI = { solo: 'Lavora da solo', accendi: 'Lo accendi tu', usi: 'Lo usi quando serve', domani: 'In arrivo' };
