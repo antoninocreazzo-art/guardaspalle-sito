@@ -1401,8 +1401,7 @@ html.fermo{overflow:hidden}
 @media(min-width:640px) and (max-width:980px) and (min-height:600px) and (orientation:portrait){
   .video{grid-template-columns:minmax(0,1fr);gap:18px}
   .video>video{order:0;margin-bottom:0}
-  .video .capitoli{order:1;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-  .video .capitoli li{grid-column:span 2}.video .capitoli li:nth-child(n+4){grid-column:span 3}
+  .video .capitoli{order:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .video .dopo-video{order:2;grid-column:1;width:auto;justify-self:start;margin-top:4px}
   .video .testo{order:3}
   [data-stato=attesa] .prendi{padding-bottom:72px}[data-stato=attesa] .prendi>.occhioni{display:none}

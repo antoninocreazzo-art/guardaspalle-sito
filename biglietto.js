@@ -58,7 +58,7 @@
               <p id="s1-aiuto" class="s1-aiuto">Lo scriviamo solo nell'email che mandi tu: il sito non lo salva.</p>
             </div>
             <a class="bottone giallo grande s1-vai" href="#prendila"><span>Voglio provarla</span>${freccia}</a>
-            <p class="s1-come">${comeSiApre} Usiamo il tuo indirizzo solo per la prova: <a href="privacy.html">privacy</a>.</p>
+            <p class="s1-come"><b>Ti chiediamo una cosa sola: tenerla installata 14 giorni.</b> ${comeSiApre} Usiamo il tuo indirizzo solo per la prova: <a href="privacy.html">privacy</a>.</p>
           </div>
           <div class="s1-dopo" hidden>
             <h3 tabindex="-1"><i class="s1-aereo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 20.500V14l8-2-8-2V3.500L22 12z"/></svg></i>Manca solo Invia</h3>

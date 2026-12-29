@@ -8,6 +8,9 @@
   const emailProva = uno('#modulo a').getAttribute('href');
   const stretto = matchMedia('(max-width: 760px) and (orientation: portrait)');
 
+  // Sul telefono il video viene subito dopo «Prova a farti truffare», prima della mappa che è lunga.
+  if (matchMedia('(max-width: 639px)').matches) uno('#truffa').after(uno('#video'));
+
   // Oggi l'app non si scarica: "attesa" mostra come scriverci, "uscita" il pulsante per Google Play.
   const metti = stato => {
     radice.dataset.stato = stato;
