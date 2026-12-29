@@ -1,6 +1,6 @@
 'use strict';
 // La mappa del computer, per il dito: schermi a tocco in orizzontale (Fold aperto, tablet).
-// Come sul computer: telefono al centro, argomenti ai due lati, tutte le 31 voci scritte, un filo per voce
+// Come sul computer: telefono al centro, argomenti ai due lati, tutte le 30 voci scritte, un filo per voce
 // e la voce scelta che diventa la scheda bianca. Qui le colonne sono più alte dello schermo e scorrono con la pagina;
 // il telefono resta fermo al centro, e la scheda bianca resta in vista. Un gesto solo: tocchi un nome.
 if (navigator.maxTouchPoints > 0 && globalThis.argomentiMappa && globalThis.sceneMappa) {
@@ -9,7 +9,7 @@ if (navigator.maxTouchPoints > 0 && globalThis.argomentiMappa && globalThis.scen
   const dentro = matchMedia('(any-pointer:coarse) and (orientation:landscape) and (min-width:760px) and (max-width:1080px) and (min-height:481px), (pointer:coarse) and (orientation:landscape) and (min-width:1081px) and (max-width:1400px) and (min-height:481px)');
   const fermo = matchMedia('(prefers-reduced-motion: reduce)');
   const NS = 'http://www.w3.org/2000/svg', curva = 'cubic-bezier(.2,.8,.2,1)';
-  const STATI = { solo: 'Lavora da solo', accendi: 'Lo accendi tu', usi: 'Lo usi quando serve', domani: 'In arrivo' };
+  const STATI = { solo: 'Lavora da solo', accendi: 'Lo accendi tu', usi: 'Lo usi quando serve' };
   const fa = (tag, classe = '', dentro = '') => { const e = document.createElement(tag); e.className = classe; e.innerHTML = dentro; if (tag === 'button') e.type = 'button'; return e; };
   const muto = e => { e.setAttribute('aria-hidden', 'true'); return e; };
 

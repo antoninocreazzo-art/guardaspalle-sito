@@ -1,7 +1,7 @@
 'use strict';
 // «La città». Solo sui telefoni in verticale.
 // La mappa è una mappa: una città di notte vista dall'alto, con sei quartieri (gli argomenti) e una strada
-// maestra che li attraversa tutti. Lungo la strada, da una parte e dall'altra, ci sono i 31 luoghi (le voci),
+// maestra che li attraversa tutti. Lungo la strada, da una parte e dall'altra, ci sono i 30 luoghi (le voci),
 // ognuno con il suo nome scritto e con la forma del suo stato. In cima c'è la città in piccolo: sei nomi che
 // portano al quartiere. La mappa è più alta dello schermo e scorre con la pagina.
 // Un gesto solo: tocchi un luogo. Il segnaposto con gli occhiali ci va lungo la strada, che si accende di
@@ -13,7 +13,7 @@
   const piccolo = matchMedia('(max-width: 639px) and (min-height: 481px)'), fermo = matchMedia('(prefers-reduced-motion: reduce)');
   const fa = (tag, classe = '', dentro = '') => { const e = document.createElement(tag); e.className = classe; e.innerHTML = dentro; if (tag === 'button') e.type = 'button'; return e; };
   const muto = e => { e.setAttribute('aria-hidden', 'true'); return e; };
-  const STATI = { solo: 'Lavora da solo', accendi: 'Lo accendi tu', usi: 'Lo usi quando serve', domani: 'In arrivo' };
+  const STATI = { solo: 'Lavora da solo', accendi: 'Lo accendi tu', usi: 'Lo usi quando serve' };
   const freccia = verso => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${verso < 0 ? 'M15 4l-8 8 8 8' : 'M9 4l8 8-8 8'}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const N = argomenti.length, corpo = v => v.testo.replace(/\s*<b>[^<]*<\/b>\s*$/, '');
   const r1 = v => Math.round(v * 10) / 10;

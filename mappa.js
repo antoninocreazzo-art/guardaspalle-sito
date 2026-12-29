@@ -53,7 +53,6 @@
     fiducia: [pagina('Nel dubbio', ['<b>Chiama Anna</b><br>La tua persona di fiducia'], 'Chiama'), pagina('Parola di famiglia', ['«Mamma, sono io, ho avuto un incidente…»'], '', 'Avete una parola di famiglia? Chiedila ora.')],
     stili: [pagina('Rapido', ['Scritte normali', 'I dubbi arrivano come notifica']), `<div class="schermo carta semplice">${capo()}<p class="t">Semplice</p><p>Scritte grandi. Avvisi a tutto schermo.</p></div>`],
     prova: [avviso('Attenzione: possibile truffa', '', 'Riattacca', { riquadro: 'Prova guidata: non sta succedendo davvero.' }), pagina('Cosa ho visto', ['10:24 Chiamata sospetta', '09:40 Messaggio: falso pagamento', 'Ieri: email da controllare'])],
-    segnale: [banca('Nuovo bonifico', 'A un destinatario nuovo', '2.400 €'), `<div class="schermo banchetta"><p class="capo">Banca di prova</p><p class="t">Bonifico sospeso</p><p>C'è una telefonata sospetta in corso. Chiama tu la banca.</p><p class="riquadro">Dimostrazione: nessuna banca è ancora collegata.</p></div>`],
   };
 
   globalThis.sceneMappa = scene;

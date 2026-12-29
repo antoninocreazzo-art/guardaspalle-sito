@@ -12,7 +12,7 @@
   const mio = matchMedia('(orientation: portrait) and (min-width: 640px) and (max-width: 1080px) and (min-height: 600px)'), fermo = matchMedia('(prefers-reduced-motion: reduce)');
   const fa = (tag, classe = '', dentro = '') => { const e = document.createElement(tag); e.className = classe; e.innerHTML = dentro; if (tag === 'button') e.type = 'button'; return e; };
   const muto = e => { e.setAttribute('aria-hidden', 'true'); return e; };
-  const STATI = { solo: 'Lavora da solo', accendi: 'Lo accendi tu', usi: 'Lo usi quando serve', domani: 'In arrivo' };
+  const STATI = { solo: 'Lavora da solo', accendi: 'Lo accendi tu', usi: 'Lo usi quando serve' };
   const freccia = verso => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${verso < 0 ? 'M15 4l-8 8 8 8' : 'M9 4l8 8-8 8'}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const N = argomenti.length, corpo = v => v.testo.replace(/\s*<b>[^<]*<\/b>\s*$/, '');
   const r1 = v => Math.round(v * 10) / 10;
