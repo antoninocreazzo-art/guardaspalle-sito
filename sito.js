@@ -296,22 +296,24 @@
     ['Subito', [
       ['consegna', 'Chiama il 112. Non incontrare di nuovo nessuno e non consegnare altro.'],
       ['', 'Chiudi la telefonata. Non rispondere se richiamano, nemmeno se compare il numero della banca.'],
-      ['app', 'Metti questo telefono in modalità aereo e usa un altro telefono per i prossimi passi.'],
-      ['', "Chiama la banca al numero sul retro della carta e di' la parola «frode»."],
+      ['app', 'Spegni Wi-Fi e dati mobili di questo telefono. Per i prossimi passi usa un altro telefono; se non ce l\'hai, chiama da questo.'],
+      ['', "Chiama la banca al numero sul retro della carta e di' la parola «frode». Se non hai la carta, usa il contratto o il sito della banca, scrivendo tu l'indirizzo."],
       ['', 'Chiedi il blocco di conto online, app e carte, e dei bonifici non ancora eseguiti.'],
-      ['bonifico', 'Chiedi il richiamo per frode di ogni bonifico già partito, uno per uno.'],
+      ['bonifico', 'Chiedi il richiamo per frode di ogni bonifico già partito, uno per uno. Può non riuscire, e un bonifico istantaneo di norma non si annulla: per questo conta fare presto.'],
+      ['codici app bonifico', 'Contesta subito le operazioni che non hai fatto tu: si chiama disconoscimento.'],
       ['carta', 'Fai bloccare la carta e chiedi il disconoscimento degli addebiti che non riconosci.'],
-      ['account', "Riprendi l'account dalla pagina ufficiale, che cerchi tu, e avvisa amici e parenti in un altro modo."],
+      ['account', "Riprendi l'account dalla pagina ufficiale, scrivendo tu l'indirizzo, e avvisa amici e parenti in un altro modo."],
       ['codici', 'Se hai altri conti o carte, ripeti la chiamata per ogni banca.'],
     ]],
     ["Entro un'ora", [
       ['', "Conferma per iscritto alla banca ciò che hai chiesto. Tieni numero di pratica, nome dell'operatore e orario."],
       ['', 'Salva le prove con foto dello schermo: chiamate, messaggi, avvisi della banca, movimenti.'],
-      ['codici app', 'Da un altro telefono o computer cambia le password di banca ed email.'],
-      ['app', "Annota il nome dell'app installata, poi toglila."],
+      ['codici app', 'Da un altro telefono o computer cambia tutte le password, cominciando da banca ed email.'],
+      ['app', "Annota il nome dell'app installata. Chiedi alla banca se serve come prova. Toglila prima di riaccendere internet, altrimenti possono riprendere il telefono."],
     ]],
-    ['Entro 24-48 ore', [
-      ['', 'Presenta denuncia-querela a Polizia o Carabinieri, di persona, e mandane copia alla banca.'],
+    ['Prima possibile', [
+      ['', 'Presenta denuncia-querela a Polizia o Carabinieri, di persona, e mandane copia alla banca. Alla banca però scrivi subito, senza aspettare la denuncia.'],
+      ['', 'Se la banca dice no, fai un reclamo scritto. Poi puoi rivolgerti all\'Arbitro Bancario Finanziario.'],
     ]],
   ];
   const campo = uno('#scelte'), piano = uno('#piano'), vaiPassi = uno('.vai-passi');

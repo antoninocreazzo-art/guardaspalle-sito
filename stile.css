@@ -1421,3 +1421,6 @@ html.fermo{overflow:hidden}
   .video{grid-template-columns:minmax(0,1fr) minmax(0,2.05fr);gap:24px}
 }
 /* FINE SCHERMI GRANDI A TOCCO */
+
+/* Guide: collegamenti in fondo */
+.guide-fondo{display:flex;flex-wrap:wrap;gap:4px 28px}.guide-fondo a{display:inline-flex;align-items:center;min-height:48px}
