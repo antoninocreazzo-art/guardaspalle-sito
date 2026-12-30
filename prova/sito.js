@@ -299,7 +299,7 @@
       ['app', 'Spegni Wi-Fi e dati mobili di questo telefono. Per i prossimi passi usa un altro telefono; se non ce l\'hai, chiama da questo.'],
       ['', "Chiama la banca al numero sul retro della carta e di' la parola «frode». Se non hai la carta, usa il contratto o il sito della banca, scrivendo tu l'indirizzo."],
       ['', 'Chiedi il blocco di conto online, app e carte, e dei bonifici non ancora eseguiti.'],
-      ['bonifico', 'Chiedi il richiamo per frode di ogni bonifico già partito, uno per uno. Può non riuscire: per questo conta fare presto.'],
+      ['bonifico', 'Chiedi il richiamo per frode di ogni bonifico già partito, uno per uno. Può non riuscire, e un bonifico istantaneo di norma non si annulla: per questo conta fare presto.'],
       ['codici app bonifico', 'Contesta subito le operazioni che non hai fatto tu: si chiama disconoscimento.'],
       ['carta', 'Fai bloccare la carta e chiedi il disconoscimento degli addebiti che non riconosci.'],
       ['account', "Riprendi l'account dalla pagina ufficiale, scrivendo tu l'indirizzo, e avvisa amici e parenti in un altro modo."],
@@ -309,7 +309,7 @@
       ['', "Conferma per iscritto alla banca ciò che hai chiesto. Tieni numero di pratica, nome dell'operatore e orario."],
       ['', 'Salva le prove con foto dello schermo: chiamate, messaggi, avvisi della banca, movimenti.'],
       ['codici app', 'Da un altro telefono o computer cambia tutte le password, cominciando da banca ed email.'],
-      ['app', "Annota il nome dell'app installata. Chiedi alla banca se serve come prova, poi toglila."],
+      ['app', "Annota il nome dell'app installata. Chiedi alla banca se serve come prova. Toglila prima di riaccendere internet, altrimenti possono riprendere il telefono."],
     ]],
     ['Prima possibile', [
       ['', 'Presenta denuncia-querela a Polizia o Carabinieri, di persona, e mandane copia alla banca. Alla banca però scrivi subito, senza aspettare la denuncia.'],
