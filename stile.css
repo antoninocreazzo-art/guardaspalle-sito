@@ -1424,3 +1424,10 @@ html.fermo{overflow:hidden}
 
 /* Guide: collegamenti in fondo */
 .guide-fondo{display:flex;flex-wrap:wrap;gap:4px 28px}.guide-fondo a{display:inline-flex;align-items:center;min-height:48px}
+
+/* INIZIO INVITO ALLA MAPPA */
+aside.dopo-video{display:grid;gap:10px;justify-items:start}
+aside.dopo-video p{margin:0;font-size:1.0625rem;line-height:1.4;max-width:34em}
+aside.dopo-video p a{display:inline-block;padding:10px 0;margin:-10px 0;color:inherit;font-weight:700;text-underline-offset:4px}
+@media(min-width:900px){aside.dopo-video{justify-items:center;text-align:center}}
+/* FINE INVITO ALLA MAPPA */

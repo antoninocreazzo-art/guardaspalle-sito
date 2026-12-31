@@ -10,6 +10,8 @@
 
   // Sul telefono il video viene subito dopo «Prova a farti truffare», prima della mappa che è lunga.
   if (matchMedia('(max-width: 639px)').matches) uno('#truffa').after(uno('#video'));
+  // Su Fold aperto, tablet e PC viene dopo le due prove, prima della mappa.
+  else uno('#controlla').after(uno('#video'));
 
   // Oggi l'app non si scarica: "attesa" mostra come scriverci, "uscita" il pulsante per Google Play.
   const metti = stato => {
