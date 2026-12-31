@@ -25,7 +25,7 @@
   const stringi = (v, a = -1, b = 1) => Math.min(b, Math.max(a, v));
   const occhio = { x: 0, y: 0, vx: 0, vy: 0, meta: null, ritmo: 0, prima: 0 };
   const inclina = { x: 0, y: 0, c: false }, corsa = { v: 0 };
-  let dito = null, svago = { x: 0, y: 0 };
+  let dito = null, svago = { x: 0, y: 0 }, quieto = false; // quieto: mentre si guarda il video gli occhi stanno fermi
   const posa = () => {
     for (const o of occhioni) {
       const r = o.getBoundingClientRect();
@@ -40,7 +40,8 @@
   // Una molla morbida: le pupille arrivano, rimbalzano appena e si fermano. Quando sono ferme non si calcola niente.
   const passo = ora => {
     const dt = Math.min(.032, (ora - occhio.prima) / 1000 || .016); occhio.prima = ora;
-    let mx = (inclina.c ? inclina.x : svago.x), my = (inclina.c ? inclina.y : svago.y) + corsa.v;
+    if (quieto) { dito = null; corsa.v = 0; }
+    let mx = quieto ? 0 : (inclina.c ? inclina.x : svago.x), my = quieto ? 0 : (inclina.c ? inclina.y : svago.y) + corsa.v;
     const d = Math.hypot(mx, my); if (d > 1) { mx /= d; my /= d; }
     corsa.v *= .93;
     occhio.vx += ((mx - occhio.x) * 120 - occhio.vx * 14) * dt; occhio.vy += ((my - occhio.y) * 120 - occhio.vy * 14) * dt;
@@ -51,7 +52,7 @@
   };
   let voluti = !fermo.matches;
   const muoviOcchi = () => { if (voluti && !occhio.ritmo) { occhio.prima = performance.now(); occhio.ritmo = requestAnimationFrame(passo); } };
-  const guarda = (x, y) => { dito = { x, y }; posa(); };
+  const guarda = (x, y) => { if (quieto) return; dito = { x, y }; posa(); };
   // Molti Samsung dichiarano di avere il mouse anche quando non c'è: si guarda se lo schermo si tocca.
   const adDito = navigator.maxTouchPoints > 0;
   let lascia = 0;
@@ -260,26 +261,68 @@
     voci.forEach(v => v.isIntersecting ? sopra.add(v.target) : sopra.delete(v.target));
     sempre.hidden = sopra.size > 0;
   }, { rootMargin: '-15% 0px 0px 0px' });
-  [uno('.vera'), uno('.patto'), apertura, truffa, uno('.schede'), uno('.rete'), uno('.esempi'), uno('#controllo'), video, uno('.capitoli'), uno('.aiuto'), uno('.prendi'), uno('footer')].forEach(e => vede.observe(e));
+  [uno('.vera'), uno('.patto'), apertura, truffa, uno('.schede'), uno('.rete'), uno('.esempi'), uno('#controllo'), video, uno('.tappe'), uno('.aiuto'), uno('.prendi'), uno('footer')].forEach(e => vede.observe(e));
 
   // Schermi larghi: il video è orizzontale. La scelta si fa una volta, prima che parta.
   if (matchMedia('(min-width: 900px), (min-width: 640px) and (min-height: 600px)').matches) { video.width = 1920; video.height = 1080; video.poster = `${video.dataset.largo}.jpg`; video.src = `${video.dataset.largo}.mp4`; video.classList.add('largo'); }
   // Video: i pulsanti saltano al punto giusto e si accende quello in corso.
-  const capitoli = tutti('.capitoli button');
+  // Sul telefono i punti del video stanno chiusi in una riga; sugli schermi larghi sono sempre in vista.
+  const punti = uno('.punti-video'), largo = matchMedia('(min-width: 640px)');
+  const sistema = () => { punti.open = largo.matches; uno('summary', punti).tabIndex = largo.matches ? -1 : 0; };
+  sistema(); largo.addEventListener('change', sistema);
+  uno('summary', punti).addEventListener('click', e => { if (largo.matches) e.preventDefault(); });
+  let quanto = 0;
+  const capitoli = tutti('.tappe button'), sala = uno('.sala'), avvia = uno('.avvia'), comandi = uno('.barra-video');
+  const tieni = uno('.tieni'), muto = uno('.muto'), intero = uno('.intero');
+  const SEGNI = { Pausa: 'M6 4h4v16H6zM14 4h4v16h-4z', Riprendi: 'M7 4l14 8-14 8z', 'Rivedi': 'M12 5V1L6 6.5 12 12V8a5 5 0 1 1-5 5H4a8 8 0 1 0 8-8z' };
+  const dillo = s => { uno('span', tieni).textContent = s; uno('path', tieni).setAttribute('d', SEGNI[s]); };
+  // Prima di partire c'è la copertina con il tasto grande. Poi i comandi stanno sotto il video, così non coprono le scritte.
+  video.controls = false; avvia.hidden = false;
+  const parti = () => video.play().catch(() => { video.controls = true; avvia.hidden = true; });
+  const cambia = () => { if (video.paused || video.ended) parti(); else video.pause(); };
+  avvia.addEventListener('click', () => { parti(); comandi.hidden = false; dillo('Pausa'); tieni.focus({ preventScroll: true }); uno('.telo').scrollIntoView({ block: 'nearest' }); });
+  tieni.addEventListener('click', cambia);
+  video.addEventListener('click', () => { if (!video.controls) cambia(); });
+  muto.addEventListener('click', () => { video.muted = !video.muted; muto.toggleAttribute('data-zitto', video.muted); uno('span', muto).textContent = video.muted ? "Metti l'audio" : "Togli l'audio"; });
+  intero.hidden = !(video.requestFullscreen || video.webkitEnterFullscreen);
+  intero.addEventListener('click', () => { if (video.requestFullscreen) video.requestFullscreen().catch(() => {}); else video.webkitEnterFullscreen(); });
+  document.addEventListener('fullscreenchange', () => { video.controls = document.fullscreenElement === video; });
+  video.addEventListener('play', () => { avvia.hidden = true; comandi.hidden = false; dillo('Pausa'); sala.dataset.va = ''; delete sala.dataset.finito; });
+  video.addEventListener('pause', () => { if (!video.ended) dillo('Riprendi'); });
+  // Mentre il video va, o è in pausa davanti a chi guarda, gli occhi stanno fermi. Ripartono un secondo dopo la fine, o quando il video esce dallo schermo.
+  let davanti = false, riparte = 0;
+  const calma = () => {
+    clearTimeout(riparte);
+    const v = davanti && 'va' in sala.dataset && !('finito' in sala.dataset);
+    if (v) { quieto = true; muoviOcchi(); } else if (quieto) riparte = setTimeout(() => { quieto = false; muoviOcchi(); }, 1000);
+  };
+  new IntersectionObserver(e => { davanti = e.at(-1).isIntersecting; calma(); }).observe(video);
+  new MutationObserver(calma).observe(sala, { attributes: true, attributeFilter: ['data-va', 'data-finito'] });
+  video.addEventListener('ended', () => {
+    if (document.fullscreenElement) document.exitFullscreen(); else video.webkitExitFullscreen?.();
+    dillo('Rivedi'); sala.dataset.finito = '';
+    // Alla fine il bottone giallo sta subito sotto il video, dove indica la freccia.
+    if (quanto > .25) uno('.poi .bottone').scrollIntoView({ block: 'nearest' });
+  });
   // Se il video esce dallo schermo si ferma; a tutto schermo o nel riquadro mobile no.
-  new IntersectionObserver(([v]) => {
-    if (v.intersectionRatio < .25 && !video.paused && !document.fullscreenElement && document.pictureInPictureElement !== video) video.pause();
+  new IntersectionObserver(voci => {
+    const v = voci.at(-1), esce = v.intersectionRatio < quanto; quanto = v.intersectionRatio;
+    if (esce && v.intersectionRatio < .25 && !video.paused && !document.fullscreenElement && document.pictureInPictureElement !== video) video.pause();
   }, { threshold: [0, .25] }).observe(video);
   video.addEventListener('timeupdate', () => {
     const ora = capitoli.filter(b => video.currentTime >= +b.dataset.t - .3).pop();
-    capitoli.forEach(b => b.setAttribute('aria-current', b === ora));
+    capitoli.forEach((b, i) => {
+      const da = +b.dataset.t, a = +(capitoli[i + 1]?.dataset.t ?? (video.duration || 67.4));
+      b.setAttribute('aria-current', b === ora);
+      b.style.setProperty('--fatto', Math.min(1, Math.max(0, (video.currentTime - da) / (a - da))));
+    });
   });
-  uno('.capitoli').addEventListener('click', e => {
-    const t = e.target.dataset.t;
+  uno('.tappe').addEventListener('click', e => {
+    const t = e.target.closest('button')?.dataset.t;
     if (!t) return;
     const salta = () => { video.currentTime = +t; video.play().catch(() => {}); };
     if (video.readyState) salta(); else { video.addEventListener('loadedmetadata', salta, { once: true }); video.preload = 'metadata'; video.load(); }
-    video.scrollIntoView({ block: 'nearest' });
+    uno('.telo').scrollIntoView({ block: 'nearest' });
   });
   const menu = uno('.menu');
   addEventListener('click', e => { if (!menu.contains(e.target) || e.target.closest('.menu a')) menu.open = false; });
@@ -343,11 +386,10 @@
       b.addEventListener('click', () => { const su = dove.classList.toggle('aperta'); b.textContent = su ? chiudi : apri; b.setAttribute('aria-expanded', su); });
       dopo(b);
     };
-    const domande = tutti('.dubbi details'), limiti = uno('.limiti'), punti = uno('.capitoli');
+    const domande = tutti('.dubbi details'), limiti = uno('.limiti');
     raccogli(uno('.dubbi'), domande.slice(4), `Altre ${domande.length - 4} domande`, 'Meno domande', b => uno('.dubbi').append(b));
     tutti('li', limiti).slice(0, 3).forEach(li => { const s = document.createElement('span'); s.append(...[...li.childNodes].slice(1)); li.append(s); });
     raccogli(limiti, tutti('li span', limiti), 'Spiegami meglio', 'Chiudi le spiegazioni', b => uno('.patto', limiti).after(b));
-    raccogli(uno('.video'), [punti], 'Vai a un punto del video', 'Chiudi i punti', b => punti.before(b));
   }
   campo.addEventListener('change', scrivi);
   scrivi();
@@ -383,8 +425,9 @@
       try { await navigator.clipboard.writeText('info@guardaspalle.it'); di('Indirizzo copiato.'); } catch { di('Scrivi a info@guardaspalle.it'); }
       return;
     }
-    if (!e.target.closest('[data-manda]')) return;
-    const dati = { title: 'Guardaspalle', text: 'Prova la finta truffa: fa vedere che cosa dice chi chiama e quando riattaccare.', url: 'https://guardaspalle.it/#truffa' };
+    const manda = e.target.closest('[data-manda]');
+    if (!manda) return;
+    const dati = manda.dataset.manda === 'video' ? { title: 'Guardaspalle', text: 'Dura un minuto: guarda che cosa succede quando chiama la finta banca.', url: 'https://guardaspalle.it/#video' } : { title: 'Guardaspalle', text: 'Prova la finta truffa: fa vedere che cosa dice chi chiama e quando riattaccare.', url: 'https://guardaspalle.it/#truffa' };
     try { await navigator.share(dati); } catch (err) {
       if (err.name === 'AbortError') return;
       try { await navigator.clipboard.writeText(`${dati.text} ${dati.url}`); di('Testo e link copiati.'); } catch { di(`Manda questo indirizzo: ${dati.url}`); }
