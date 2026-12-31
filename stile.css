@@ -1484,7 +1484,6 @@ html.fermo{overflow:hidden}
 /* FINE SALA DEL VIDEO */
 
 /* INIZIO ORDINE NUOVO: «Temo una truffa» dopo le domande, con i collegamenti in vista */
-.allerta svg{width:24px;height:24px;flex:none;margin-right:8px}@media(max-width:349px){.allerta svg{display:none}}
 .pronto{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:16px var(--lato);background:var(--rosso);color:#fff;font-size:1.125rem;line-height:1.3;text-decoration:none}
 .pronto svg{width:26px;height:26px;flex:none}.pronto b{font:800 1.1875rem/1.2 var(--titoli)}.pronto span{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;background:#fff;color:var(--rosso);font:800 1.0625rem/1 var(--titoli)}
 .pronto:focus-visible{outline:4px solid var(--giallo);outline-offset:-6px}
