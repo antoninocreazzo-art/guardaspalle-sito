@@ -1484,10 +1484,10 @@ html.fermo{overflow:hidden}
 /* FINE SALA DEL VIDEO */
 
 /* INIZIO ORDINE NUOVO: «Temo una truffa» dopo le domande, con i collegamenti in vista */
-.pronto{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:16px var(--lato);background:var(--rosso);color:#fff;font-size:1.125rem;line-height:1.3;text-decoration:none}
-.pronto svg{width:26px;height:26px;flex:none}.pronto b{font:800 1.1875rem/1.2 var(--titoli)}.pronto span{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;background:#fff;color:var(--rosso);font:800 1.0625rem/1 var(--titoli)}
-.pronto:focus-visible{outline:4px solid var(--giallo);outline-offset:-6px}
-@media(min-width:1081px){.pronto b{font-size:1.5rem}}@media(max-width:639px){.pronto{gap:10px}.pronto b{flex:1}}
+.pronto{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:16px var(--lato);background:#e6defc;color:var(--ink);font-size:1.125rem;line-height:1.3;text-decoration:none}
+.pronto b{font:800 1.1875rem/1.2 var(--titoli)}.pronto span{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;background:var(--viola);color:#fff;white-space:nowrap;font:800 1.0625rem/1 var(--titoli)}
+.pronto:focus-visible{outline:4px solid var(--ink);outline-offset:-6px}
+@media(min-width:1081px){.pronto{gap:4px 24px}.pronto b{font-size:1.5rem}}@media(max-width:639px){.pronto{gap:10px}.pronto b{flex:1}}
 /* FINE ORDINE NUOVO */
 /* INIZIO ISCRIZIONE SNELLA */
 .s1-sede>.s1-invito{margin:-6px 0 0;padding:0;font-size:1.1875rem;line-height:1.4}.s1-invito b{white-space:nowrap}
