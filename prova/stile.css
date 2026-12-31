@@ -1427,7 +1427,7 @@ html.fermo{overflow:hidden}
 
 /* INIZIO SALA DEL VIDEO */
 .sala{position:relative;isolation:isolate;overflow:clip;color:#fff;background:radial-gradient(90% 46% at 50% 42%,#4a30c4 0,#4a30c400 100%),linear-gradient(var(--viola),#2c1f6b 46%,#17132e);padding:44px var(--lato) 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.sala h2{font-size:clamp(1.8rem,8.2vw,2.5rem);line-height:1.06;letter-spacing:-.025em;text-wrap:balance}.sala h2 span{color:var(--giallo)}
+.sala h2{font-size:clamp(1.8rem,8.2vw,2.5rem);line-height:1.06;letter-spacing:-.025em;text-wrap:balance}.sala h2 span{display:block;color:var(--giallo)}
 .sala>.occhioni{width:176vw;left:-38vw;top:230px;color:#5a43c4;opacity:.55;pointer-events:none}
 .telo{position:relative;justify-self:center;width:fit-content;max-width:100%;border-radius:26px;box-shadow:0 0 0 2px #ffffff33,0 10px 34px #0b082099}
 .telo video{display:block;height:min(62svh,680px);width:auto;max-width:100%;aspect-ratio:9/16;margin:0;border-radius:26px;background:var(--viola);animation:none}
@@ -1444,7 +1444,8 @@ html.fermo{overflow:hidden}
 .barra-video svg{width:24px;height:24px;flex:none}.barra-video .tieni{flex:1;background:#ffffff26}.barra-video button:hover{background:#ffffff3d}
 .muto:not([data-zitto]) .croce,.muto[data-zitto] .onde{display:none}@media(max-width:639px){.muto span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .sala[data-finito] .barra-video{position:absolute;top:8px;right:8px;width:auto;min-width:0;padding:0}.sala[data-finito] :is(.muto,.intero){display:none}.sala[data-finito] .tieni{min-height:48px;padding:4px 14px;border-radius:99px;background:var(--ink)}
-.poi .bottone{scroll-margin:76px 0 16px}.punti-video{display:grid;gap:10px;margin-top:4px}.punti-video p{font-size:1.0625rem;font-weight:700}
+.poi .bottone{scroll-margin:76px 0 16px}.punti-video{border:0;border-top:2px solid #ffffff40}.punti-video summary{min-height:60px;font-size:1.125rem}.punti-video summary::after{color:var(--giallo)}.punti-video .tappe{padding:4px 0 8px}
+@media(min-width:640px){.punti-video{border:0}.punti-video summary{min-height:0;padding:0 0 10px;font:700 1.0625rem/1.4 Atkin,sans-serif;cursor:default}.punti-video summary::after{content:none}.punti-video .tappe{padding:0}}
 .poi{display:grid;gap:12px;justify-items:center;text-align:center}.poi .bottone{width:100%;max-width:420px}
 .poi p{font-size:1.0625rem;line-height:1.4}.poi p a{white-space:nowrap;padding:10px 0;font-weight:700;text-underline-offset:4px}
 .tappe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}

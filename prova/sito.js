@@ -265,6 +265,11 @@
   // Schermi larghi: il video è orizzontale. La scelta si fa una volta, prima che parta.
   if (matchMedia('(min-width: 900px), (min-width: 640px) and (min-height: 600px)').matches) { video.width = 1920; video.height = 1080; video.poster = `${video.dataset.largo}.jpg`; video.src = `${video.dataset.largo}.mp4`; video.classList.add('largo'); }
   // Video: i pulsanti saltano al punto giusto e si accende quello in corso.
+  // Sul telefono i punti del video stanno chiusi in una riga; sugli schermi larghi sono sempre in vista.
+  const punti = uno('.punti-video'), largo = matchMedia('(min-width: 640px)');
+  const sistema = () => { punti.open = largo.matches; uno('summary', punti).tabIndex = largo.matches ? -1 : 0; };
+  sistema(); largo.addEventListener('change', sistema);
+  uno('summary', punti).addEventListener('click', e => { if (largo.matches) e.preventDefault(); });
   let quanto = 0;
   const capitoli = tutti('.tappe button'), sala = uno('.sala'), avvia = uno('.avvia'), comandi = uno('.barra-video');
   const tieni = uno('.tieni'), muto = uno('.muto'), intero = uno('.intero');

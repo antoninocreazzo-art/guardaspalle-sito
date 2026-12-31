@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://guardaspalle.it/#sito", "name": "Guardaspalle", "url": "https://guardaspalle.it/", "inLanguage": "it-IT", "publisher": {"@id": "https://guardaspalle.it/#chi"}}, {"@type": "Organization", "@id": "https://guardaspalle.it/#chi", "name": "Guardaspalle", "url": "https://guardaspalle.it/", "logo": "https://guardaspalle.it/icona.svg", "email": "info@guardaspalle.it"}, {"@type": "MobileApplication", "@id": "https://guardaspalle.it/#app", "name": "Guardaspalle", "url": "https://guardaspalle.it/", "description": "App antitruffa gratuita per Android: avvisa durante telefonate, messaggi ed email sospette. In prova, non ancora su Google Play.", "operatingSystem": "Android", "applicationCategory": "SecurityApplication", "inLanguage": "it-IT", "isAccessibleForFree": true, "image": "https://guardaspalle.it/anteprima.png", "publisher": {"@id": "https://guardaspalle.it/#chi"}}, {"@type": "VideoObject", "name": "Guardaspalle in un minuto", "description": "Come Guardaspalle avvisa durante una telefonata truffa. Telefonate vere, fatte da noi; messaggi e codice ricreati per il video.", "thumbnailUrl": "https://guardaspalle.it/video-largo-4.jpg", "contentUrl": "https://guardaspalle.it/video-largo-4.mp4", "uploadDate": "2026-12-30T00:15:32+01:00", "duration": "PT1M7S", "inLanguage": "it-IT"}]}</script>
 <link rel="preload" href="f/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stile.css?v=1798705996">
+<link rel="stylesheet" href="stile.css?v=1798710705">
 <noscript><style>.gruppo>ul>li>p{display:block!important}.gruppo{display:block!important}.gruppo>ul>li{overflow:visible!important}.rete{height:auto!important}.comandi,.schede,.rivedi{display:none!important}</style></noscript>
 </head>
 <body>
@@ -278,7 +278,7 @@
 
 <section class="sala" id="video">
   <svg class="occhioni" viewBox="0 0 64 34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="20" r="10.5"/><circle cx="48" cy="20" r="10.5"/><path d="M26.5 18q5.5-4.5 11 0M8 13 2 6M56 13l6-7"/></g><g class="pupille" fill="currentColor"><circle cx="16" cy="20" r="3.6"/><circle cx="48" cy="20" r="3.6"/></g></svg>
-  <h2>Ti chiama la finta banca. <span>Guarda che cosa succede.</span></h2>
+  <h2>Così lavora l'app. <span>Dallo squillo all'avviso.</span></h2>
   <div class="telo">
     <video controls preload="none" playsinline poster="video-alto-4.jpg" width="1080" height="1920" src="video-alto-4.mp4" data-largo="video-largo-4" aria-label="Guardaspalle in un minuto"></video>
     <button type="button" class="avvia" hidden><span class="tasto-via"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 4.8v14.4a1 1 0 0 0 1.53.85l11.3-7.2a1 1 0 0 0 0-1.7L9.53 3.95A1 1 0 0 0 8 4.8z"/></svg></span><span class="dice"><b>Guarda il video</b> <span>1 minuto, con voce</span></span></button>
@@ -289,8 +289,8 @@
     <button type="button" class="manda-video" data-manda="video">Manda il video a un genitore</button>
     <p>Vuoi prima vedere tutto quello che fa? <a href="#funzioni">Guarda la mappa delle 30 funzioni</a>.</p>
   </div>
-  <div class="punti-video"><p id="salta">Vai a un punto del video</p>
-  <ol class="tappe" aria-labelledby="salta"><li><button type="button" data-t="0"><span class="ora"><span class="solo-voce">Dal minuto </span>0:00</span><span class="nome">La telefonata vera</span><i class="corsa" aria-hidden="true"></i></button></li><li><button type="button" data-t="16"><span class="ora"><span class="solo-voce">Dal minuto </span>0:16</span><span class="nome">Chiude la chiamata da solo</span><i class="corsa" aria-hidden="true"></i></button></li><li><button type="button" data-t="32.8"><span class="ora"><span class="solo-voce">Dal minuto </span>0:32</span><span class="nome">Il messaggio truffa</span><i class="corsa" aria-hidden="true"></i></button></li><li><button type="button" data-t="45.2"><span class="ora"><span class="solo-voce">Dal minuto </span>0:45</span><span class="nome">Che cosa non fa</span><i class="corsa" aria-hidden="true"></i></button></li></ol></div>
+  <details class="punti-video" open><summary id="salta">Vai a un punto del video</summary>
+  <ol class="tappe" aria-labelledby="salta"><li><button type="button" data-t="0"><span class="ora"><span class="solo-voce">Dal minuto </span>0:00</span><span class="nome">La telefonata vera</span><i class="corsa" aria-hidden="true"></i></button></li><li><button type="button" data-t="16"><span class="ora"><span class="solo-voce">Dal minuto </span>0:16</span><span class="nome">Chiude la chiamata da solo</span><i class="corsa" aria-hidden="true"></i></button></li><li><button type="button" data-t="32.8"><span class="ora"><span class="solo-voce">Dal minuto </span>0:32</span><span class="nome">Il messaggio truffa</span><i class="corsa" aria-hidden="true"></i></button></li><li><button type="button" data-t="45.2"><span class="ora"><span class="solo-voce">Dal minuto </span>0:45</span><span class="nome">Che cosa non fa</span><i class="corsa" aria-hidden="true"></i></button></li></ol></details>
   <p class="nota-video">Telefonate vere, fatte da noi. Messaggi e codice ricreati per il video.</p>
   <div class="sotto-video"><details class="testo"><summary>Leggi il testo del video</summary><p>Ti chiamano dicendo di essere la tua banca? Il numero era scritto in un messaggio truffa. Rispondi, e Guardaspalle apre lo schermo rosso: «Attenzione: possibile truffa». Tocchi «Riattacca», e la telefonata si chiude davvero. Durante la chiamata arriva un codice. Guardaspalle avvisa a tutto schermo, e fa partire un conto alla rovescia. È il momento in cui il finto operatore se lo fa dettare. Dieci secondi dopo, chiude la telefonata. Davvero. Arriva un messaggio: «accesso anomalo, verifichi subito i suoi dati». Guardaspalle riconosce i segni della truffa, e te lo dice in rosso, prima che tu tocchi il link. Non telefona mai, e non chiede mai codici o soldi: se qualcuno chiama a suo nome, è un truffatore. Guardaspalle non riconosce ogni truffa: nel dubbio riattacca, e chiama tu la banca, al numero scritto sulla tua carta. Guardaspalle è un'app antitruffa gratuita, per Android. Ti guarda le spalle, mentre sei al telefono.</p></details></div>
 </section>
@@ -377,13 +377,13 @@
 </dialog>
 <a class="bottone giallo sempre" href="#prendila" hidden><span class="se-attesa">Voglio provarla</span><span class="se-uscita">Scarica l'app</span></a>
 <p id="avvisino" role="status" hidden></p>
-<script src="sito.js?v=1798705996"></script>
-<script src="mappa.js?v=1798705996"></script>
-<script src="cielo.js?v=1798705996"></script>
-<script src="ali.js?v=1798705996"></script>
-<script src="citta.js?v=1798705996"></script>
-<script src="cittalarga.js?v=1798705996"></script>
-<script src="pcdito.js?v=1798705996"></script>
-<script src="biglietto.js?v=1798705996"></script>
+<script src="sito.js?v=1798710705"></script>
+<script src="mappa.js?v=1798710705"></script>
+<script src="cielo.js?v=1798710705"></script>
+<script src="ali.js?v=1798710705"></script>
+<script src="citta.js?v=1798710705"></script>
+<script src="cittalarga.js?v=1798710705"></script>
+<script src="pcdito.js?v=1798710705"></script>
+<script src="biglietto.js?v=1798710705"></script>
 </body>
 </html>
