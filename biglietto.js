@@ -36,6 +36,7 @@
   sede.classList.add('s1-sede');
   sede.innerHTML = `
     <h2>Provala fra i primi</h2>
+    <p class="s1-invito">Google chiede almeno 12 persone per la prova. <b>Una puoi essere tu.</b></p>
     <div class="s1" data-fase="prima" data-chi="io">
       <div class="s1-pass">
         <div class="s1-matrice">
@@ -58,7 +59,7 @@
               <p id="s1-aiuto" class="s1-aiuto">Lo scriviamo solo nell'email che mandi tu: il sito non lo salva.</p>
             </div>
             <a class="bottone giallo grande s1-vai" href="#prendila"><span>Voglio provarla</span>${freccia}</a>
-            <p class="s1-come"><b>Ti chiediamo una cosa sola: tenerla installata 14 giorni.</b> ${comeSiApre} Usiamo il tuo indirizzo solo per la prova: <a href="privacy.html">privacy</a>.</p>
+            <p class="s1-come"><b>Ti chiediamo solo di tenerla 14 giorni.</b> ${comeSiApre} Il tuo indirizzo serve solo per la prova: <a href="privacy.html">privacy</a>.</p>
           </div>
           <div class="s1-dopo" hidden>
             <h3 tabindex="-1"><i class="s1-aereo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 20.500V14l8-2-8-2V3.500L22 12z"/></svg></i>Manca solo Invia</h3>
@@ -79,25 +80,25 @@
         <ol class="s1-passi">
           <li><b>Ti scriviamo noi</b> <span>quando la prova comincia.</span></li>
           <li><b>Tocchi un link di Google&nbsp;Play</b> <span>e la installi, gratis.</span></li>
-          <li><b>La tieni 14 giorni</b> <span>e, se vuoi, ci dici che cosa non va.</span></li>
+          <li><b>Dopo 14 giorni</b> <span>ci dici, se vuoi, com'è andata.</span></li>
         </ol>
       </div>
-      <p class="s1-perche">Prima di farla uscire, Google chiede una prova con almeno 12 persone per 14 giorni. <b>Una puoi essere tu.</b></p>
-      <div class="s1-altro">
-        <a class="bottone scelto s1-avviso" href="#prendila">Avvisami quando esce</a>
-        <p class="s1-posta"><span>Non usi Gmail?</span> <a class="s1-altra" href="#prendila">Apri un'altra app di posta</a> <button type="button" class="s1-copia" data-copia aria-label="Copia l'indirizzo info@guardaspalle.it"><b class="indirizzo">${PROVA.email}</b><i>Copia</i></button></p>
-      </div>
-      <div class="s1-fondo">
-        <p class="nota s1-nota">Google fa entrare nella prova solo chi è in elenco: per questo ci serve l'indirizzo del tuo account Google. Lo usiamo solo per la prova e lo cancelliamo quando ce lo chiedi: <a href="privacy.html">privacy del sito</a>.</p>
-        <div class="passaparola"><button type="button" class="bottone scelto" data-manda>Falla provare a qualcuno</button></div>
-      </div>
+      <details class="s1-resto">
+        <summary>Non usi Gmail, o vuoi solo sapere quando esce?</summary>
+        <div class="s1-altro">
+          <p class="s1-posta"><a class="s1-altra" href="#prendila">Apri un'altra app di posta</a> <button type="button" class="s1-copia" data-copia aria-label="Copia l'indirizzo info@guardaspalle.it"><b class="indirizzo">${PROVA.email}</b><i>Copia</i></button></p>
+          <a class="s1-altra-via s1-avviso" href="#prendila">Avvisami quando esce</a>
+          <button type="button" class="s1-altra-via" data-manda>Falla provare a qualcuno</button>
+          <p class="nota s1-nota">Google fa entrare nella prova solo chi è in elenco: per questo ci serve il tuo indirizzo Google. Lo cancelliamo quando ce lo chiedi.</p>
+        </div>
+      </details>
     </div>`;
 
   const q = s => sede.querySelector(s);
   const scena = q('.s1'), vai = q('.s1-vai'), avviso = q('.s1-avviso'), altre = sede.querySelectorAll('.s1-altra'), riprova = q('.s1-riprova');
   const campo = q('.s1-campo'), conto = q('#s1-conto'), aiuto = q('#s1-aiuto'), prima = q('.s1-prima'), dopo = q('.s1-dopo');
   const aiutoBase = aiuto.textContent;
-  if (!conGmail) q('.s1-posta span').hidden = true;
+  if (!conGmail) q('.s1-resto summary').textContent = 'Vuoi solo sapere quando esce?';
 
   const lettera = () => scena.dataset.chi === 'genitore' ? lettere.genitore(conto.value.trim()) : lettere.io();
   // Gli indirizzi dei pulsanti sono sempre aggiornati: così funzionano anche tasto destro e tastiera.
