@@ -25,7 +25,7 @@
   const stringi = (v, a = -1, b = 1) => Math.min(b, Math.max(a, v));
   const occhio = { x: 0, y: 0, vx: 0, vy: 0, meta: null, ritmo: 0, prima: 0 };
   const inclina = { x: 0, y: 0, c: false }, corsa = { v: 0 };
-  let dito = null, svago = { x: 0, y: 0 };
+  let dito = null, svago = { x: 0, y: 0 }, quieto = false; // quieto: mentre si guarda il video gli occhi stanno fermi
   const posa = () => {
     for (const o of occhioni) {
       const r = o.getBoundingClientRect();
@@ -40,7 +40,8 @@
   // Una molla morbida: le pupille arrivano, rimbalzano appena e si fermano. Quando sono ferme non si calcola niente.
   const passo = ora => {
     const dt = Math.min(.032, (ora - occhio.prima) / 1000 || .016); occhio.prima = ora;
-    let mx = (inclina.c ? inclina.x : svago.x), my = (inclina.c ? inclina.y : svago.y) + corsa.v;
+    if (quieto) { dito = null; corsa.v = 0; }
+    let mx = quieto ? 0 : (inclina.c ? inclina.x : svago.x), my = quieto ? 0 : (inclina.c ? inclina.y : svago.y) + corsa.v;
     const d = Math.hypot(mx, my); if (d > 1) { mx /= d; my /= d; }
     corsa.v *= .93;
     occhio.vx += ((mx - occhio.x) * 120 - occhio.vx * 14) * dt; occhio.vy += ((my - occhio.y) * 120 - occhio.vy * 14) * dt;
@@ -51,7 +52,7 @@
   };
   let voluti = !fermo.matches;
   const muoviOcchi = () => { if (voluti && !occhio.ritmo) { occhio.prima = performance.now(); occhio.ritmo = requestAnimationFrame(passo); } };
-  const guarda = (x, y) => { dito = { x, y }; posa(); };
+  const guarda = (x, y) => { if (quieto) return; dito = { x, y }; posa(); };
   // Molti Samsung dichiarano di avere il mouse anche quando non c'è: si guarda se lo schermo si tocca.
   const adDito = navigator.maxTouchPoints > 0;
   let lascia = 0;
@@ -288,6 +289,15 @@
   document.addEventListener('fullscreenchange', () => { video.controls = document.fullscreenElement === video; });
   video.addEventListener('play', () => { avvia.hidden = true; comandi.hidden = false; dillo('Pausa'); sala.dataset.va = ''; delete sala.dataset.finito; });
   video.addEventListener('pause', () => { if (!video.ended) dillo('Riprendi'); });
+  // Mentre il video va, o è in pausa davanti a chi guarda, gli occhi stanno fermi. Ripartono un secondo dopo la fine, o quando il video esce dallo schermo.
+  let davanti = false, riparte = 0;
+  const calma = () => {
+    clearTimeout(riparte);
+    const v = davanti && 'va' in sala.dataset && !('finito' in sala.dataset);
+    if (v) { quieto = true; muoviOcchi(); } else if (quieto) riparte = setTimeout(() => { quieto = false; muoviOcchi(); }, 1000);
+  };
+  new IntersectionObserver(e => { davanti = e.at(-1).isIntersecting; calma(); }).observe(video);
+  new MutationObserver(calma).observe(sala, { attributes: true, attributeFilter: ['data-va', 'data-finito'] });
   video.addEventListener('ended', () => {
     if (document.fullscreenElement) document.exitFullscreen(); else video.webkitExitFullscreen?.();
     dillo('Rivedi'); sala.dataset.finito = '';
