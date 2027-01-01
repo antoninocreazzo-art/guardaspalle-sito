@@ -92,6 +92,10 @@
           <p class="nota s1-nota">Google fa entrare nella prova solo chi è in elenco: per questo ci serve il tuo indirizzo Google. Lo cancelliamo quando ce lo chiedi.</p>
         </div>
       </details>
+      <div class="s1-insta">
+        <p><b>Inviata l'email? Mentre aspetti, seguici su Instagram.</b> Spieghiamo le truffe, una per una.</p>
+        <a class="s1-insta-vai" href="https://www.instagram.com/guardaspalle/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.800" r="1.400" fill="currentColor"/></svg><span>Apri Instagram</span></a>
+      </div>
     </div>`;
 
   const q = s => sede.querySelector(s);

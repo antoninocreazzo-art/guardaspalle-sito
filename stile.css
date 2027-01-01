@@ -1497,3 +1497,15 @@ html.fermo{overflow:hidden}
 @media(min-width:1100px){.s1{grid-template-areas:"pass poi" "resto resto";align-items:center}.s1-resto{grid-area:resto}
   .s1-poi .s1-passi{grid-template-columns:minmax(0,1fr);gap:16px}.s1-poi .s1-passi li{padding:0 0 0 60px}.s1-poi .s1-passi li:not(:last-child)::after{left:21px;right:auto;top:50px;bottom:-10px;width:2px;height:auto}}
 /* FINE ISCRIZIONE SNELLA */
+
+/* INIZIO INSTAGRAM */
+.insta-fondo{display:inline-flex;align-items:center;gap:12px;min-height:48px;color:#fff;font-weight:700;text-decoration:none}
+.insta-fondo svg{width:28px;height:28px;flex:none;color:#ffd166}.insta-fondo span{text-decoration:underline;text-underline-offset:4px}.insta-fondo b{white-space:nowrap}
+.s1-insta{display:none}
+.s1[data-fase=dopo] .s1-insta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;width:100%;max-width:660px;font-size:1.0625rem;line-height:1.4}
+.s1-insta p{flex:1 1 15em}.s1-insta p b{display:block;font:800 1.1875rem/1.25 var(--titoli)}
+.s1-insta-vai{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 20px 6px 16px;border:2px solid #fff;border-radius:99px;color:#fff;font:800 1.0625rem/1 var(--titoli);text-decoration:none}
+.s1-insta-vai svg{width:24px;height:24px;flex:none}
+@media(hover:hover){.s1-insta-vai:hover{background:#fff;color:var(--viola)}}
+@media(min-width:1100px){.s1[data-fase=dopo]{grid-template-areas:"pass poi" "resto insta"}.s1-insta{grid-area:insta;align-self:center}}
+/* FINE INSTAGRAM */
