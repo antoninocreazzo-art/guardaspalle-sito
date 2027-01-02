@@ -261,7 +261,7 @@
     voci.forEach(v => v.isIntersecting ? sopra.add(v.target) : sopra.delete(v.target));
     sempre.hidden = sopra.size > 0;
   }, { rootMargin: '-15% 0px 0px 0px' });
-  [uno('.vera'), uno('.patto'), apertura, truffa, uno('.schede'), uno('.rete'), uno('.esempi'), uno('#controllo'), video, uno('.tappe'), uno('.aiuto'), uno('.prendi'), uno('footer')].forEach(e => vede.observe(e));
+  [uno('.vera'), uno('.patto'), apertura, truffa, uno('.schede'), uno('.rete'), uno('.esempi'), uno('#controllo'), video, uno('.tappe'), uno('.aiuto'), uno('.prendi'), uno('.canale'), uno('footer')].forEach(e => vede.observe(e));
 
   // Schermi larghi: il video è orizzontale. La scelta si fa una volta, prima che parta.
   if (matchMedia('(min-width: 900px), (min-width: 640px) and (min-height: 600px)').matches) { video.width = 1920; video.height = 1080; video.poster = `${video.dataset.largo}.jpg`; video.src = `${video.dataset.largo}.mp4`; video.classList.add('largo'); }

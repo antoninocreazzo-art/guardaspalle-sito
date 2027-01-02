@@ -93,8 +93,8 @@
         </div>
       </details>
       <div class="s1-insta">
-        <p><b>Inviata l'email? Mentre aspetti, seguici su Instagram.</b> Spieghiamo le truffe, una per una.</p>
-        <a class="s1-insta-vai" href="https://www.instagram.com/guardaspalle/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.800" r="1.400" fill="currentColor"/></svg><span>Apri Instagram</span></a>
+        <p><b>Inviata l'email? Mentre aspetti, seguici.</b> Spieghiamo le truffe, una per una.</p>
+        <div class="s1-canali"><a class="s1-insta-vai" href="https://www.instagram.com/guardaspalle/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.800" r="1.400" fill="currentColor"/></svg><span>Instagram</span></a><a class="s1-insta-vai" href="https://www.youtube.com/@guardaspalle" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 8.900v6.200l5.200-3.100z" fill="currentColor"/></svg><span>YouTube</span></a></div>
       </div>
     </div>`;
 

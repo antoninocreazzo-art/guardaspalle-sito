@@ -1509,3 +1509,16 @@ html.fermo{overflow:hidden}
 @media(hover:hover){.s1-insta-vai:hover{background:#fff;color:var(--viola)}}
 @media(min-width:1100px){.s1[data-fase=dopo]{grid-template-areas:"pass poi" "resto insta"}.s1-insta{grid-area:insta;align-self:center}}
 /* FINE INSTAGRAM */
+
+/* INIZIO YOUTUBE */
+.social-fondo{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px}.social-fondo>b{flex-basis:100%}
+.s1-canali{display:flex;flex-wrap:wrap;gap:12px}
+.canale{background:#e6defc;color:var(--ink);padding:clamp(44px,6vw,80px) var(--lato);display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
+.canale>div{display:grid;gap:12px;justify-items:start}
+.canale-sopra{font-weight:700;color:var(--viola)}.canale h2{font-size:clamp(1.875rem,3.4vw,3rem);line-height:1.05;text-wrap:balance}
+.canale .bottone{margin-top:8px}
+.canale-foto{position:relative;display:block;border-radius:22px;overflow:hidden;max-width:620px}.canale-foto img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.canale-foto i{position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 4px 14px #0006}
+.canale-foto i::after{content:"";position:absolute;left:18px;top:14px;border:10px solid #0000;border-left:16px solid var(--viola);border-right:0}
+@media(min-width:700px){.canale{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}}
+/* FINE YOUTUBE */
